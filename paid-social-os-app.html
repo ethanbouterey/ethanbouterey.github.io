@@ -933,7 +933,7 @@ function renderReport(){
 }
 
 /* ---------------- assistant ---------------- */
-var history = [];
+var chatHistory = [];
 var busy = false;
 
 function appContextBlock(){
@@ -1001,7 +1001,7 @@ function demoAnswer(q){
 }
 
 function liveAnswer(q){
-  var turns = history.slice(-8);
+  var turns = chatHistory.slice(-8);
   turns.push({role:"user", content:q});
   return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -1041,8 +1041,8 @@ function sendChat(){
   if(S.key){
     liveAnswer(q).then(function(text){
       think.textContent = text;
-      history.push({role:"user", content:q});
-      history.push({role:"assistant", content:text});
+      chatHistory.push({role:"user", content:q});
+      chatHistory.push({role:"assistant", content:text});
     }).catch(function(err){
       think.textContent = (err && err.message === "auth")
         ? "Key rejected (401). Check it in Settings, or remove it to use demo mode."
