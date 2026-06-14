@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paid Social OS - Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#E8590C;--orange-d:#CE4E09;--orange-t:#FFF4ED;
+    --ink:#18181B;--body:#3F3F46;--mut:#71717A;--faint:#A1A1AA;
+    --bg:#FFFFFF;--soft:#FAFAFA;--line:#E4E4E7;--card:#FFFFFF;
+    --navy:#18181B;--navy2:#27272A;--green:#16A34A;--green-t:#F0FDF4;
+    --red:#DC2626;--red-t:#FEF2F2;--amberT:#FFFBEB;--amberD:#B45309;
+    --sh:0 1px 2px rgba(0,0,0,.03);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--body);font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--ink);letter-spacing:-.014em;font-weight:600;}
+  button{font-family:'Inter',sans-serif;}
+
+  .app{display:grid;grid-template-columns:216px 1fr;min-height:100vh;}
+
+  /* sidebar */
+  .side{background:var(--soft);color:var(--body);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;border-right:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:9px;padding:18px 16px 14px;color:var(--ink);font-weight:650;font-size:14px;letter-spacing:-.01em;}
+  .mark{width:18px;height:18px;border-radius:5px;background:var(--orange);flex:none;}
+  .navgrp{padding:4px 10px;}
+  .navlbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:14px 10px 5px;font-weight:500;}
+  .nitem{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:#52525B;font-size:13px;font-weight:500;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left;transition:background .1s,color .1s;}
+  .nitem:hover{background:#F0F0F2;color:var(--ink);}
+  .nitem.on{background:#ECECEE;color:var(--ink);font-weight:600;}
+  .nitem.on svg{stroke:var(--orange);}
+  .nitem svg{flex:none;stroke:currentColor;opacity:.85;}
+  .side .foot{margin-top:auto;padding:14px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--faint);line-height:1.5;}
+  .side .foot b{color:var(--mut);display:block;font-weight:500;}
+
+  /* main */
+  .main{padding:0 0 56px;}
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 28px;display:flex;align-items:center;gap:14px;min-height:58px;}
+  .top h1{font-size:14.5px;font-weight:650;}
+  .top .crumb{font-size:12px;color:var(--mut);font-weight:450;}
+  .top .right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--mut);background:none;padding:0;border-radius:0;}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#D4D4D8;flex:none;}
+  .pill.live{color:var(--body);} .pill.live::before{background:var(--green);}
+  .pill.demo::before{background:#D4D4D8;}
+  .content{padding:22px 28px;max-width:1180px;}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--orange);color:#fff;font-weight:500;font-size:13px;padding:8px 14px;border-radius:7px;border:1px solid var(--orange);cursor:pointer;text-decoration:none;transition:background .12s,border-color .12s;}
+  .btn:hover{background:var(--orange-d);border-color:var(--orange-d);}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:#C9C9CE;background:var(--soft);}
+  .btn.dark{background:var(--ink);border-color:var(--ink);} .btn.dark:hover{background:#27272A;}
+  .btn.sm{padding:6px 11px;font-size:12.5px;}
+  .btn:disabled{opacity:.5;cursor:default;}
+
+  .grid{display:grid;gap:12px;}
+  .g4{grid-template-columns:repeat(4,1fr);} .g3{grid-template-columns:repeat(3,1fr);} .g2{grid-template-columns:repeat(2,1fr);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:18px;}
+  .card h3{font-size:13.5px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .card h3 .right{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:450;}
+  .kpi b{display:block;font-size:21px;font-weight:600;color:var(--ink);line-height:1.15;letter-spacing:-.015em;font-variant-numeric:tabular-nums;}
+  .kpi span{font-size:12px;color:var(--mut);}
+  .kpi .delta{font-size:11.5px;font-weight:600;margin-left:6px;}
+  .delta.up{color:var(--green);} .delta.down{color:var(--red);}
+
+  .chip{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap;letter-spacing:.03em;}
+  .chip.scale{background:var(--green-t);color:#15803D;}
+  .chip.hold{background:#F4F4F5;color:#52525B;}
+  .chip.fix{background:var(--amberT);color:var(--amberD);}
+  .chip.leak{background:var(--red-t);color:#B91C1C;}
+  .chip.retarg{background:#F5F3FF;color:#6D28D9;}
+  .chip.stage{background:#F5F3FF;color:#6D28D9;}
+  .chip.gray{background:#F4F4F5;color:var(--mut);}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap;}
+  td{padding:9px 10px;border-bottom:1px solid #F0F0F2;vertical-align:middle;font-variant-numeric:tabular-nums;}
+  td:first-child{font-weight:500;color:var(--ink);}
+  tr:last-child td{border-bottom:none;}
+  tr.rowhl:hover td{background:var(--soft);}
+  .num{text-align:right;font-variant-numeric:tabular-nums;}
+  th.num{text-align:right;}
+
+  .track{height:5px;background:#F0F0F2;border:none;border-radius:99px;overflow:hidden;min-width:70px;}
+  .fill{height:100%;border-radius:99px;background:var(--green);opacity:.85;}
+  .fill.bad{background:var(--red);} .fill.mid{background:#F59E0B;}
+
+  .empty{border:1px dashed #D4D4D8;border-radius:10px;padding:32px;text-align:center;color:var(--mut);background:var(--soft);}
+  .empty b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin-bottom:3px;}
+
+  .drop{border:1px dashed #D4D4D8;background:var(--soft);border-radius:10px;padding:26px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;}
+  .drop:hover,.drop.over{border-color:var(--orange);background:var(--orange-t);}
+  .drop b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin-bottom:3px;}
+  .drop span{font-size:12px;color:var(--mut);}
+  input[type=file]{display:none;}
+
+  .alert{border-radius:8px;padding:10px 14px;font-size:12.5px;margin:12px 0;display:none;}
+  .alert.err{display:block;background:var(--red-t);color:#B91C1C;border:1px solid #FCD9D9;}
+  .alert.ok{display:block;background:var(--green-t);color:#15803D;border:1px solid #D3F0DD;}
+
+  .qa{border:1px solid var(--line);border-left:2px solid var(--orange);border-radius:8px;padding:12px 15px;margin-bottom:9px;background:var(--card);}
+  .qa b{color:var(--ink);font-size:13px;display:block;font-weight:600;margin-bottom:2px;}
+  .qa div{font-size:13px;color:var(--body);white-space:pre-wrap;}
+
+  .sim .row{display:flex;align-items:center;gap:14px;margin:12px 0;}
+  input[type=range]{flex:1;accent-color:var(--orange);}
+  .sim .out{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:13px 15px;font-size:13px;}
+  .sim .out b{color:var(--ink);font-variant-numeric:tabular-nums;}
+
+  select,input[type=text],input[type=password],textarea{border:1px solid var(--line);border-radius:7px;padding:8px 11px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);outline:none;background:#fff;transition:border-color .12s,box-shadow .12s;}
+  select:focus,input:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,89,12,.08);}
+
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+  .toolbar .sp{margin-left:auto;}
+
+  /* chat */
+  .chatpane{display:grid;grid-template-rows:1fr auto auto;height:calc(100vh - 175px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);overflow:hidden;}
+  .msgs{overflow-y:auto;padding:18px;background:var(--soft);}
+  .m{max-width:76%;padding:10px 14px;border-radius:10px;font-size:13.2px;line-height:1.55;margin-bottom:9px;white-space:pre-wrap;}
+  .m.bot{background:#fff;border:1px solid var(--line);color:var(--body);border-bottom-left-radius:3px;}
+  .m.user{background:var(--ink);color:#FAFAFA;margin-left:auto;border-bottom-right-radius:3px;}
+  .m.sys{background:transparent;border:1px dashed #D4D4D8;color:var(--mut);font-size:11.5px;max-width:100%;}
+  .suggest{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px;background:var(--soft);border-top:1px solid var(--line);}
+  .sug{font-size:12px;border:1px solid var(--line);background:#fff;color:var(--body);border-radius:6px;padding:5px 11px;cursor:pointer;transition:border-color .12s,color .12s;}
+  .sug:hover{border-color:#C9C9CE;color:var(--ink);}
+  .inrow{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--line);background:#fff;}
+  .inrow input{flex:1;}
+
+  /* report */
+  .repsheet{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:40px 44px;max-width:860px;}
+  .repsheet h2{font-size:20px;font-weight:650;margin-bottom:2px;letter-spacing:-.02em;}
+  .repsheet .sub{font-size:12.5px;color:var(--mut);margin-bottom:24px;}
+  .repsheet h3{font-size:14px;font-weight:600;margin:24px 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px;}
+
+  .modal{position:fixed;inset:0;background:rgba(24,24,27,.4);z-index:80;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal.on{display:flex;}
+  .mbox{background:#fff;border-radius:12px;max-width:500px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(24,24,27,.25);border:1px solid var(--line);}
+  .mbox h3{font-size:15px;font-weight:650;margin-bottom:14px;}
+  .mbox .row{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;}
+  .mbox label{font-size:11.5px;font-weight:500;color:var(--ink);}
+  .mbox .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
+
+  .view{display:none;}
+  .view.on{display:block;animation:fade .18s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(2px);}to{opacity:1;transform:none;}}
+
+  .note{font-size:12px;color:var(--mut);}
+  .hr{height:1px;background:var(--line);margin:14px 0;}
+
+  @media print{
+    .side,.top,.toolbar,.btn,.suggest,.inrow{display:none!important;}
+    .app{display:block;} body{background:#fff;}
+    .view{display:none!important;} #view-reports{display:block!important;}
+    .repsheet{border:none;box-shadow:none;padding:0;max-width:none;}
+  }
+  @media(max-width:920px){
+    .app{grid-template-columns:64px 1fr;}
+    .side .label,.brand span,.navlbl,.side .foot{display:none;}
+    .nitem{justify-content:center;padding:11px;}
+    .g4{grid-template-columns:repeat(2,1fr);} .g3,.g2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand"><span class="mark"></span><span>Paid Social OS</span></div>
+    <div class="navgrp">
+      <div class="navlbl">Workspace</div>
+      <button class="nitem on" data-v="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="label">Dashboard</span></button>
+      <button class="nitem" data-v="audit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg><span class="label">Spend Audit</span></button>
+      <button class="nitem" data-v="intel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="label">Market Intel</span></button>
+      <button class="nitem" data-v="pipeline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span class="label">Pipeline</span></button>
+      <button class="nitem" data-v="reports"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span class="label">Reports</span></button>
+      <div class="navlbl">Intelligence</div>
+      <button class="nitem" data-v="assistant"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12a8.5 8.5 0 01-12.4 7.5L4 21l1.6-4.3A8.5 8.5 0 1121 12z"/></svg><span class="label">AI Assistant</span></button>
+      <button class="nitem" data-v="settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a7.9 7.9 0 00.1-6l-2.2-.5a6 6 0 00-1.1-1.9l.7-2.1a8 8 0 00-5.2-2l-1 2a6 6 0 00-2.2 0l-1-2a8 8 0 00-5.2 2l.7 2.1A6 6 0 002.9 8.5L.7 9a7.9 7.9 0 00.1 6l2.2.5a6 6 0 001.1 1.9l-.7 2.1a8 8 0 005.2 2l1-2a6 6 0 002.2 0l1 2a8 8 0 005.2-2l-.7-2.1a6 6 0 001.1-1.9z" opacity=".5"/></svg><span class="label">Settings</span></button>
+    </div>
+    <div class="foot"><b>Operator: Ethan Bouterey</b>3 loops scheduled - watch Mon, audit daily, steward Tue</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="top">
+      <div><h1 id="topTitle">Dashboard</h1><div class="crumb" id="topCrumb">Workspace overview</div></div>
+      <div class="right">
+        <span class="pill demo" id="aiPill">AI: demo mode</span>
+        <button class="btn sm dark" id="topAsk">Ask the system</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="view on" id="view-dashboard">
+        <div class="grid g4" id="dashKpis"></div>
+        <div style="height:14px;"></div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Account verdict <span class="right" id="dashSrc"></span></h3>
+            <div id="dashVerdict" class="note">No audit loaded yet.</div>
+            <div style="height:10px;"></div>
+            <div id="dashBars"></div>
+            <div style="height:12px;"></div>
+            <button class="btn sm" data-go="audit">Open the audit</button>
+          </div>
+          <div class="card">
+            <h3>Funnel state <span class="right">pipeline engine</span></h3>
+            <div id="dashFunnel"></div>
+            <div style="height:12px;"></div>
+            <button class="btn sm ghost" data-go="pipeline">Open the pipeline</button>
+          </div>
+        </div>
+        <div style="height:14px;"></div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Market signal <span class="right">June 2026 run - real data</span></h3>
+            <div class="note" style="margin-bottom:10px;">28,382 active "gym" ads target NZ. 3,996 for "pilates". 1 of 24 high-impression advertisers was local. The local feed is a gap, not a wall.</div>
+            <button class="btn sm ghost" data-go="intel">Open market intel</button>
+          </div>
+          <div class="card">
+            <h3>What runs when</h3>
+            <table>
+              <tr><td>Market watch</td><td>Mon 6:30am</td><td class="note">competitor pull + delta report</td></tr>
+              <tr><td>Nightly audit</td><td>Daily 7:15am</td><td class="note">any export in the inbox -> audit</td></tr>
+              <tr><td>Funnel steward</td><td>Tue 7:00am</td><td class="note">ages leads, preps nudges, refills</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT -->
+      <div class="view" id="view-audit">
+        <div class="toolbar">
+          <label class="drop" id="drop" style="flex:1;">
+            <b>Drop a Meta Ads export here, or click to choose</b>
+            <span>CSV - campaign, ad set or ad level. EU and US number formats both fine. Data never leaves this browser.</span>
+            <input type="file" id="file" accept=".csv,text/csv">
+          </label>
+        </div>
+        <div class="toolbar">
+          <button class="btn ghost sm" id="loadSample">Load sample account</button>
+          <button class="btn ghost sm" id="clearAudit">Clear</button>
+          <span class="sp note" id="auditMeta"></span>
+        </div>
+        <div class="alert" id="auditAlert"></div>
+        <div id="auditEmpty" class="empty"><b>No account loaded</b>Drop an export above or load the sample to see the full engine run.</div>
+        <div id="auditBody" style="display:none;">
+          <div class="grid g4" id="auditKpis"></div>
+          <div style="height:14px;"></div>
+          <div class="card">
+            <h3>Campaigns <span class="right" id="campCount"></span></h3>
+            <div style="overflow-x:auto;"><table id="campTable"></table></div>
+          </div>
+          <div style="height:14px;"></div>
+          <div class="grid g2">
+            <div class="card">
+              <h3>The five questions</h3>
+              <div id="fiveQ"></div>
+              <button class="btn sm" id="aiNarrate">AI narrative (needs API key)</button>
+              <div class="note" style="margin-top:8px;">The five answers above are computed deterministically from your file. The AI button adds a written narrative on top - it sees the computed numbers, never your raw file.</div>
+            </div>
+            <div class="card sim">
+              <h3>Reallocation simulator <span class="right">honest math - haircut applied</span></h3>
+              <div id="simBody" class="note">Needs a loaded account with at least one leak and one scaler.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTEL -->
+      <div class="view" id="view-intel">
+        <div class="toolbar">
+          <select id="intelFilter">
+            <option value="all">All advertisers</option>
+            <option value="local">Local NZ only</option>
+            <option value="offshore">Offshore only</option>
+          </select>
+          <select id="intelSort">
+            <option value="age">Sort: longest running</option>
+            <option value="name">Sort: name</option>
+          </select>
+          <span class="sp note">Source: Meta public Ad Library, June 2026 run. Longevity is a proxy for "earns its budget" - labelled, never oversold.</span>
+        </div>
+        <div class="grid g3" id="intelStats"></div>
+        <div style="height:14px;"></div>
+        <div class="card">
+          <h3>Watchlist <span class="right" id="intelCount"></span></h3>
+          <div style="overflow-x:auto;"><table id="intelTable"></table></div>
+        </div>
+        <div style="height:14px;"></div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>Pattern read - what the winning set shares</h3>
+            <div id="patterns"></div>
+          </div>
+          <div class="card">
+            <h3>The local gap</h3>
+            <p style="font-size:13.5px;">The high-impression tier is owned by offshore funnels running industrial creative. Local businesses that do advertise show miswired CTAs and single creatives running 18+ months untested. For any local client, one well-made native creative competes against almost nobody from its own town.</p>
+            <div class="hr"></div>
+            <p class="note">Weekly delta (who entered, who quit, what changed) is produced by the Monday loop and lands in the watch report.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIPELINE -->
+      <div class="view" id="view-pipeline">
+        <div class="toolbar">
+          <button class="btn sm" id="addLead">Add lead</button>
+          <button class="btn ghost sm" id="resetLeads">Reset demo data</button>
+          <span class="sp note">Statuses move by your hand only - the steward ages them and preps nudges, it never sends.</span>
+        </div>
+        <div class="grid g4" id="pipeStats"></div>
+        <div style="height:14px;"></div>
+        <div class="card">
+          <h3>Leads <span class="right">gate: one no on a must-pass = kill</span></h3>
+          <div style="overflow-x:auto;"><table id="leadTable"></table></div>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="view" id="view-reports">
+        <div class="toolbar">
+          <button class="btn sm" onclick="window.print()">Print / save as PDF</button>
+          <span class="sp note">Assembled live from the loaded audit + intel. Nothing in it is typed twice.</span>
+        </div>
+        <div class="repsheet" id="repSheet"></div>
+      </div>
+
+      <!-- ASSISTANT -->
+      <div class="view" id="view-assistant">
+        <div class="chatpane">
+          <div class="msgs" id="msgs"></div>
+          <div class="suggest">
+            <button class="sug">Read the loaded audit - what should I do first?</button>
+            <button class="sug">Which intel advertiser should a local client copy?</button>
+            <button class="sug">Summarise the pipeline state</button>
+            <button class="sug">Draft a client email about the biggest leak</button>
+          </div>
+          <div class="inrow">
+            <input type="text" id="inp" placeholder="Ask about the loaded account, the market, or the pipeline..." aria-label="Your question">
+            <button class="btn" id="send">Send</button>
+          </div>
+        </div>
+        <p class="note" style="margin-top:10px;">With an API key (Settings) the assistant answers live and is grounded in whatever is loaded in this workspace - the computed audit, the intel set, the pipeline. Without one it answers from the system documentation.</p>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="view" id="view-settings">
+        <div class="grid g2">
+          <div class="card">
+            <h3>AI connection</h3>
+            <div class="note" style="margin-bottom:10px;">Paste an Anthropic API key to switch the assistant and audit narratives to live mode. The key is held in this browser only (saved locally on this machine, never transmitted anywhere except Anthropic).</div>
+            <input type="password" id="keyInput" placeholder="sk-ant-..." style="width:100%;margin-bottom:10px;" aria-label="Anthropic API key">
+            <button class="btn sm" id="saveKey">Save key</button>
+            <button class="btn ghost sm" id="clearKey">Remove key</button>
+            <div class="note" id="keyState" style="margin-top:10px;"></div>
+          </div>
+          <div class="card">
+            <h3>Workspace data</h3>
+            <div class="note" style="margin-bottom:10px;">Pipeline edits and settings persist in this browser via local storage. Audit data lives in memory only and clears on reload - by design, account exports are never stored.</div>
+            <button class="btn ghost sm" id="wipeAll">Wipe workspace data</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- lead modal -->
+<div class="modal" id="leadModal">
+  <div class="mbox">
+    <h3 id="leadModalTitle">Add lead</h3>
+    <div class="row"><label>Business name</label><input type="text" id="lmName"></div>
+    <div class="row"><label>What they are</label><input type="text" id="lmWhat" placeholder="e.g. Local wellness ecommerce"></div>
+    <div class="row"><label>Evidence of spend</label><input type="text" id="lmEv" placeholder="e.g. Active ads since Nov 2024, 5 creatives live"></div>
+    <div class="row"><label>Observable gap</label><input type="text" id="lmGap" placeholder="e.g. Single creative, no retargeting layer visible"></div>
+    <div class="row"><label>Stage</label>
+      <select id="lmStage">
+        <option>SOURCED</option><option>DRAFTED</option><option>SENT</option><option>REPLIED</option><option>CALL</option><option>CLIENT</option><option>KILLED</option>
+      </select>
+    </div>
+    <div class="acts">
+      <button class="btn ghost sm" id="lmCancel">Cancel</button>
+      <button class="btn sm" id="lmSave">Save lead</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Paid Social OS - workspace app. Single file, no dependencies.
+   Engine rules: honest math only; retargeting never read as scalable;
+   reallocation projections carry a diminishing-returns haircut;
+   healthy accounts get told they are healthy.
+   ===================================================================== */
+
+/* ---------------- state ---------------- */
+var S = {
+  audit: null,          /* computed audit result */
+  auditSource: "",      /* filename or sample */
+  leads: [],
+  key: "",
+  view: "dashboard"
+};
+
+var LS_LEADS = "psos_leads_v1";
+var LS_KEY = "psos_key_v1";
+
+function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){} }
+function lsDel(k){ try { window.localStorage.removeItem(k); } catch(e){} }
+
+/* ---------------- demo / seed data ---------------- */
+var SAMPLE_CSV = [
+"Campaign name,Amount spent (NZD),Impressions,Reach,Link clicks,Results,Result type,Cost per result,Purchase conversion value (NZD)",
+"Prospecting - Broad - Conversions,4820.55,612430,310220,7240,184,Purchases,26.20,16920",
+"Lookalike 3% - Purchases,3110.40,401200,205110,5180,166,Purchases,18.74,18260",
+"Retargeting - 30d Site Visitors,1980.25,142300,61240,3960,212,Purchases,9.34,27040",
+"Retargeting - Add to Cart,1240.10,78110,33020,2410,148,Purchases,8.38,21330",
+"Interest - Fitness Enthusiasts,2760.80,388970,221540,3120,58,Purchases,47.60,5120",
+"Prospecting - Video Views,1610.00,540220,402330,2010,22,Purchases,73.18,1980",
+"Brand Awareness - Reach,920.40,810540,640220,640,6,Purchases,153.40,540",
+"Lead Gen - Newsletter,540.70,61220,40110,1290,196,Leads,2.76,0"
+].join("\n");
+
+var INTEL = [
+  {name:"Tori Repa", local:false, since:"2024-01", what:"Fitness app quiz funnel", hook:"1-minute test -> personalised program -> visible results in 4 weeks", note:"Identical skeleton run for 2.4 years; the most validated structure in the niche"},
+  {name:"Lhanel", local:false, since:"2024-12", what:"Pilates sweat-belt ecommerce", hook:"Treadmills are OUTDATED - do this instead + 30-day money-back", note:"Discredit-the-alternative opener, textbook"},
+  {name:"Flex Fitness Equipment NZ", local:true, since:"2024-12", what:"NZ gym equipment retail", hook:"Build Your Gym + Train Now Pay Later", note:"The only local sustaining 18 months of spend; catalogue + financing objection-killers"},
+  {name:"WISKII Active", local:false, since:"2024-12", what:"Activewear brand", hook:"Where comfort meets design", note:"Pure brand play, minimal copy"},
+  {name:"Setgraph", local:false, since:"2025-07", what:"Workout tracker app", hook:"Feature-list value ad", note:"526-follower page, long-running ad - spend efficiency, not fame"},
+  {name:"PilatesFit", local:false, since:"2025-11", what:"Pilates app", hook:"10 min a day, easily reduce jeans size - 28-Day Challenge", note:"5+ ad IDs of one concept, fresh variants Apr + Jun 2026 - active variant farming"},
+  {name:"Lessie Fitness", local:false, since:"2026-05", what:"Fitness app quiz funnel", hook:"Same 4-step quiz skeleton in Spanish, French and Arabic", note:"Industrial localisation of one validated template"},
+  {name:"Ladder", local:false, since:"2026-04", what:"Training app", hook:"2025 Apple App of the Year finalist, 7-day trial, no card", note:"Authority + risk reversal stack"}
+];
+
+var PATTERNS = [
+  ["The quiz-funnel skeleton is the most validated structure", "Two unrelated mega-pages run the identical 4-step listicle, one in 3+ languages, for years. Not coincidence - a funnel shape that survives every market it touches."],
+  ["28 days is the conversion unit", "Three separate advertisers frame the offer as a 28-day challenge. Time-boxed transformation beats open-ended promise."],
+  ["Micro-specific outcomes beat generic promises", "\"10 minutes a day, reduce jeans size\" outruns \"get fit\". Nobody in the high tier sells abstractions."],
+  ["Variant farming is visible in the raw data", "Winners get multiplied under fresh ad IDs with different CTAs - never admired, multiplied."],
+  ["Risk reversal is table stakes", "Money-back guarantees in five of the strongest ads, 30 to 90 days."],
+  ["The best ads do not look like ads", "Feed-native confession openers that agitate, discredit alternatives, and name the brand once, late."]
+];
+
+var DEMO_LEADS = [
+  {name:"Wellness ecom (demo)", what:"Local grounding-products store", ev:"Advertising since Nov 2023, cart-recovery DPA live", gap:"New copy runs long vs their own tighter older ads", stage:"DRAFTED", date:"2026-06-11"},
+  {name:"Factory builder (demo)", what:"Prefab homes + granny flats", ev:"LEARN_MORE funnel ads riding the Jan 2026 rule change", gap:"One creative angle on a high-ticket offer", stage:"DRAFTED", date:"2026-06-11"},
+  {name:"Hydro retail (demo)", what:"Local hydroponics store + online", ev:"3+ ads live since Jun 2025", gap:"Same body copy on every ad, no offer testing", stage:"DRAFTED", date:"2026-06-11"},
+  {name:"Glazing branch (demo)", what:"Retrofit double glazing, local branch", ev:"Strong promo offer live since Apr 2026", gap:"Single ad carrying the whole offer, no retargeting layer", stage:"DRAFTED", date:"2026-06-11"},
+  {name:"Outdoor rooms (demo)", what:"Louvre roofs and blinds", ev:"Catalogue DPA since Oct 2025", gap:"DPA only - no top-funnel story creative feeding it", stage:"SOURCED", date:"2026-06-11"}
+];
+
+/* ---------------- utilities ---------------- */
+function $(id){ return document.getElementById(id); }
+function fmt(n, dp){ if(dp === undefined){ dp = 2; } return n.toLocaleString("en-NZ", {minimumFractionDigits:dp, maximumFractionDigits:dp}); }
+function fmt0(n){ return n.toLocaleString("en-NZ", {maximumFractionDigits:0}); }
+function el(tag, cls, text){ var d = document.createElement(tag); if(cls){ d.className = cls; } if(text !== undefined){ d.textContent = text; } return d; }
+function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+
+/* ---------------- CSV parsing engine ---------------- */
+function parseCSV(text){
+  text = text.replace(/^﻿/, "");
+  var firstLine = text.split(/\r?\n/)[0] || "";
+  var delim = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+  var rows = [], row = [], cur = "", inQ = false, i, c;
+  for(i=0;i<text.length;i++){
+    c = text[i];
+    if(inQ){
+      if(c === '"'){
+        if(text[i+1] === '"'){ cur += '"'; i++; } else { inQ = false; }
+      } else { cur += c; }
+    } else {
+      if(c === '"'){ inQ = true; }
+      else if(c === delim){ row.push(cur); cur = ""; }
+      else if(c === "\n" || c === "\r"){
+        if(c === "\r" && text[i+1] === "\n"){ i++; }
+        row.push(cur); cur = "";
+        if(row.length > 1 || row[0] !== ""){ rows.push(row); }
+        row = [];
+      } else { cur += c; }
+    }
+  }
+  if(cur !== "" || row.length){ row.push(cur); if(row.length > 1 || row[0] !== ""){ rows.push(row); } }
+  return rows;
+}
+
+function parseNum(v){
+  if(v === undefined || v === null){ return NaN; }
+  var s = String(v).trim().replace(/[^0-9.,\-]/g, "");
+  if(s === ""){ return NaN; }
+  var lastDot = s.lastIndexOf("."), lastCom = s.lastIndexOf(",");
+  if(lastCom > lastDot){
+    /* EU style: 1.234,56 */
+    s = s.replace(/\./g, "").replace(",", ".");
+  } else {
+    /* US style: 1,234.56 */
+    s = s.replace(/,/g, "");
+  }
+  var n = parseFloat(s);
+  return isNaN(n) ? NaN : n;
+}
+
+function findCol(headers, candidates){
+  var i, j, h;
+  for(i=0;i<headers.length;i++){
+    h = headers[i].toLowerCase();
+    for(j=0;j<candidates.length;j++){
+      if(h.indexOf(candidates[j]) !== -1){ return i; }
+    }
+  }
+  return -1;
+}
+
+var RETARG_RX = /(retarg|remarket|rmkt|dpa|cart|visitors|viewers|engager)/i;
+
+function buildAudit(text, sourceName){
+  var rows = parseCSV(text);
+  if(rows.length < 2){ throw new Error("That file has no data rows. Export the campaign table from Ads Manager as CSV and try again."); }
+  var headers = rows[0];
+  var cName = findCol(headers, ["campaign name","ad set name","ad name","name"]);
+  var cSpend = findCol(headers, ["amount spent","spend","cost (","amount_spent"]);
+  var cImp = findCol(headers, ["impressions"]);
+  var cClick = findCol(headers, ["link clicks","clicks (all)","clicks"]);
+  var cRes = findCol(headers, ["results"]);
+  var cResT = findCol(headers, ["result type","result indicator"]);
+  var cVal = findCol(headers, ["conversion value","purchase value","revenue"]);
+  if(cName === -1){ throw new Error("No name column found. The export needs a Campaign name, Ad set name or Ad name column."); }
+  if(cSpend === -1){ throw new Error("No spend column found. The export needs an Amount spent column."); }
+
+  var level = "campaign";
+  if(headers[cName].toLowerCase().indexOf("ad set") !== -1){ level = "ad set"; }
+  else if(headers[cName].toLowerCase() === "ad name"){ level = "ad"; }
+
+  var camps = [], skipped = 0, r, name, spend, imp, clicks, res, val;
+  for(var k=1;k<rows.length;k++){
+    r = rows[k];
+    name = (r[cName] || "").trim();
+    if(!name){ skipped++; continue; }
+    if(/^(total|totals|results from)/i.test(name)){ skipped++; continue; }
+    spend = parseNum(r[cSpend]);
+    if(isNaN(spend)){ skipped++; continue; }
+    imp = cImp > -1 ? parseNum(r[cImp]) : NaN;
+    clicks = cClick > -1 ? parseNum(r[cClick]) : NaN;
+    res = cRes > -1 ? parseNum(r[cRes]) : NaN;
+    val = cVal > -1 ? parseNum(r[cVal]) : NaN;
+    camps.push({
+      name: name,
+      spend: spend,
+      imp: isNaN(imp) ? 0 : imp,
+      clicks: isNaN(clicks) ? 0 : clicks,
+      results: isNaN(res) ? 0 : res,
+      resType: cResT > -1 ? (r[cResT] || "").trim() : "",
+      value: isNaN(val) ? 0 : val,
+      retarg: RETARG_RX.test(name)
+    });
+  }
+  if(!camps.length){ throw new Error("Found a header but no usable rows. Check the file is the campaign table export, not a chart export."); }
+
+  var tot = {spend:0, imp:0, clicks:0, value:0};
+  camps.forEach(function(c){
+    tot.spend += c.spend; tot.imp += c.imp; tot.clicks += c.clicks; tot.value += c.value;
+    c.roas = c.spend > 0 ? c.value / c.spend : 0;
+    c.ctr = c.imp > 0 ? (c.clicks / c.imp) * 100 : 0;
+    c.cpm = c.imp > 0 ? (c.spend / c.imp) * 1000 : 0;
+    c.cpa = c.results > 0 ? c.spend / c.results : 0;
+  });
+  camps.forEach(function(c){ c.share = tot.spend > 0 ? (c.spend / tot.spend) * 100 : 0; });
+  var blended = tot.spend > 0 ? tot.value / tot.spend : 0;
+
+  /* classify */
+  camps.forEach(function(c){
+    var isLeadGen = /lead/i.test(c.resType) || /lead/i.test(c.name);
+    if(isLeadGen && c.value === 0){
+      c.cls = "hold";
+      c.why = "Lead campaign with no attributed revenue - judge it on downstream conversion, not here. Instrument that link before moving budget.";
+      return;
+    }
+    if(c.roas < 1 && c.share >= 4){
+      c.cls = "leak";
+      c.why = "Returning less than it spends at meaningful share (" + fmt(c.share,1) + "% of budget).";
+      return;
+    }
+    if(c.retarg){
+      c.cls = "retarg";
+      c.why = "Strong on paper (ROAS " + fmt(c.roas,1) + ") but its audience is fed by prospecting - headroom is capped. Test +20-30% max, never read as scalable.";
+      return;
+    }
+    if(c.roas >= 3 && c.ctr >= 1 && c.share < 45){
+      c.cls = "scale";
+      c.why = "ROAS " + fmt(c.roas,1) + " on " + fmt(c.ctr,2) + "% CTR - earning on healthy traffic, scalable.";
+      return;
+    }
+    if((c.roas > 0 && c.roas < 2 && c.share >= 4) || (c.ctr > 0 && c.ctr < 0.9 && c.share >= 4)){
+      c.cls = "fix";
+      c.why = "Underperforming the account: ROAS " + fmt(c.roas,1) + ", CTR " + fmt(c.ctr,2) + "%. Creative or objective is the suspect, not settings.";
+      return;
+    }
+    c.cls = "hold";
+    c.why = "Performing within the normal range for this account.";
+  });
+
+  var leaks = camps.filter(function(c){ return c.cls === "leak" || c.cls === "fix"; });
+  var scalers = camps.filter(function(c){ return c.cls === "scale"; });
+  var offSpend = 0;
+  leaks.forEach(function(c){ offSpend += c.spend; });
+
+  var healthy = leaks.length === 0;
+
+  /* five questions, deterministic */
+  var q = [];
+  if(healthy){
+    q.push(["Single biggest bottleneck", "There is no leak worth naming. The account is healthy: blended ROAS " + fmt(blended) + " with no campaign losing money at meaningful spend. The honest bottleneck is incrementality - the next gain comes from new creative tests, not reallocation."]);
+  } else {
+    var worst = leaks.slice().sort(function(a,b){ return (a.roas - b.roas) || (b.spend - a.spend); })[0];
+    q.push(["Single biggest bottleneck", "Allocation. " + fmt(offSpend/tot.spend*100,0) + "% of spend (" + "$" + fmt0(offSpend) + ") sits in underperforming campaigns, worst being \"" + worst.name + "\" at ROAS " + fmt(worst.roas) + ". The earning engine runs at " + (scalers.length ? "ROAS " + fmt(scalers[0].roas) : "a higher rate") + " next to it."]);
+  }
+  if(scalers.length){
+    var top = scalers.slice().sort(function(a,b){ return b.roas - a.roas; })[0];
+    q.push(["What to scale, and why", "\"" + top.name + "\": ROAS " + fmt(top.roas) + " on " + fmt(top.ctr,2) + "% CTR at " + fmt(top.share,1) + "% of budget - earning on healthy traffic, not a statistical fluke. Scale +20-30% steps, re-read after 3 days each step."]);
+  } else {
+    q.push(["What to scale, and why", "Nothing qualifies cleanly. No campaign combines ROAS above 3 with CTR above 1% at scalable share. Build the case with creative tests before adding budget anywhere."]);
+  }
+  if(leaks.length){
+    var names = leaks.map(function(c){ return "\"" + c.name + "\" (ROAS " + fmt(c.roas,1) + ")"; }).join(", ");
+    q.push(["What to pause, and why", names + ". If any exists for assist value, that claim gets one week to show view-through evidence; otherwise the budget moves."]);
+  } else {
+    q.push(["What to pause, and why", "Nothing. No campaign is leaking at meaningful spend - do not invent problems on a healthy account."]);
+  }
+  if(!healthy && scalers.length){
+    var moveAmt = Math.round(offSpend * 0.5);
+    var tgt = scalers.slice().sort(function(a,b){ return b.roas - a.roas; })[0];
+    var haircutROAS = tgt.roas * 0.75;
+    q.push(["One change before next week", "Reallocate roughly $" + fmt0(moveAmt) + " (half the underperforming spend) into \"" + tgt.name + "\". Expect compression as spend rises - haircut math says the move earns ~$" + fmt0(moveAmt * haircutROAS) + " vs ~$" + fmt0(moveAmt * (offSpend > 0 ? (leaks.reduce(function(s,c){return s+c.value;},0) / offSpend) : 0)) + " where it sits. Test passes if blended ROAS holds above " + fmt(Math.max(blended, 1) * 0.95,1) + " after 7 days."]);
+  } else if(healthy){
+    q.push(["One change before next week", "Launch one new creative test in the strongest campaign rather than touching allocation. Healthy accounts grow by testing, not reshuffling."]);
+  } else {
+    q.push(["One change before next week", "Fix measurement first: without a clean scaler the reallocation has no target. Verify the purchase event and value tracking before moving money."]);
+  }
+  var ctrIssues = camps.filter(function(c){ return !c.retarg && c.ctr > 0 && c.ctr < 0.9 && c.share >= 4; });
+  var instrIssues = camps.filter(function(c){ return /lead/i.test(c.resType) && c.value === 0; });
+  var tq = "";
+  if(ctrIssues.length === 0){ tq += "CTR clears the working threshold everywhere it matters. "; }
+  else { tq += ctrIssues.length + " campaign(s) run below 0.9% CTR on prospecting traffic - creative fatigue or audience mismatch: " + ctrIssues.map(function(c){return "\"" + c.name + "\"";}).join(", ") + ". "; }
+  if(instrIssues.length){ tq += "Instrumentation gap: " + instrIssues.map(function(c){return "\"" + c.name + "\"";}).join(", ") + " carries zero attributed revenue, so its real value is invisible - connect downstream conversion before judging it."; }
+  else { tq += "No instrumentation gaps visible in this export."; }
+  q.push(["Is traffic quality acceptable", tq]);
+
+  return {
+    level: level, camps: camps, totals: tot, blended: blended,
+    healthy: healthy, leaks: leaks, scalers: scalers, offSpend: offSpend,
+    five: q, skipped: skipped, source: sourceName
+  };
+}
+
+/* ---------------- render: audit ---------------- */
+function kpiCard(big, label, extra){
+  var c = el("div","card kpi");
+  var b = el("b", null, big);
+  c.appendChild(b);
+  var s = el("span", null, label);
+  c.appendChild(s);
+  if(extra){ var n = el("div","note",extra); n.style.marginTop = "6px"; c.appendChild(n); }
+  return c;
+}
+
+function renderAudit(){
+  var a = S.audit;
+  if(!a){
+    $("auditEmpty").style.display = "block";
+    $("auditBody").style.display = "none";
+    $("auditMeta").textContent = "";
+    return;
+  }
+  $("auditEmpty").style.display = "none";
+  $("auditBody").style.display = "block";
+  $("auditMeta").textContent = a.source + " - " + a.level + " level - " + a.camps.length + " rows" + (a.skipped ? " (" + a.skipped + " skipped: totals/blank)" : "");
+
+  var k = $("auditKpis"); k.innerHTML = "";
+  k.appendChild(kpiCard("$" + fmt0(a.totals.spend), "spend analysed"));
+  k.appendChild(kpiCard(fmt(a.blended), "blended ROAS"));
+  k.appendChild(kpiCard(a.healthy ? "Healthy" : fmt(a.offSpend / a.totals.spend * 100, 0) + "%", a.healthy ? "no leaks at meaningful spend" : "of budget underperforming"));
+  k.appendChild(kpiCard(String(a.scalers.length), "campaign(s) cleared to scale"));
+
+  var t = $("campTable");
+  var html = "<tr><th>" + esc(a.level === "campaign" ? "Campaign" : a.level) + "</th><th class='num'>Spend</th><th class='num'>Share</th><th class='num'>ROAS</th><th class='num'>CTR</th><th class='num'>CPA</th><th>Verdict</th></tr>";
+  var sorted = a.camps.slice().sort(function(x,y){ return y.spend - x.spend; });
+  sorted.forEach(function(c){
+    var cls = c.cls === "retarg" ? "retarg" : c.cls;
+    var lbl = {scale:"SCALE", hold:"HOLD", fix:"FIX", leak:"LEAK", retarg:"RETARG CAP"}[c.cls];
+    html += "<tr class='rowhl' title='" + esc(c.why) + "'><td>" + esc(c.name) + "</td>" +
+      "<td class='num'>$" + fmt0(c.spend) + "</td>" +
+      "<td class='num'>" + fmt(c.share,1) + "%</td>" +
+      "<td class='num'>" + fmt(c.roas) + "</td>" +
+      "<td class='num'>" + fmt(c.ctr,2) + "%</td>" +
+      "<td class='num'>" + (c.cpa ? "$" + fmt(c.cpa) : "-") + "</td>" +
+      "<td><span class='chip " + cls + "'>" + lbl + "</span></td></tr>";
+  });
+  t.innerHTML = html;
+  $("campCount").textContent = "hover a row for the reasoning";
+
+  var fq = $("fiveQ"); fq.innerHTML = "";
+  a.five.forEach(function(pair, idx){
+    var d = el("div","qa");
+    d.appendChild(el("b", null, (idx+1) + ". " + pair[0]));
+    d.appendChild(el("div", null, pair[1]));
+    fq.appendChild(d);
+  });
+
+  renderSim();
+  renderDash();
+  renderReport();
+}
+
+function renderSim(){
+  var a = S.audit, body = $("simBody");
+  if(!a || !a.scalers.length || !(a.leaks.length)){
+    body.textContent = "Needs a loaded account with at least one underperformer and one cleared scaler. " + (a && a.healthy ? "This account is healthy - the simulator stays quiet on purpose." : "");
+    return;
+  }
+  var tgt = a.scalers.slice().sort(function(x,y){ return y.roas - x.roas; })[0];
+  var pool = Math.round(a.offSpend);
+  var leakROAS = a.offSpend > 0 ? a.leaks.reduce(function(s,c){ return s + c.value; }, 0) / a.offSpend : 0;
+  body.innerHTML = "";
+  var row = el("div","row");
+  var lab = el("span","note","Move $0");
+  lab.style.minWidth = "110px";
+  var slider = document.createElement("input");
+  slider.type = "range"; slider.min = "0"; slider.max = String(pool); slider.value = String(Math.round(pool/2)); slider.step = "10";
+  row.appendChild(lab); row.appendChild(slider);
+  body.appendChild(row);
+  var out = el("div","out","");
+  body.appendChild(out);
+  function upd(){
+    var x = parseInt(slider.value, 10) || 0;
+    lab.textContent = "Move $" + fmt0(x);
+    var now = x * leakROAS;
+    var compressed = tgt.roas * 0.75;
+    var after = x * compressed;
+    out.innerHTML = "From underperformers into <b>" + esc(tgt.name) + "</b>:<br>" +
+      "Where it sits, that money returns about <b>$" + fmt0(now) + "</b>.<br>" +
+      "Moved (with a 25% diminishing-returns haircut on the target's ROAS " + fmt(tgt.roas,1) + " -> " + fmt(compressed,1) + "), it projects to about <b>$" + fmt0(after) + "</b>.<br>" +
+      "<span class='note'>Projection, not promise - the haircut is deliberate, and a 7-day live read settles it.</span>";
+  }
+  slider.addEventListener("input", upd);
+  upd();
+}
+
+/* ---------------- render: dashboard ---------------- */
+function renderDash(){
+  var k = $("dashKpis"); k.innerHTML = "";
+  var a = S.audit;
+  if(a){
+    k.appendChild(kpiCard("$" + fmt0(a.totals.spend), "spend under audit", a.source));
+    k.appendChild(kpiCard(fmt(a.blended), "blended ROAS"));
+    k.appendChild(kpiCard(a.healthy ? "0" : String(a.leaks.length), "campaigns leaking"));
+    k.appendChild(kpiCard(String(activeLeadCount()), "active pipeline leads"));
+  } else {
+    k.appendChild(kpiCard("-", "spend under audit", "no export loaded"));
+    k.appendChild(kpiCard("-", "blended ROAS"));
+    k.appendChild(kpiCard("3", "loops scheduled"));
+    k.appendChild(kpiCard(String(activeLeadCount()), "active pipeline leads"));
+  }
+  var v = $("dashVerdict");
+  if(a){
+    v.textContent = a.healthy
+      ? "Healthy account. No leaks at meaningful spend - growth comes from creative testing, not reshuffling."
+      : "Bottleneck found: " + fmt(a.offSpend / a.totals.spend * 100, 0) + "% of spend underperforming. The five-question read is in the audit tab.";
+    $("dashSrc").textContent = a.source;
+  } else {
+    v.textContent = "No audit loaded yet. Drop an export in the Spend Audit tab or load the sample account.";
+    $("dashSrc").textContent = "";
+  }
+  var bars = $("dashBars"); bars.innerHTML = "";
+  if(a){
+    var top = a.camps.slice().sort(function(x,y){ return y.spend - x.spend; }).slice(0,5);
+    var maxR = Math.max.apply(null, top.map(function(c){ return c.roas; }).concat([1]));
+    top.forEach(function(c){
+      var rowEl = el("div");
+      rowEl.style.cssText = "display:flex;align-items:center;gap:10px;margin-bottom:8px;";
+      var nm = el("span","note",c.name.length > 26 ? c.name.slice(0,25) + "..." : c.name);
+      nm.style.cssText = "min-width:170px;font-weight:600;color:var(--ink);font-size:12px;";
+      var tr = el("div","track"); tr.style.flex = "1";
+      var f = el("div","fill" + (c.roas < 1 ? " bad" : (c.roas < 2.5 ? " mid" : "")));
+      f.style.width = Math.max(4, Math.round(c.roas / maxR * 100)) + "%";
+      tr.appendChild(f);
+      var val = el("b", null, fmt(c.roas,1));
+      val.style.cssText = "min-width:36px;text-align:right;font-size:12px;color:var(--ink);";
+      rowEl.appendChild(nm); rowEl.appendChild(tr); rowEl.appendChild(val);
+      bars.appendChild(rowEl);
+    });
+  }
+  renderDashFunnel();
+}
+
+var STAGES = ["SOURCED","DRAFTED","SENT","REPLIED","CALL","CLIENT"];
+function activeLeadCount(){
+  return S.leads.filter(function(l){ return l.stage !== "KILLED"; }).length;
+}
+function renderDashFunnel(){
+  var d = $("dashFunnel"); d.innerHTML = "";
+  STAGES.forEach(function(st){
+    var n = S.leads.filter(function(l){ return l.stage === st; }).length;
+    var rowEl = el("div");
+    rowEl.style.cssText = "display:flex;align-items:center;gap:10px;margin-bottom:7px;";
+    var nm = el("span","note",st);
+    nm.style.cssText = "min-width:80px;font-weight:700;font-size:11px;letter-spacing:.05em;color:var(--ink);";
+    var tr = el("div","track"); tr.style.flex = "1";
+    var f = el("div","fill" + (st === "CLIENT" ? "" : " mid"));
+    f.style.width = (n === 0 ? 0 : Math.min(100, n * 20)) + "%";
+    tr.appendChild(f);
+    var val = el("b", null, String(n));
+    val.style.cssText = "min-width:20px;text-align:right;font-size:12px;color:var(--ink);";
+    rowEl.appendChild(nm); rowEl.appendChild(tr); rowEl.appendChild(val);
+    d.appendChild(rowEl);
+  });
+}
+
+/* ---------------- render: intel ---------------- */
+function ageMonths(since){
+  var p = since.split("-");
+  var start = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, 1);
+  return Math.max(0, Math.round((Date.now() - start.getTime()) / (30.44*24*3600*1000)));
+}
+function renderIntel(){
+  var filter = $("intelFilter").value, sort = $("intelSort").value;
+  var list = INTEL.filter(function(x){
+    if(filter === "local"){ return x.local; }
+    if(filter === "offshore"){ return !x.local; }
+    return true;
+  });
+  if(sort === "age"){ list = list.slice().sort(function(a,b){ return ageMonths(b.since) - ageMonths(a.since); }); }
+  else { list = list.slice().sort(function(a,b){ return a.name < b.name ? -1 : 1; }); }
+
+  var st = $("intelStats"); st.innerHTML = "";
+  st.appendChild(kpiCard("28,382", "active \"gym\" ads targeting NZ", "June 2026 run"));
+  st.appendChild(kpiCard("3,996", "active \"pilates\" ads targeting NZ"));
+  st.appendChild(kpiCard("1 / 24", "high-impression advertisers that were local"));
+
+  var t = $("intelTable");
+  var html = "<tr><th>Advertiser</th><th>Running</th><th>What</th><th>Hook that survives</th><th>Read</th></tr>";
+  list.forEach(function(x){
+    var months = ageMonths(x.since);
+    html += "<tr class='rowhl'><td>" + esc(x.name) + (x.local ? " <span class='chip scale'>LOCAL</span>" : "") + "</td>" +
+      "<td class='num'>" + months + " mo</td>" +
+      "<td>" + esc(x.what) + "</td>" +
+      "<td>" + esc(x.hook) + "</td>" +
+      "<td class='note'>" + esc(x.note) + "</td></tr>";
+  });
+  t.innerHTML = html;
+  $("intelCount").textContent = list.length + " advertisers - longevity is a proxy, labelled as such";
+
+  var p = $("patterns"); p.innerHTML = "";
+  PATTERNS.forEach(function(pair){
+    var d = el("div","qa");
+    d.appendChild(el("b", null, pair[0]));
+    d.appendChild(el("div", null, pair[1]));
+    p.appendChild(d);
+  });
+}
+
+/* ---------------- render: pipeline ---------------- */
+function saveLeads(){ lsSet(LS_LEADS, JSON.stringify(S.leads)); }
+function renderPipeline(){
+  var stats = $("pipeStats"); stats.innerHTML = "";
+  stats.appendChild(kpiCard(String(activeLeadCount()), "active leads"));
+  stats.appendChild(kpiCard(String(S.leads.filter(function(l){ return l.stage === "DRAFTED"; }).length), "drafted, awaiting send"));
+  stats.appendChild(kpiCard(String(S.leads.filter(function(l){ return l.stage === "REPLIED" || l.stage === "CALL"; }).length), "in conversation"));
+  stats.appendChild(kpiCard(String(S.leads.filter(function(l){ return l.stage === "CLIENT"; }).length), "clients"));
+
+  var t = $("leadTable");
+  var html = "<tr><th>Lead</th><th>What</th><th>Evidence of spend</th><th>Observable gap</th><th>Stage</th><th></th></tr>";
+  S.leads.forEach(function(l, idx){
+    var sel = "<select data-lead='" + idx + "' class='stageSel'>";
+    STAGES.concat(["KILLED"]).forEach(function(st){
+      sel += "<option" + (l.stage === st ? " selected" : "") + ">" + st + "</option>";
+    });
+    sel += "</select>";
+    html += "<tr class='rowhl'><td>" + esc(l.name) + "</td><td>" + esc(l.what) + "</td>" +
+      "<td class='note'>" + esc(l.ev) + "</td><td class='note'>" + esc(l.gap) + "</td>" +
+      "<td>" + sel + "<div class='note'>since " + esc(l.date) + "</div></td>" +
+      "<td><button class='btn ghost sm delLead' data-lead='" + idx + "'>Remove</button></td></tr>";
+  });
+  t.innerHTML = html;
+  var sels = t.querySelectorAll(".stageSel");
+  var i;
+  for(i=0;i<sels.length;i++){
+    sels[i].addEventListener("change", function(){
+      var li = parseInt(this.getAttribute("data-lead"), 10);
+      S.leads[li].stage = this.value;
+      S.leads[li].date = new Date().toISOString().slice(0,10);
+      saveLeads(); renderPipeline(); renderDash();
+    });
+  }
+  var dels = t.querySelectorAll(".delLead");
+  for(i=0;i<dels.length;i++){
+    dels[i].addEventListener("click", function(){
+      var li = parseInt(this.getAttribute("data-lead"), 10);
+      S.leads.splice(li, 1);
+      saveLeads(); renderPipeline(); renderDash();
+    });
+  }
+}
+
+/* ---------------- render: report ---------------- */
+function renderReport(){
+  var a = S.audit;
+  var r = $("repSheet");
+  var today = new Date().toLocaleDateString("en-NZ", {day:"numeric", month:"long", year:"numeric"});
+  var html = "<h2>Paid Social Report</h2><div class='sub'>Prepared " + today + " - Paid Social OS - Ethan Bouterey</div>";
+  if(a){
+    html += "<h3>Account: " + esc(a.source) + "</h3>";
+    html += "<p style='font-size:13.5px;'>Spend analysed: <b>$" + fmt0(a.totals.spend) + "</b> across " + a.camps.length + " " + esc(a.level) + "s. Blended ROAS <b>" + fmt(a.blended) + "</b>. " + (a.healthy ? "The account is healthy - no leaks at meaningful spend." : "<b>" + fmt(a.offSpend / a.totals.spend * 100, 0) + "%</b> of budget is underperforming and reallocation is the first move.") + "</p>";
+    html += "<h3>The five questions</h3>";
+    a.five.forEach(function(pair, idx){
+      html += "<p style='font-size:13.5px;margin-bottom:9px;'><b>" + (idx+1) + ". " + esc(pair[0]) + ".</b> " + esc(pair[1]) + "</p>";
+    });
+  } else {
+    html += "<p class='note'>No audit loaded - the account section will populate when an export is dropped into Spend Audit.</p>";
+  }
+  html += "<h3>Market context (June 2026 intel run)</h3>";
+  html += "<p style='font-size:13.5px;'>28,382 active ads match \"gym\" targeting NZ; 3,996 match \"pilates\". Only 1 of 24 high-impression advertisers in the sample was a local business - offshore funnels own the volume while the local feed sits nearly empty. Longest-surviving structures: the quiz-funnel listicle (running since Jan 2024), discredit-the-alternative hooks, 28-day challenge framing, and risk reversal as table stakes. Ad longevity is used as a proxy for effectiveness and is labelled as such.</p>";
+  html += "<h3>Method and honesty notes</h3>";
+  html += "<p style='font-size:13.5px;'>Account analysis is computed deterministically from the uploaded export in the browser - the file never leaves the machine. Retargeting performance is never read as scalable (its audience is fed by prospecting). Reallocation projections carry a 25% diminishing-returns haircut. Healthy accounts are reported as healthy. Competitive data comes from Meta&rsquo;s public Ad Library.</p>";
+  r.innerHTML = html;
+}
+
+/* ---------------- assistant ---------------- */
+var history = [];
+var busy = false;
+
+function appContextBlock(){
+  var lines = [];
+  if(S.audit){
+    var a = S.audit;
+    lines.push("LOADED AUDIT (" + a.source + ", " + a.level + " level): spend $" + fmt0(a.totals.spend) + ", blended ROAS " + fmt(a.blended) + ", " + (a.healthy ? "healthy - no leaks" : a.leaks.length + " underperformer(s), " + fmt(a.offSpend/a.totals.spend*100,0) + "% of budget off"));
+    a.camps.forEach(function(c){
+      lines.push("- " + c.name + ": spend $" + fmt0(c.spend) + " (" + fmt(c.share,1) + "%), ROAS " + fmt(c.roas) + ", CTR " + fmt(c.ctr,2) + "%, verdict " + c.cls.toUpperCase() + " (" + c.why + ")");
+    });
+    a.five.forEach(function(p,i){ lines.push("Q" + (i+1) + " " + p[0] + ": " + p[1]); });
+  } else {
+    lines.push("NO AUDIT LOADED yet - suggest loading the sample or dropping an export in Spend Audit.");
+  }
+  lines.push("PIPELINE: " + activeLeadCount() + " active leads. " + STAGES.map(function(st){ return st + ":" + S.leads.filter(function(l){return l.stage===st;}).length; }).join(" "));
+  lines.push("INTEL (June 2026 real run): 28,382 NZ gym ads, 3,996 pilates, 1 of 24 high-impression advertisers local. Watchlist: " + INTEL.map(function(x){ return x.name + " (since " + x.since + ")"; }).join(", "));
+  return lines.join("\n");
+}
+
+var BASE_PROMPT = [
+  "You are the operator assistant inside Paid Social OS, a Meta ads workspace built by Ethan Bouterey (New Plymouth, NZ).",
+  "You can see the live workspace state injected below. Ground every answer in it - quote real numbers from it.",
+  "Style: concise, analyst-grade, plain hyphens never em-dashes, no emoji, under 150 words unless asked for a draft.",
+  "Hard rules: never fabricate data not present in the state; never claim an ad is profitable without the numbers; retargeting is never scalable (its pool is fed by prospecting); reallocation projections carry haircuts; healthy accounts get told they are healthy; sends are the operator's, never claim something was sent.",
+  "If asked for a client email or summary, write it in a direct, warm, professional voice with no corporate filler."
+].join("\n");
+
+var APP_DEMO = [
+  {k:["audit","first","do","account","leak","scale"], f:function(){
+    if(!S.audit){ return "No account is loaded yet - open Spend Audit and either drop a Meta CSV export or click Load sample account. The engine computes everything locally and the five-question read appears instantly."; }
+    var a = S.audit;
+    if(a.healthy){ return "The loaded account (" + a.source + ") is healthy: blended ROAS " + fmt(a.blended) + ", no leaks at meaningful spend. First move: a new creative test in the strongest campaign, not reallocation. The five questions in Spend Audit carry the details."; }
+    return "Loaded: " + a.source + ". Blended ROAS " + fmt(a.blended) + " but " + fmt(a.offSpend/a.totals.spend*100,0) + "% of budget is underperforming. First move is in Q4 of the five questions: reallocate from the named leaks into the cleared scaler, with the haircut math shown in the simulator. Hover any campaign row for the reasoning.";
+  }},
+  {k:["intel","advertiser","copy","local","market"], f:function(){
+    return "For a local client, the structure worth copying is the quiz-funnel listicle (running since Jan 2024 - the most validated shape in the niche) paired with a micro-specific outcome promise. The only local advertiser sustaining long spend pairs a catalogue with financing objection-killers. And the bigger point from the June run: the local feed is nearly empty, so a decent native creative has the town to itself.";
+  }},
+  {k:["pipeline","lead","summar","funnel"], f:function(){
+    return "Pipeline right now: " + activeLeadCount() + " active leads - " + STAGES.map(function(st){ var n = S.leads.filter(function(l){return l.stage===st;}).length; return n ? n + " " + st : null; }).filter(Boolean).join(", ") + ". Drafted leads are waiting on sends, which are the operator's alone. The steward loop ages these weekly and preps follow-ups when sends go quiet 7+ days.";
+  }},
+  {k:["email","draft","client","write"], f:function(){
+    if(!S.audit || S.audit.healthy){ return "Load an account with a leak first and I can draft around real numbers. With a key in Settings, the live AI writes the full email grounded in the audit."; }
+    var a = S.audit; var worst = a.leaks[0];
+    return "Demo draft:\n\nHi [name],\n\nQuick flag from this week's audit: \"" + worst.name + "\" is returning " + fmt(worst.roas) + " on the dollar at " + fmt(worst.share,1) + "% of budget. I recommend we move half of that spend into the strongest performer and re-read in 7 days - projected uplift is in the attached report, haircut already applied.\n\nWorth a 15-minute call this week?\n\n[your name]";
+  }}
+];
+
+function addMsg(role, text){
+  var d = el("div", "m " + role, text);
+  $("msgs").appendChild(d);
+  $("msgs").scrollTop = $("msgs").scrollHeight;
+  return d;
+}
+
+function demoAnswer(q){
+  var lower = q.toLowerCase();
+  var best = null, bestScore = 0;
+  APP_DEMO.forEach(function(item){
+    var score = 0;
+    item.k.forEach(function(kw){ if(lower.indexOf(kw) !== -1){ score++; } });
+    if(score > bestScore){ bestScore = score; best = item; }
+  });
+  if(best){ return best.f(); }
+  return "Demo mode reads the live workspace: ask about the loaded audit, the intel watchlist, or the pipeline state. For free-form answers, add an Anthropic API key in Settings - it stays on this machine.";
+}
+
+function liveAnswer(q){
+  var turns = history.slice(-8);
+  turns.push({role:"user", content:q});
+  return fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "x-api-key": S.key,
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true",
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 600,
+      system: BASE_PROMPT + "\n\n=== LIVE WORKSPACE STATE ===\n" + appContextBlock(),
+      messages: turns
+    })
+  }).then(function(r){
+    if(r.status === 401){ throw new Error("auth"); }
+    if(!r.ok){ throw new Error("status " + r.status); }
+    return r.json();
+  }).then(function(data){
+    var out = "";
+    if(data && data.content){
+      data.content.forEach(function(b){ if(b.type === "text"){ out += b.text; } });
+    }
+    return out || "No text returned - try rephrasing.";
+  });
+}
+
+function sendChat(){
+  if(busy){ return; }
+  var q = $("inp").value.replace(/\s+/g," ").trim();
+  if(!q){ return; }
+  $("inp").value = "";
+  addMsg("user", q);
+  busy = true; $("send").disabled = true;
+  var think = addMsg("bot", "...");
+  if(S.key){
+    liveAnswer(q).then(function(text){
+      think.textContent = text;
+      history.push({role:"user", content:q});
+      history.push({role:"assistant", content:text});
+    }).catch(function(err){
+      think.textContent = (err && err.message === "auth")
+        ? "Key rejected (401). Check it in Settings, or remove it to use demo mode."
+        : "API unreachable (" + err.message + "). Demo answer:\n\n" + demoAnswer(q);
+    }).then(function(){ busy = false; $("send").disabled = false; $("inp").focus(); });
+  } else {
+    window.setTimeout(function(){
+      think.textContent = demoAnswer(q);
+      busy = false; $("send").disabled = false; $("inp").focus();
+    }, 300);
+  }
+}
+
+/* ---------------- AI narrative on audit ---------------- */
+function aiNarrative(){
+  if(!S.audit){ return; }
+  if(!S.key){
+    showView("settings");
+    window.alert("Add an Anthropic API key in Settings first - the narrative uses the live AI. The deterministic five-question read works without it.");
+    return;
+  }
+  var btn = $("aiNarrate");
+  btn.disabled = true; btn.textContent = "Writing narrative...";
+  var q = "Write a 150-word executive narrative of this audit for a client email: lead with the verdict, name the bottleneck and the single move, close with the expected check-in. Plain language, no jargon.";
+  liveAnswer(q).then(function(text){
+    var d = el("div","qa");
+    d.style.borderLeftColor = "#6B5BD2";
+    d.appendChild(el("b", null, "AI narrative"));
+    d.appendChild(el("div", null, text));
+    $("fiveQ").appendChild(d);
+  }).catch(function(err){
+    window.alert("Narrative failed: " + err.message);
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "AI narrative (needs API key)";
+  });
+}
+
+/* ---------------- views + wiring ---------------- */
+var TITLES = {
+  dashboard:["Dashboard","Workspace overview"],
+  audit:["Spend Audit","Drop an export - the engine runs locally"],
+  intel:["Market Intel","Meta Ad Library, June 2026 run - refreshed by the Monday loop"],
+  pipeline:["Pipeline","Lead engine - gated, dated, steward-managed"],
+  reports:["Reports","Client-ready, assembled from live workspace data"],
+  assistant:["AI Assistant","Grounded in whatever this workspace has loaded"],
+  settings:["Settings","Keys and workspace data"]
+};
+
+function showView(v){
+  S.view = v;
+  var views = document.querySelectorAll(".view");
+  var i;
+  for(i=0;i<views.length;i++){ views[i].classList.remove("on"); }
+  $("view-" + v).classList.add("on");
+  var items = document.querySelectorAll(".nitem");
+  for(i=0;i<items.length;i++){
+    items[i].classList.toggle("on", items[i].getAttribute("data-v") === v);
+  }
+  $("topTitle").textContent = TITLES[v][0];
+  $("topCrumb").textContent = TITLES[v][1];
+}
+
+function ingestText(text, name){
+  try {
+    S.audit = buildAudit(text, name);
+    S.auditSource = name;
+    var al = $("auditAlert");
+    al.className = "alert ok";
+    al.textContent = "Parsed " + S.audit.camps.length + " rows from " + name + " (" + S.audit.level + " level). Analysis below.";
+    renderAudit();
+  } catch(e){
+    var al2 = $("auditAlert");
+    al2.className = "alert err";
+    al2.textContent = e.message;
+  }
+}
+
+function init(){
+  /* load persisted */
+  var savedLeads = lsGet(LS_LEADS);
+  S.leads = savedLeads ? JSON.parse(savedLeads.replace(/[\r\n]+/g, " ")) : DEMO_LEADS.slice();
+  var savedKey = lsGet(LS_KEY);
+  if(savedKey){ S.key = savedKey; }
+  updateAiPill();
+
+  /* nav */
+  var items = document.querySelectorAll(".nitem");
+  var i;
+  for(i=0;i<items.length;i++){
+    items[i].addEventListener("click", function(){ showView(this.getAttribute("data-v")); });
+  }
+  var gos = document.querySelectorAll("[data-go]");
+  for(i=0;i<gos.length;i++){
+    gos[i].addEventListener("click", function(){ showView(this.getAttribute("data-go")); });
+  }
+  $("topAsk").addEventListener("click", function(){ showView("assistant"); window.setTimeout(function(){ $("inp").focus(); }, 200); });
+
+  /* audit wiring */
+  $("loadSample").addEventListener("click", function(){ ingestText(SAMPLE_CSV, "Sample account (illustrative)"); });
+  $("clearAudit").addEventListener("click", function(){
+    S.audit = null;
+    $("auditAlert").className = "alert";
+    renderAudit(); renderDash(); renderReport();
+  });
+  $("file").addEventListener("change", function(){
+    if(!this.files || !this.files[0]){ return; }
+    var f = this.files[0];
+    var reader = new FileReader();
+    reader.onload = function(){ ingestText(String(reader.result), f.name); };
+    reader.onerror = function(){
+      var al = $("auditAlert");
+      al.className = "alert err";
+      al.textContent = "Could not read that file. Try re-exporting it from Ads Manager.";
+    };
+    reader.readAsText(f);
+  });
+  var drop = $("drop");
+  drop.addEventListener("dragover", function(e){ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop", function(e){
+    e.preventDefault(); drop.classList.remove("over");
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+      var f = e.dataTransfer.files[0];
+      var reader = new FileReader();
+      reader.onload = function(){ ingestText(String(reader.result), f.name); };
+      reader.readAsText(f);
+    }
+  });
+  $("aiNarrate").addEventListener("click", aiNarrative);
+
+  /* intel wiring */
+  $("intelFilter").addEventListener("change", renderIntel);
+  $("intelSort").addEventListener("change", renderIntel);
+
+  /* pipeline wiring */
+  $("addLead").addEventListener("click", function(){ $("leadModal").classList.add("on"); });
+  $("lmCancel").addEventListener("click", function(){ $("leadModal").classList.remove("on"); });
+  $("lmSave").addEventListener("click", function(){
+    var name = $("lmName").value.trim();
+    if(!name){ window.alert("A lead needs a name."); return; }
+    S.leads.push({
+      name: name,
+      what: $("lmWhat").value.trim(),
+      ev: $("lmEv").value.trim(),
+      gap: $("lmGap").value.trim(),
+      stage: $("lmStage").value,
+      date: new Date().toISOString().slice(0,10)
+    });
+    saveLeads();
+    $("leadModal").classList.remove("on");
+    $("lmName").value = ""; $("lmWhat").value = ""; $("lmEv").value = ""; $("lmGap").value = "";
+    renderPipeline(); renderDash();
+  });
+  $("resetLeads").addEventListener("click", function(){
+    S.leads = DEMO_LEADS.slice();
+    saveLeads(); renderPipeline(); renderDash();
+  });
+
+  /* assistant wiring */
+  $("send").addEventListener("click", sendChat);
+  $("inp").addEventListener("keydown", function(e){ if(e.key === "Enter"){ sendChat(); } });
+  var sugs = document.querySelectorAll(".sug");
+  for(i=0;i<sugs.length;i++){
+    sugs[i].addEventListener("click", function(){ $("inp").value = this.textContent; sendChat(); });
+  }
+
+  /* settings wiring */
+  $("saveKey").addEventListener("click", function(){
+    S.key = $("keyInput").value.trim();
+    if(S.key){ lsSet(LS_KEY, S.key); } else { lsDel(LS_KEY); }
+    updateAiPill(); renderKeyState();
+  });
+  $("clearKey").addEventListener("click", function(){
+    S.key = ""; $("keyInput").value = ""; lsDel(LS_KEY);
+    updateAiPill(); renderKeyState();
+  });
+  $("wipeAll").addEventListener("click", function(){
+    lsDel(LS_LEADS); lsDel(LS_KEY);
+    S.leads = DEMO_LEADS.slice(); S.key = ""; $("keyInput").value = "";
+    updateAiPill(); renderKeyState(); renderPipeline(); renderDash();
+  });
+  renderKeyState();
+
+  /* initial renders */
+  renderDash(); renderIntel(); renderPipeline(); renderReport(); renderAudit();
+  addMsg("sys", "Assistant online. Demo mode reads the live workspace state; add a key in Settings for full AI answers grounded in whatever is loaded.");
+  addMsg("bot", "Ready. Load the sample account in Spend Audit and ask me what to do first - or drop a real export in.");
+}
+
+function updateAiPill(){
+  var p = $("aiPill");
+  if(S.key){ p.className = "pill live"; p.textContent = "AI: live"; }
+  else { p.className = "pill demo"; p.textContent = "AI: demo mode"; }
+}
+function renderKeyState(){
+  $("keyState").textContent = S.key ? "A key is saved on this machine. The assistant and audit narratives run live." : "No key saved. Everything still works - the assistant answers from workspace state, the audit is fully deterministic.";
+}
+
+init();
+</script>
+</body>
+</html>

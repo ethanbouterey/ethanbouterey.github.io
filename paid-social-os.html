@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paid Social OS - Meta ads audited nightly, upgraded with AI | Ethan Bouterey</title>
+<meta name="description" content="The self-running Meta ads system: competitive intel weekly, every account audited nightly, a pipeline that refills itself, and an AI assistant that answers for every dollar.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F4731F;--orange-d:#D95F10;--orange-t:#FFF1E7;
+    --ink:#101828;--body:#475467;--mut:#667085;
+    --bg:#FFFFFF;--soft:#F8F9FB;--line:#E7EAF0;--card:#FFFFFF;
+    --navy:#0E1726;--green:#12915E;--green-t:#E8F6EF;--red:#D7484F;
+    --sh:0 1px 2px rgba(16,24,40,.05),0 8px 28px rgba(16,24,40,.07);
+    --r:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--body);font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);letter-spacing:-.02em;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{padding:76px 0;}
+  .center{text-align:center;}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);background:var(--orange-t);padding:5px 14px;border-radius:999px;margin-bottom:16px;}
+  h2{font-size:34px;line-height:1.2;margin-bottom:12px;font-weight:800;}
+  .lede{font-size:17.5px;max-width:660px;margin:0 auto 8px;}
+  .left .lede{margin:0 0 8px;}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav .row{display:flex;align-items:center;gap:26px;height:66px;}
+  .logo{display:flex;align-items:center;gap:9px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;margin-right:auto;}
+  .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--orange),#FF9D5C);display:inline-block;}
+  .nav a.lnk{color:var(--body);text-decoration:none;font-size:14.5px;font-weight:600;}
+  .nav a.lnk:hover{color:var(--ink);}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;transition:background .15s;}
+  .btn:hover{background:var(--orange-d);}
+  .btn.sm{padding:9px 18px;font-size:14px;}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--ink);background:#fff;}
+  .btn.dark{background:var(--navy);}
+  .btn.dark:hover{background:#1B2940;}
+
+  /* hero */
+  .hero{padding:84px 0 64px;background:
+    radial-gradient(900px 420px at 85% -10%, rgba(244,115,31,.10), transparent 60%),
+    radial-gradient(700px 380px at -10% 20%, rgba(244,115,31,.06), transparent 60%);}
+  .hero .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;}
+  h1{font-size:50px;line-height:1.08;font-weight:800;margin-bottom:18px;}
+  h1 em{font-style:normal;color:var(--orange);}
+  .hero p.big{font-size:19px;margin-bottom:28px;max-width:520px;}
+  .trust{font-size:13.5px;color:var(--mut);margin-top:16px;}
+
+  /* dashboard mock */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden;}
+  .mock .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--soft);}
+  .mock .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block;}
+  .mock .bar span{font-size:12.5px;color:var(--mut);font-weight:600;margin-left:6px;}
+  .mock .body{padding:20px;}
+  .mock .row1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+  .mock .row1 b{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:var(--ink);}
+  .chip{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;}
+  .chip.ok{background:var(--green-t);color:var(--green);}
+  .chip.warn{background:#FDEEEA;color:var(--red);}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+  .kpi{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;}
+  .kpi b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;color:var(--ink);}
+  .kpi span{font-size:11.5px;color:var(--mut);}
+  .bars{margin:6px 0 14px;}
+  .brow{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .brow span{font-size:12px;color:var(--body);min-width:148px;font-weight:600;}
+  .track{flex:1;height:9px;background:var(--soft);border-radius:99px;overflow:hidden;}
+  .fill{height:100%;border-radius:99px;background:var(--green);}
+  .fill.bad{background:var(--red);}
+  .fill.mid{background:var(--orange);}
+  .brow b{font-size:12px;color:var(--ink);min-width:38px;text-align:right;}
+  .mock .foot{border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;color:var(--body);}
+  .mock .foot b{color:var(--orange);}
+  .samplenote{font-size:11px;color:var(--mut);text-align:right;margin-top:8px;}
+
+  /* stats strip */
+  .strip{background:var(--navy);color:#fff;padding:42px 0;}
+  .strip .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;}
+  .strip b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;color:#fff;}
+  .strip span{font-size:13.5px;color:#9DA9BF;}
+
+  /* feature cards */
+  .cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:38px;text-align:left;}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh);}
+  .fcard .ic{width:42px;height:42px;border-radius:11px;background:var(--orange-t);display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .fcard .ic svg{stroke:var(--orange);}
+  .fcard h3{font-size:18px;margin-bottom:7px;}
+  .fcard p{font-size:14.5px;}
+
+  /* alternating modules */
+  .mod{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  .mod.rev .txt{order:2;} .mod.rev .vis{order:1;}
+  .mod h2{font-size:30px;}
+  .mod .txt p{margin-bottom:14px;font-size:16px;}
+  .mod ul{list-style:none;margin:14px 0;}
+  .mod li{padding-left:28px;position:relative;margin-bottom:10px;font-size:15px;}
+  .mod li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--green-t);}
+  .mod li::after{content:"";position:absolute;left:5px;top:11.5px;width:6px;height:3.5px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px;}
+  .panel h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:8px;border-bottom:1px solid var(--line);font-family:'Plus Jakarta Sans',sans-serif;}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top;}
+  td:first-child{font-weight:700;color:var(--ink);}
+  tr:last-child td{border-bottom:none;}
+  .qa{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin-bottom:9px;background:var(--card);}
+  .qa b{color:var(--ink);font-size:14px;display:block;font-family:'Plus Jakarta Sans',sans-serif;}
+  .qa span{font-size:13.5px;}
+  .gapcall{background:var(--orange-t);border:1px solid #F8D8BF;border-radius:var(--r);padding:18px 20px;margin-top:14px;}
+  .gapcall b{color:var(--orange-d);font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;display:block;margin-bottom:4px;}
+  .gapcall p{font-size:14px;}
+  .frame{width:100%;height:620px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-top:16px;display:none;box-shadow:var(--sh);}
+
+  /* chat */
+  .chatwrap{max-width:680px;margin:34px auto 0;}
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden;text-align:left;}
+  .chat .head{background:var(--navy);color:#fff;padding:15px 20px;display:flex;align-items:center;gap:11px;}
+  .chat .head .mark{width:22px;height:22px;border-radius:6px;}
+  .chat .head b{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;}
+  .chat .head span{font-size:12px;color:#9DA9BF;margin-left:auto;}
+  .msgs{height:340px;overflow-y:auto;padding:18px;background:var(--soft);}
+  .m{max-width:82%;padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.55;margin-bottom:10px;white-space:pre-wrap;}
+  .m.bot{background:#fff;border:1px solid var(--line);color:var(--body);border-bottom-left-radius:4px;}
+  .m.user{background:var(--orange);color:#fff;margin-left:auto;border-bottom-right-radius:4px;}
+  .m.sys{background:transparent;border:1px dashed var(--line);color:var(--mut);font-size:12.5px;max-width:100%;}
+  .keyrow,.inrow{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--line);background:#fff;}
+  .keyrow input,.inrow input{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);outline:none;}
+  .keyrow input:focus,.inrow input:focus{border-color:var(--orange);}
+  .keyrow{background:var(--soft);}
+  .keyrow .note{font-size:11.5px;color:var(--mut);align-self:center;max-width:200px;line-height:1.4;}
+  .suggest{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 2px;background:var(--soft);}
+  .sug{font-size:12px;border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:5px 12px;cursor:pointer;font-family:'Inter',sans-serif;}
+  .sug:hover{border-color:var(--orange);color:var(--orange-d);}
+
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;text-align:left;}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--sh);display:flex;flex-direction:column;}
+  .price.hot{border:2px solid var(--orange);position:relative;}
+  .price .pop{position:absolute;top:-12px;left:24px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 12px;border-radius:999px;}
+  .price h3{font-size:17px;margin-bottom:4px;}
+  .price .amt{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:var(--ink);margin:8px 0 2px;}
+  .price .per{font-size:12.5px;color:var(--mut);margin-bottom:14px;}
+  .price ul{list-style:none;margin-bottom:20px;}
+  .price li{padding-left:24px;position:relative;font-size:13.5px;margin-bottom:8px;}
+  .price li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(40deg);}
+  .price .btn{margin-top:auto;text-align:center;}
+  .pilot{margin-top:18px;background:var(--navy);border-radius:var(--r);padding:30px;color:#C9D2E0;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;}
+  .pilot h3{color:#fff;font-size:21px;margin-bottom:8px;}
+  .pilot p{font-size:14.5px;}
+  .pilot .wk{font-size:13.5px;border-left:2px solid var(--orange);padding-left:12px;margin-bottom:9px;}
+  .pilot .wk b{color:#fff;}
+
+  /* honest band + cta */
+  .honest{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .honest .inner{max-width:760px;margin:0 auto;text-align:center;}
+  .cta{background:linear-gradient(120deg,var(--orange),#FF9148);color:#fff;text-align:center;}
+  .cta h2{color:#fff;font-size:32px;}
+  .cta p{color:#FFE4CF;margin-bottom:24px;font-size:16.5px;}
+
+  footer{padding:34px 0;font-size:13.5px;color:var(--mut);}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  footer a{color:var(--orange-d);text-decoration:none;font-weight:600;}
+
+  /* floating chat launcher */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;background:var(--navy);color:#fff;border:none;border-radius:999px;padding:13px 20px;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(16,24,40,.25);display:flex;align-items:center;gap:9px;}
+  .fab .mark{width:18px;height:18px;border-radius:5px;}
+  .fab:hover{background:#1B2940;}
+
+  @media(max-width:880px){
+    .hero .cols,.mod,.pilot{grid-template-columns:1fr;}
+    .mod.rev .txt{order:1;} .mod.rev .vis{order:2;}
+    h1{font-size:36px;} h2{font-size:27px;}
+    .strip .grid{grid-template-columns:repeat(2,1fr);}
+    .cards4,.prices{grid-template-columns:1fr;}
+    .nav a.lnk{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav"><div class="wrap row">
+  <a class="logo" href="#top"><span class="mark"></span>Paid Social OS</a>
+  <a class="lnk" href="#system">System</a>
+  <a class="lnk" href="#intel">Intel</a>
+  <a class="lnk" href="#audit">Audit</a>
+  <a class="lnk" href="#assistant">AI Assistant</a>
+  <a class="lnk" href="#pricing">Pricing</a>
+  <a class="btn sm" href="#pricing">Start with a free audit</a>
+</div></div>
+
+<section class="hero" id="top"><div class="wrap cols">
+  <div>
+    <span class="eyebrow">Meta ads, run as a system</span>
+    <h1>Your ad spend, <em>audited nightly.</em> Your market, watched weekly.</h1>
+    <p class="big">Paid Social OS is a self-running Meta ads engine: competitive intelligence every Monday, a five-question audit of any account by morning, a pipeline that refills itself, and an AI assistant that answers for every dollar.</p>
+    <a class="btn" href="#pricing">Start with a free audit</a>
+    <a class="btn ghost" href="#assistant">Ask the AI about this system</a>
+    <p class="trust">Built in New Zealand. Every number on this page comes from a real system run, not a brochure.</p>
+  </div>
+  <div>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><span>Nightly audit - account overview</span></div>
+      <div class="body">
+        <div class="row1"><b>Account health</b><span class="chip warn">Bottleneck found</span></div>
+        <div class="kpis">
+          <div class="kpi"><b>5.37</b><span>blended ROAS</span></div>
+          <div class="kpi"><b>$16,983</b><span>spend analysed</span></div>
+          <div class="kpi"><b>31%</b><span>budget off-objective</span></div>
+        </div>
+        <div class="bars">
+          <div class="brow"><span>Lookalike - Purchases</span><div class="track"><div class="fill" style="width:84%"></div></div><b>5.9</b></div>
+          <div class="brow"><span>Prospecting - Broad</span><div class="track"><div class="fill" style="width:55%"></div></div><b>3.5</b></div>
+          <div class="brow"><span>Interest - Fitness</span><div class="track"><div class="fill mid" style="width:28%"></div></div><b>1.9</b></div>
+          <div class="brow"><span>Awareness - Reach</span><div class="track"><div class="fill bad" style="width:10%"></div></div><b>0.6</b></div>
+        </div>
+        <div class="foot">Next move: <b>reallocate ~$1,250</b> from off-objective campaigns into Lookalike. Expected ROAS compression named up front - test passes if it holds above 4 after 7 days.</div>
+      </div>
+    </div>
+    <div class="samplenote">Sample account data - illustrative, every figure computed by the real engine.</div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap grid">
+  <div><b>3</b><span>autonomous loops on schedule</span></div>
+  <div><b>65</b><span>automated checks behind the audit engine</span></div>
+  <div><b>28,382</b><span>live competitor ads scanned in one niche run</span></div>
+  <div><b>~5c</b><span>cost of a weekly intelligence run</span></div>
+</div></div>
+
+<section id="system"><div class="wrap center">
+  <span class="eyebrow">What it does</span>
+  <h2>Everything an ads team does, wired into one machine</h2>
+  <p class="lede">Most accounts fail in the gaps between tools. This system closes the gaps by being one engine with a human verifying every decision.</p>
+  <div class="cards4">
+    <div class="fcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>AI-assisted insight, evidence first</h3><p>The audit engine reads any Meta export and answers the five questions a senior buyer would - bottleneck, scale, pause, the one change, traffic quality - with the numbers shown, never vibes.</p></div>
+    <div class="fcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg></div><h3>Spot the leak before it costs a quarter</h3><p>Momentum detection reads daily breakdowns for creative fatigue and cost creep. Off-objective spend gets named with its blended return next to the campaigns that earn.</p></div>
+    <div class="fcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Walk into every meeting knowing the market</h3><p>Weekly pulls from Meta&rsquo;s public Ad Library: who entered your niche, who switched off, which hooks survive. Ad longevity is the proxy for what earns - and it is labelled as a proxy.</p></div>
+    <div class="fcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><h3>A pipeline that refills itself</h3><p>Every business currently running ads has, by definition, budget. The system finds them, gates them hard, researches survivors and drafts the outreach. A human presses send.</p></div>
+  </div>
+</div></section>
+
+<section id="intel" style="background:var(--soft);"><div class="wrap mod">
+  <div class="txt left">
+    <span class="eyebrow">Market intel - live module</span>
+    <h2>Know what your competitors pay to keep running</h2>
+    <p>Every Monday at 6:30am the system pulls what is actually live in your niche. The June run scanned a market of 28,382 active "gym" ads targeting NZ and found exactly one local business in the high-impression tier.</p>
+    <ul>
+      <li>Longevity board: ads running 12+ months are ads someone keeps paying for</li>
+      <li>Week-on-week delta: who entered, who quit, what changed</li>
+      <li>Hooks and structures filed with evidence, ready for your next creative round</li>
+    </ul>
+    <div class="gapcall"><b>The kind of finding it produces</b><p>NZ fitness demand is soaked by offshore app funnels while local businesses barely advertise - and the locals who do show miswired buttons and single creatives running 18 months untested. That gap is an acquisition strategy on its own.</p></div>
+  </div>
+  <div class="vis"><div class="panel">
+    <h4>Longevity board - real June 2026 run</h4>
+    <table>
+      <tr><th>Advertiser</th><th>Since</th><th>What keeps earning</th></tr>
+      <tr><td>Tori Repa</td><td>Jan 2024</td><td>Quiz funnel: 1-min test, personal plan, 4-week result</td></tr>
+      <tr><td>Lhanel</td><td>Dec 2024</td><td>"Treadmills are outdated" + 30-day guarantee</td></tr>
+      <tr><td>Flex Fitness NZ</td><td>Dec 2024</td><td>The one local: catalogue + pay-later objection killers</td></tr>
+      <tr><td>WISKII Active</td><td>Dec 2024</td><td>Pure brand creative, minimal copy</td></tr>
+      <tr><td>Setgraph</td><td>Jul 2025</td><td>Tiny page, efficient feature ad - spend discipline</td></tr>
+    </table>
+  </div></div>
+</div></section>
+
+<section id="audit"><div class="wrap mod rev">
+  <div class="txt left">
+    <span class="eyebrow">Spend audit - live module</span>
+    <h2>Every dollar answers five questions</h2>
+    <p>Drop a Meta export in and get the read a senior buyer would give, by morning. The engine runs in your browser - account data never leaves your machine - and it shipped only after 65 automated checks.</p>
+    <ul>
+      <li>Survives real exports: EU and US formats, totals rows, garbage files fail loudly</li>
+      <li>Knows retargeting is only cheap while prospecting feeds it</li>
+      <li>Reallocation projections get a diminishing-returns haircut, never straight-line math</li>
+      <li>On a healthy account it says: this is healthy</li>
+    </ul>
+    <button class="btn" id="loadAgent">Open the audit agent here</button>
+    <a class="btn ghost" href="paid-social-audit.html" target="_blank" rel="noopener">Open in its own tab</a>
+  </div>
+  <div class="vis">
+    <div class="qa"><b>1. Single biggest bottleneck</b><span>Example: 31% of budget in campaigns not optimised for purchases returning ~1.4 blended, while the purchase engine ran 3.5-5.9. Premium prices for cheap objectives.</span></div>
+    <div class="qa"><b>2. What to scale, and why</b><span>A 5.9 ROAS on 1.3% CTR scales. A 17 ROAS on a capped retargeting pool does not. The system knows the difference and says so.</span></div>
+    <div class="qa"><b>3. What to pause, and why</b><span>Leakers get named with their numbers. Assist-value claims get one week to show evidence before the budget moves.</span></div>
+    <div class="qa"><b>4. One change before next week</b><span>Always one, always concrete, always with expected compression named up front.</span></div>
+    <div class="qa"><b>5. Is traffic quality acceptable</b><span>CTR, frequency, and the instrumentation gaps that make other numbers unjudgeable.</span></div>
+  </div>
+</div>
+<div class="wrap"><iframe id="agentFrame" class="frame" title="Paid Social Audit Agent"></iframe></div>
+</section>
+
+<section id="pipeline" style="background:var(--soft);"><div class="wrap mod">
+  <div class="txt left">
+    <span class="eyebrow">Pipeline engine - live module</span>
+    <h2>Growth that qualifies itself</h2>
+    <p>The first regional run found 24 advertisers with confirmed active spend, gated them to 5 qualified, 8 deprioritised and 11 killed with reasons logged, then drafted personalised outreach referencing each prospect&rsquo;s own public ads.</p>
+    <ul>
+      <li>Must-pass gate: live spend, reachable decision-maker, real revenue case, an offer worth standing behind</li>
+      <li>A weekly steward ages every lead, preps follow-ups and refills the pipeline when it runs thin</li>
+      <li>For agencies: this module doubles as a lead-gen service with evidence of spend attached to every name</li>
+    </ul>
+  </div>
+  <div class="vis"><div class="panel">
+    <h4>Gate verdicts - first run</h4>
+    <div class="bars" style="margin-top:6px;">
+      <div class="brow"><span>Qualified (PASS)</span><div class="track"><div class="fill" style="width:21%"></div></div><b>5</b></div>
+      <div class="brow"><span>Deprioritised</span><div class="track"><div class="fill mid" style="width:33%"></div></div><b>8</b></div>
+      <div class="brow"><span>Killed, reason logged</span><div class="track"><div class="fill bad" style="width:46%"></div></div><b>11</b></div>
+    </div>
+    <div class="gapcall" style="margin-top:10px;"><b>Why the gate is strict</b><p>One no on a must-pass question kills the lead. The pipeline stays small and honest rather than large and imaginary.</p></div>
+  </div></div>
+</div></section>
+
+<section id="assistant"><div class="wrap center">
+  <span class="eyebrow">Built-in AI assistant</span>
+  <h2>Ask the system anything</h2>
+  <p class="lede">This assistant knows the modules, the methodology, the cadence and the pricing. With an Anthropic API key it answers live; without one it runs in demo mode on the same facts.</p>
+  <div class="chatwrap"><div class="chat">
+    <div class="head"><span class="mark"></span><b>Paid Social OS Assistant</b><span id="mode">demo mode</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="suggest" id="suggest">
+      <button class="sug">What does this system actually do?</button>
+      <button class="sug">How is my data handled?</button>
+      <button class="sug">What does it cost?</button>
+      <button class="sug">Why should a corporate trust this?</button>
+    </div>
+    <div class="keyrow">
+      <input type="password" id="key" placeholder="Optional: paste an Anthropic API key for live answers" aria-label="Anthropic API key">
+      <span class="note">Key stays in this page&rsquo;s memory only. Never stored, never sent anywhere except Anthropic.</span>
+    </div>
+    <div class="inrow">
+      <input type="text" id="inp" placeholder="Type a question about the system..." aria-label="Your question">
+      <button class="btn" id="send">Send</button>
+    </div>
+  </div></div>
+</div></section>
+
+<section style="padding:60px 0;"><div class="wrap"><div class="panel">
+  <h4>What runs when - the cadence</h4>
+  <table>
+    <tr><th>Loop</th><th>Schedule</th><th>Without being asked</th></tr>
+    <tr><td>Market watch</td><td>Mon 6:30am</td><td>Pulls the niche&rsquo;s live ads, writes the intel report with delta, files new hooks</td></tr>
+    <tr><td>Nightly audit</td><td>Daily 7:15am</td><td>Any export in the inbox becomes a five-question audit by morning; silent when idle</td></tr>
+    <tr><td>Funnel steward</td><td>Tue 7:00am</td><td>Ages every lead, preps due follow-ups, refills the pipeline, writes the week&rsquo;s three actions</td></tr>
+    <tr><td>Operator rhythm</td><td>Mon / Wed / Fri</td><td>Plan, unblock, review - the human who verifies the machine and signs off every send</td></tr>
+  </table>
+</div></div></section>
+
+<section id="pricing" style="background:var(--soft);"><div class="wrap center">
+  <span class="eyebrow">Working together</span>
+  <h2>Proof first. Then a ladder, not a leap.</h2>
+  <p class="lede">Both engagement shapes start with evidence that costs you nothing.</p>
+  <div class="prices">
+    <div class="price">
+      <h3>Free first audit</h3>
+      <div class="amt">$0</div>
+      <div class="per">one account, no strings</div>
+      <ul><li>Your export through the full engine</li><li>20-minute walkthrough call</li><li>You keep the findings either way</li></ul>
+      <a class="btn dark" href="mailto:ethan.bouterey.dev@gmail.com?subject=Free%20audit%20-%20Paid%20Social%20OS">Claim the free audit</a>
+    </div>
+    <div class="price hot">
+      <span class="pop">MOST CHOSEN</span>
+      <h3>Paid audit</h3>
+      <div class="amt">NZD 300-600</div>
+      <div class="per">fixed fee, defined deliverable</div>
+      <ul><li>Full five-question read with priorities</li><li>Reallocation plan with honest projections</li><li>Walkthrough call + written report</li></ul>
+      <a class="btn" href="mailto:ethan.bouterey.dev@gmail.com?subject=Paid%20audit%20-%20Paid%20Social%20OS">Book an audit</a>
+    </div>
+    <div class="price">
+      <h3>Watch retainer</h3>
+      <div class="amt">Monthly</div>
+      <div class="per">scoped to your niche</div>
+      <ul><li>Weekly intel on your named competitors</li><li>Monthly re-audit of your account</li><li>The compounding option - the system gets smarter about your market every week</li></ul>
+      <a class="btn dark" href="mailto:ethan.bouterey.dev@gmail.com?subject=Watch%20retainer%20-%20Paid%20Social%20OS">Talk retainers</a>
+    </div>
+  </div>
+  <div class="pilot">
+    <div>
+      <h3>Corporate and agency: the 4-week pilot</h3>
+      <p>A bounded engagement that ends in a decision, not a dependency. Custom automation builds (lead qualification, reporting loops, monitoring) are scoped after the pilot proves the fit.</p>
+    </div>
+    <div>
+      <div class="wk"><b>Week 1:</b> full account audit + competitive baseline</div>
+      <div class="wk"><b>Weeks 2-4:</b> weekly watch deltas + one named, evidence-backed fix per week</div>
+      <div class="wk"><b>End:</b> decision package - what was found, what changed, what permanent looks like</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="honest"><div class="wrap inner">
+  <span class="eyebrow">The honest position</span>
+  <h2 style="font-size:26px;">No invented case studies. No guaranteed-profit talk.</h2>
+  <p style="font-size:16px;">This system is built to refuse the easy lie: it will not tell a healthy account it has problems, will not recommend feeding retargeting that prospecting has to sustain, and labels every proxy as a proxy. It earns trust the way it allocates budget - on evidence. The free audit exists so the first piece of evidence costs you nothing.</p>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>See your account the way the system sees it</h2>
+  <p>One export. One free audit. The findings are yours to keep, whatever you decide.</p>
+  <a class="btn dark" href="mailto:ethan.bouterey.dev@gmail.com?subject=Free%20audit%20-%20Paid%20Social%20OS">Start with the free audit</a>
+</div></section>
+
+<footer><div class="wrap row">
+  <span>Paid Social OS - built and operated by Ethan Bouterey, New Plymouth NZ</span>
+  <span><a href="https://ethanbouterey.github.io" target="_blank" rel="noopener">ethanbouterey.github.io</a></span>
+</div></footer>
+
+<button class="fab" id="fab"><span class="mark"></span>Ask the system</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- audit agent embed ---------- */
+  var loadBtn = document.getElementById("loadAgent");
+  var frame = document.getElementById("agentFrame");
+  if(loadBtn && frame){
+    loadBtn.addEventListener("click", function(){
+      if(!frame.getAttribute("src")){ frame.setAttribute("src","paid-social-audit.html"); }
+      frame.style.display = "block";
+      loadBtn.textContent = "Audit agent loaded below";
+      loadBtn.disabled = true;
+      frame.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  }
+
+  /* ---------- chat assistant ---------- */
+  var msgs = document.getElementById("msgs");
+  var inp = document.getElementById("inp");
+  var keyEl = document.getElementById("key");
+  var sendBtn = document.getElementById("send");
+  var modeEl = document.getElementById("mode");
+  var fab = document.getElementById("fab");
+  var history = [];
+  var busy = false;
+
+  var SYSTEM_PROMPT = [
+    "You are the built-in assistant for Paid Social OS, a Meta ads operating system built and operated by Ethan Bouterey (New Plymouth, New Zealand).",
+    "Answer visitor questions about the system concisely, professionally and honestly. Keep answers under 120 words.",
+    "FACTS YOU MAY USE: Three autonomous loops run on schedule: market watch (Mondays 6:30am, pulls live competitor ads from the public Meta Ad Library, ~5 cents per run), nightly audit (daily 7:15am, turns any Meta export into a five-question audit: bottleneck, scale, pause, one change, traffic quality), funnel steward (Tuesdays, ages leads, preps follow-ups, refills the pipeline).",
+    "The audit engine runs in the browser, account data never leaves the user machine, and it shipped after 65 automated checks. It handles EU and US number formats, totals rows and malformed files, detects campaign and ad set and ad level, reads daily breakdowns for creative fatigue and cost creep, applies a diminishing-returns haircut to reallocation projections, and tells healthy accounts they are healthy.",
+    "June 2026 intel run real numbers: 28,382 active ads matched the keyword gym targeting NZ, 3,996 matched pilates, only 1 of 24 high-impression advertisers in the sample was a local NZ business. The pipeline run found 24 advertisers with confirmed spend and gated them to 5 qualified, 8 deprioritised, 11 killed with reasons.",
+    "Pricing: free first audit (one account, walkthrough call, findings kept either way), paid audit NZD 300-600 fixed fee, monthly watch retainer (weekly competitor intel plus monthly re-audit), custom automation scoped fixed-fee. Corporate or agency: 4-week pilot - week 1 full audit plus competitive baseline, weeks 2-4 weekly deltas plus one evidence-backed fix per week, ends in a decision package.",
+    "Data handling: intel uses only Meta public Ad Library transparency data. Client exports are processed locally in the browser audit tool. Nothing is resold or shared.",
+    "HARD RULES: Never invent case studies, client names, testimonials or results. There are no client case studies yet - if asked, say the tools are real and demonstrable live and the free audit is how the first evidence gets made for that visitor. Never guarantee profit - say spend gets allocated by evidence and projections carry haircuts. Use plain hyphens, never em-dashes. No emoji. If asked something outside this system, say so briefly and return to what you can help with. To proceed, point to the free audit: ethan.bouterey.dev@gmail.com."
+  ].join("\n");
+
+  var DEMO = [
+    {k:["do","what","system","how it works","works"], a:"Three loops run on schedule: a Monday market watch that pulls live competitor ads from the public Meta Ad Library, a nightly audit that turns any Meta export into a five-question read (bottleneck, scale, pause, one change, traffic quality), and a weekly steward that keeps the client pipeline fresh. A human operator verifies every decision and signs off every send. The fastest way to feel it: the free audit - your export in, findings back, no strings."},
+    {k:["data","privacy","secure","handled","gdpr"], a:"Two kinds of data, two answers. Competitive intel uses only Meta public Ad Library transparency data - public by design. Your account exports are processed by the audit tool locally in your browser, so the data never leaves your machine. Nothing is stored, resold or shared."},
+    {k:["cost","price","pricing","pay","fee","charge"], a:"The ladder: free first audit (one account, walkthrough call, you keep the findings), paid audit at NZD 300-600 fixed fee, then a monthly watch retainer (weekly competitor intel plus monthly re-audit). Corporates and agencies usually start with the 4-week pilot instead. Every shape starts with the free audit, so the first evidence costs nothing."},
+    {k:["trust","corporate","proof","case stud","client","results","track record"], a:"Honest answer: there are no client case studies yet, and this system never invents them. What it offers instead is verifiable: the tools run live in this page, the intel numbers come from a real June 2026 run, and the audit engine shipped behind 65 automated checks. The free audit exists precisely so your first piece of evidence is about your account, not someone else's story."},
+    {k:["intel","competitor","watch","market","library"], a:"Every Monday the system pulls what is actually running in your niche from Meta public Ad Library: who is spending, which hooks survive, who entered and who quit since last week. Ad longevity is used as the proxy for what earns - and it is labelled as a proxy. The June run scanned 28,382 active NZ gym ads and found one local business in the high-impression tier."},
+    {k:["audit","export","csv","account","spend"], a:"Drop a Meta export into the audit tool (button in the Spend Audit section above) and it answers five questions with the numbers shown: biggest bottleneck, what to scale and why, what to pause and why, the one change before next week, and whether traffic quality is acceptable. It runs in your browser, handles messy real-world exports, and tells healthy accounts they are healthy."},
+    {k:["pilot","agency","4 week","four week"], a:"The 4-week corporate pilot: week one is a full account audit plus a competitive baseline for your niche; weeks two to four deliver weekly watch deltas plus one named, evidence-backed fix per week; it ends in a decision package - what was found, what changed, what running it permanently looks like. Bounded engagement, ends in a decision, not a dependency."},
+    {k:["who","ethan","built","behind"], a:"Built and operated by Ethan Bouterey, an Information Systems graduate in New Plymouth, NZ, working at the intersection of paid social and AI systems. The tools were built AI-assisted under his direction - he owns the spec, the architecture, the debugging and the shipping, and is upfront about that. Portfolio: ethanbouterey.github.io."}
+  ];
+
+  function add(role, text){
+    var d = document.createElement("div");
+    d.className = "m " + role;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function demoAnswer(q){
+    var lower = q.toLowerCase();
+    var best = null, bestScore = 0, i, j, score;
+    for(i=0;i<DEMO.length;i++){
+      score = 0;
+      for(j=0;j<DEMO[i].k.length;j++){
+        if(lower.indexOf(DEMO[i].k[j]) !== -1){ score++; }
+      }
+      if(score > bestScore){ bestScore = score; best = DEMO[i]; }
+    }
+    if(best){ return best.a; }
+    return "Demo mode can answer about: what the system does, pricing, data handling, the intel and audit modules, the corporate pilot, and who built it. For anything beyond that, paste an Anthropic API key above for live answers, or just email ethan.bouterey.dev@gmail.com - the free audit is the fastest way to see it on your own account.";
+  }
+
+  function liveAnswer(q, key){
+    var turns = history.slice(-10);
+    turns.push({role:"user", content:q});
+    return fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 400,
+        system: SYSTEM_PROMPT,
+        messages: turns
+      })
+    }).then(function(r){
+      if(r.status === 401){ throw new Error("auth"); }
+      if(!r.ok){ throw new Error("status " + r.status); }
+      return r.json();
+    }).then(function(data){
+      var out = "";
+      if(data && data.content && data.content.length){
+        var i;
+        for(i=0;i<data.content.length;i++){
+          if(data.content[i].type === "text"){ out += data.content[i].text; }
+        }
+      }
+      if(!out){ out = "No text returned - try rephrasing."; }
+      return out;
+    });
+  }
+
+  function send(){
+    if(busy){ return; }
+    var q = inp.value.replace(/\s+/g," ").trim();
+    if(!q){ return; }
+    inp.value = "";
+    add("user", q);
+    busy = true;
+    sendBtn.disabled = true;
+    var key = keyEl.value.trim();
+    var thinking = add("bot", "...");
+    if(key){
+      modeEl.textContent = "live - Claude";
+      liveAnswer(q, key).then(function(text){
+        thinking.textContent = text;
+        history.push({role:"user", content:q});
+        history.push({role:"assistant", content:text});
+      }).catch(function(err){
+        if(err && err.message === "auth"){
+          thinking.textContent = "That key was not accepted (401). Check it and try again, or clear the key field to use demo mode.";
+        } else {
+          thinking.textContent = "Could not reach the API (" + err.message + "). Demo answer instead:\n\n" + demoAnswer(q);
+        }
+      }).then(function(){
+        busy = false; sendBtn.disabled = false; inp.focus();
+        msgs.scrollTop = msgs.scrollHeight;
+      });
+    } else {
+      modeEl.textContent = "demo mode";
+      window.setTimeout(function(){
+        thinking.textContent = demoAnswer(q);
+        busy = false; sendBtn.disabled = false; inp.focus();
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 350);
+    }
+  }
+
+  sendBtn.addEventListener("click", send);
+  inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ send(); } });
+
+  var sugs = document.querySelectorAll(".sug");
+  var s;
+  for(s=0;s<sugs.length;s++){
+    sugs[s].addEventListener("click", function(){
+      inp.value = this.textContent;
+      send();
+    });
+  }
+
+  fab.addEventListener("click", function(){
+    document.getElementById("assistant").scrollIntoView({behavior:"smooth"});
+    window.setTimeout(function(){ inp.focus(); }, 600);
+  });
+
+  add("sys", "Demo mode is on - answers come from the system's real documentation. Paste an Anthropic API key above for live AI answers (the key stays in this page's memory only).");
+  add("bot", "Hi - I'm the Paid Social OS assistant. Ask me what the system does, what it costs, how your data is handled, or why the audit is free first.");
+})();
+</script>
+</body>
+</html>
