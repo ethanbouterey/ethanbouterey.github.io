@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0F1E">
+<title>Whale Watch &middot; Crypto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A0F1E; --navy2:#111827; --navy3:#0f1626;
+  --blue:#1D6FE8; --blue-light:#3B82F6;
+  --accent:#4FFFB0; --accent-dim:#2ec98a;
+  --red:#ff5c7c; --red-dim:#c8425e;
+  --white:#F8FAFC; --muted:#94A3B8; --muted2:#64748b;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --card:rgba(255,255,255,0.03);
+  --card2:rgba(255,255,255,0.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.55;
+  overflow-x:hidden;min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.25rem;
+  background:rgba(10,15,30,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.04em}
+.nav-logo span{color:var(--accent)}
+.nav-back{font-size:.8rem;color:var(--muted);letter-spacing:.03em}
+.nav-back:hover{color:var(--white)}
+
+/* HERO */
+.hero{
+  padding:1.5rem 1.25rem 1rem;
+  position:relative;
+}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);
+  padding:.35rem .7rem;border:1px solid rgba(79,255,176,0.25);border-radius:100px;
+  background:rgba(79,255,176,0.05);
+  margin-bottom:.9rem;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.05;letter-spacing:-.02em;
+  margin-bottom:.6rem;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero p{color:var(--muted);font-size:.95rem;max-width:640px}
+
+/* CONTROLS BAR */
+.controls{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  padding:1rem 1.25rem;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--navy2);
+  position:sticky;top:57px;z-index:40;
+  backdrop-filter:blur(14px);
+}
+.sym-toggle{display:inline-flex;background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:3px}
+.sym-btn{
+  padding:.45rem .85rem;font-size:.8rem;font-weight:600;letter-spacing:.05em;
+  color:var(--muted);border-radius:7px;transition:all .15s;
+}
+.sym-btn.active{background:var(--blue);color:var(--white);box-shadow:0 2px 8px rgba(29,111,232,.3)}
+.threshold{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.45rem .8rem;background:var(--card2);border:1px solid var(--border2);border-radius:10px;
+  font-size:.75rem;color:var(--muted);
+}
+.threshold select{
+  background:transparent;color:var(--white);border:none;font-family:inherit;font-size:.8rem;font-weight:600;
+  outline:none;cursor:pointer;
+}
+.threshold select option{background:var(--navy2);color:var(--white)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.4rem .75rem;font-size:.75rem;font-weight:500;
+  background:var(--card2);border:1px solid var(--border2);border-radius:100px;
+  color:var(--muted);
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:background .2s}
+.status-dot.live{background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+.status-dot.err{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.notif-btn{
+  padding:.45rem .9rem;font-size:.75rem;font-weight:600;letter-spacing:.03em;
+  border:1px solid var(--border2);border-radius:10px;color:var(--muted);
+  transition:all .15s;background:var(--card2);
+}
+.notif-btn:hover{border-color:var(--accent);color:var(--accent)}
+.notif-btn.on{background:rgba(79,255,176,0.1);color:var(--accent);border-color:rgba(79,255,176,0.4)}
+
+/* MAIN GRID */
+.wrap{max-width:1400px;margin:0 auto;padding:1.25rem}
+.grid{
+  display:grid;gap:1rem;
+  grid-template-columns:1fr;
+}
+@media(min-width:1024px){
+  .grid{grid-template-columns:1.6fr 1fr}
+}
+
+/* PRICE CARD */
+.price-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.25rem;
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;
+}
+.price-block{display:flex;flex-direction:column;gap:.25rem}
+.price-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted2)}
+.price-value{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:600;letter-spacing:-.01em}
+.price-change{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:500}
+.price-change.up{color:var(--accent)}
+.price-change.down{color:var(--red)}
+
+/* PRESSURE */
+.pressure-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.25rem;
+}
+.card-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1rem;
+}
+.card-title{
+  font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;letter-spacing:.01em;
+}
+.card-sub{font-size:.7rem;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase}
+.pressure-bar{
+  position:relative;height:36px;background:var(--navy3);border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);
+}
+.pressure-fill{
+  position:absolute;top:0;bottom:0;left:0;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent-dim) 100%);
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+.pressure-fill.sell{background:linear-gradient(270deg,var(--red) 0%,var(--red-dim) 100%);right:0;left:auto}
+.pressure-mid{
+  position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:rgba(255,255,255,0.2);
+}
+.pressure-legend{
+  display:flex;justify-content:space-between;margin-top:.6rem;
+  font-size:.75rem;
+}
+.pressure-legend .buy{color:var(--accent)}
+.pressure-legend .sell{color:var(--red)}
+.pressure-legend .neutral{color:var(--muted)}
+
+/* CHART */
+.chart-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;
+  height:520px;
+  display:flex;flex-direction:column;
+}
+.chart-card .card-header{padding:1rem 1.25rem;margin:0;border-bottom:1px solid var(--border)}
+.chart-inner{flex:1;position:relative;background:var(--navy3)}
+.chart-inner iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:768px){
+  .chart-card{height:420px}
+}
+
+/* FEED */
+.feed-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  display:flex;flex-direction:column;
+  min-height:520px;max-height:calc(100vh - 140px);
+}
+.feed-card .card-header{padding:1rem 1.25rem;margin:0;border-bottom:1px solid var(--border)}
+.feed-list{
+  flex:1;overflow-y:auto;
+  padding:.5rem 0;
+}
+.feed-list::-webkit-scrollbar{width:6px}
+.feed-list::-webkit-scrollbar-track{background:transparent}
+.feed-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.feed-empty{
+  padding:3rem 1.25rem;text-align:center;color:var(--muted2);font-size:.85rem;
+}
+.feed-item{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:.75rem;align-items:center;
+  padding:.7rem 1.25rem;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  animation:slideIn .35s ease-out;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.feed-side{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .5rem;border-radius:5px;
+}
+.feed-side.buy{color:var(--accent);background:rgba(79,255,176,0.08);border:1px solid rgba(79,255,176,0.15)}
+.feed-side.sell{color:var(--red);background:rgba(255,92,124,0.08);border:1px solid rgba(255,92,124,0.15)}
+.feed-mid{display:flex;flex-direction:column;gap:2px;min-width:0}
+.feed-usd{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600}
+.feed-detail{font-size:.7rem;color:var(--muted2)}
+.feed-time{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);text-align:right;white-space:nowrap}
+.feed-item.mega{background:linear-gradient(90deg,rgba(29,111,232,0.08) 0%,transparent 100%)}
+.feed-item.titan{background:linear-gradient(90deg,rgba(255,215,0,0.1) 0%,transparent 100%)}
+.feed-item.titan .feed-usd{color:#ffd700}
+
+.feed-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;
+  padding:.75rem 1.25rem;
+  border-top:1px solid var(--border);
+  background:var(--navy3);
+  font-size:.7rem;
+}
+.feed-stat{display:flex;flex-direction:column;gap:2px}
+.feed-stat-label{color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;font-size:.6rem}
+.feed-stat-val{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:600}
+
+/* LEARNING */
+.learn{
+  margin-top:2rem;
+}
+.learn-header{
+  padding:1.5rem 0 1rem;
+  border-top:1px solid var(--border);
+}
+.learn-eyebrow{
+  font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-light);
+  margin-bottom:.5rem;
+}
+.learn-header h2{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:-.01em;
+  margin-bottom:.5rem;
+}
+.learn-header p{color:var(--muted);font-size:.9rem;max-width:640px}
+
+.lesson-tabs{
+  display:flex;gap:.4rem;flex-wrap:wrap;
+  margin:1.25rem 0;
+}
+.lesson-tab{
+  padding:.55rem .95rem;font-size:.75rem;font-weight:600;letter-spacing:.03em;
+  border:1px solid var(--border2);border-radius:100px;color:var(--muted);
+  transition:all .15s;background:var(--card);
+}
+.lesson-tab.active{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.lesson-tab:hover:not(.active){border-color:var(--muted);color:var(--white)}
+
+.lesson-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.5rem;
+  display:none;
+}
+.lesson-panel.active{display:block}
+.lesson-panel h3{
+  font-family:'Syne',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:-.005em;
+  margin:1.25rem 0 .5rem;color:var(--white);
+}
+.lesson-panel h3:first-child{margin-top:0}
+.lesson-panel p{color:var(--muted);font-size:.9rem;margin-bottom:.75rem}
+.lesson-panel ul,.lesson-panel ol{margin:.5rem 0 1rem 1.2rem;color:var(--muted);font-size:.9rem}
+.lesson-panel li{margin-bottom:.4rem}
+.lesson-panel strong{color:var(--white);font-weight:600}
+.lesson-panel code{
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  background:var(--navy3);padding:.15rem .4rem;border-radius:4px;border:1px solid var(--border);
+  color:var(--accent);
+}
+
+.callout{
+  border-left:3px solid var(--blue-light);
+  background:rgba(29,111,232,0.06);
+  padding:.9rem 1rem;border-radius:0 8px 8px 0;
+  margin:1rem 0;
+}
+.callout.warn{border-color:#ffb84f;background:rgba(255,184,79,0.06)}
+.callout.win{border-color:var(--accent);background:rgba(79,255,176,0.06)}
+.callout-title{font-weight:600;font-size:.8rem;color:var(--white);margin-bottom:.3rem;letter-spacing:.03em}
+.callout p{margin:0;font-size:.85rem}
+
+.glossary{display:grid;gap:.75rem;margin-top:1rem}
+.gloss-item{
+  padding:.9rem 1rem;background:var(--navy3);border:1px solid var(--border);border-radius:10px;
+}
+.gloss-term{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:.3rem}
+.gloss-def{font-size:.85rem;color:var(--muted)}
+
+.playbook-step{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;
+  padding:1.25rem 0;border-bottom:1px dashed var(--border2);
+}
+.playbook-step:last-child{border-bottom:none}
+.playbook-num{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--blue);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+  flex-shrink:0;
+}
+.playbook-body h4{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:.4rem;color:var(--white)
+}
+.playbook-body p{margin-bottom:.4rem;font-size:.87rem;color:var(--muted)}
+
+/* FOOTER */
+footer{
+  padding:2rem 1.25rem;text-align:center;
+  border-top:1px solid var(--border);margin-top:3rem;
+  color:var(--muted2);font-size:.75rem;
+}
+footer .disclaimer{max-width:640px;margin:0 auto;line-height:1.6}
+
+/* NOTIFY POPUP */
+.toast-wrap{
+  position:fixed;top:1rem;right:1rem;z-index:100;
+  display:flex;flex-direction:column;gap:.5rem;
+  max-width:calc(100vw - 2rem);width:340px;
+  pointer-events:none;
+}
+.toast{
+  background:var(--navy2);border:1px solid var(--border2);border-radius:12px;
+  padding:.8rem 1rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+  animation:toastIn .3s ease-out;
+  pointer-events:auto;
+}
+.toast.titan{border-color:#ffd700;box-shadow:0 8px 24px rgba(255,215,0,.2)}
+.toast.mega{border-color:var(--blue)}
+.toast-title{font-size:.75rem;font-weight:600;color:var(--white);margin-bottom:.2rem}
+.toast-body{font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(20px)}}
+
+/* MOBILE TWEAKS */
+@media(max-width:640px){
+  .controls{gap:.4rem;padding:.75rem}
+  .sym-btn{padding:.4rem .7rem;font-size:.75rem}
+  .threshold{padding:.4rem .6rem}
+  .status-pill{font-size:.7rem;padding:.35rem .6rem}
+  .price-value{font-size:1.4rem}
+  .price-card{gap:.75rem;padding:1rem}
+  .feed-item{padding:.65rem 1rem;grid-template-columns:auto 1fr auto;gap:.6rem}
+  .feed-usd{font-size:.85rem}
+  .wrap{padding:.75rem}
+  .lesson-panel{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Ethan Bouterey <span>&middot; Whale Watch</span></a>
+  <a href="index.html" class="nav-back">&larr; Portfolio</a>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Live tool &middot; Beginner-friendly</span>
+  <h1>Watch the <span class="accent">whales</span> move.<br>Trade the paper.</h1>
+  <p>A live feed of the largest BTC and ETH trades hitting Binance's book, alongside a TradingView chart and a step-by-step playbook. Follow the smart money, practise in a $100k demo account, learn what actually works.</p>
+</section>
+
+<section class="controls">
+  <div class="sym-toggle" role="tablist">
+    <button class="sym-btn active" data-sym="BTCUSDT">BTC</button>
+    <button class="sym-btn" data-sym="ETHUSDT">ETH</button>
+  </div>
+  <div class="threshold">
+    Min trade size
+    <select id="minSize">
+      <option value="50000">$50k+</option>
+      <option value="100000" selected>$100k+</option>
+      <option value="250000">$250k+</option>
+      <option value="500000">$500k+</option>
+      <option value="1000000">$1M+</option>
+    </select>
+  </div>
+  <div class="status-pill">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="statusText">Connecting&hellip;</span>
+  </div>
+  <button class="notif-btn" id="notifBtn">Enable alerts</button>
+</section>
+
+<div class="wrap">
+  <div class="price-card">
+    <div class="price-block">
+      <span class="price-label">Last price</span>
+      <span class="price-value mono" id="lastPrice">&mdash;</span>
+    </div>
+    <div class="price-block">
+      <span class="price-label">24h change</span>
+      <span class="price-change mono" id="priceChange">&mdash;</span>
+    </div>
+    <div class="price-block">
+      <span class="price-label">24h volume</span>
+      <span class="price-value mono" id="volume" style="font-size:1.15rem">&mdash;</span>
+    </div>
+    <div class="price-block">
+      <span class="price-label">Symbol</span>
+      <span class="price-value mono" id="symLabel" style="font-size:1.15rem">BTC/USDT</span>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:1rem">
+    <div>
+      <div class="chart-card">
+        <div class="card-header">
+          <div class="card-title">Chart &middot; <span id="chartSymLabel">BINANCE:BTCUSDT</span></div>
+          <span class="card-sub">TradingView</span>
+        </div>
+        <div class="chart-inner">
+          <iframe id="tvFrame" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="pressure-card" style="margin-top:1rem">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Whale pressure &middot; last 5 min</div>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:.2rem">Buy vs sell dollar-volume from trades over your threshold.</div>
+          </div>
+        </div>
+        <div class="pressure-bar">
+          <div class="pressure-fill" id="buyFill" style="width:50%"></div>
+          <div class="pressure-fill sell" id="sellFill" style="width:50%"></div>
+          <div class="pressure-mid"></div>
+        </div>
+        <div class="pressure-legend">
+          <span class="buy"><span class="mono" id="buyPct">50%</span> whales buying</span>
+          <span class="neutral mono" id="pressureVerdict">Balanced</span>
+          <span class="sell"><span class="mono" id="sellPct">50%</span> whales selling</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="feed-card">
+        <div class="card-header">
+          <div class="card-title">Whale feed</div>
+          <span class="card-sub" id="feedSub">Live</span>
+        </div>
+        <div class="feed-list" id="feedList">
+          <div class="feed-empty">Waiting for first whale trade over threshold&hellip;</div>
+        </div>
+        <div class="feed-stats">
+          <div class="feed-stat">
+            <span class="feed-stat-label">Whales / min</span>
+            <span class="feed-stat-val mono" id="statRate">0</span>
+          </div>
+          <div class="feed-stat">
+            <span class="feed-stat-label">Biggest (session)</span>
+            <span class="feed-stat-val mono" id="statBiggest">$0</span>
+          </div>
+          <div class="feed-stat">
+            <span class="feed-stat-label">Net flow</span>
+            <span class="feed-stat-val mono" id="statNet">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEARNING -->
+  <section class="learn">
+    <div class="learn-header">
+      <div class="learn-eyebrow">Learn as you watch</div>
+      <h2>What am I actually looking at?</h2>
+      <p>Whale-watching sounds mystical but it's just observing very large orders and asking one question: is smart money accumulating or distributing right now? Below is everything you need, from zero.</p>
+    </div>
+
+    <div class="lesson-tabs" id="lessonTabs">
+      <button class="lesson-tab active" data-lesson="basics">1. Reading the feed</button>
+      <button class="lesson-tab" data-lesson="strategy">2. Whale-follow strategy</button>
+      <button class="lesson-tab" data-lesson="playbook">3. Your first paper trade</button>
+      <button class="lesson-tab" data-lesson="risk">4. Risk &amp; leverage</button>
+      <button class="lesson-tab" data-lesson="glossary">5. Glossary</button>
+    </div>
+
+    <!-- LESSON 1 -->
+    <div class="lesson-panel active" data-lesson="basics">
+      <h3>What each row in the feed means</h3>
+      <p>Every row is a single trade that just executed on Binance's spot order book. Binance is the world's largest crypto exchange, so trades here are a proxy for what large players are doing right now.</p>
+      <ul>
+        <li><strong>BUY (green)</strong> means someone hit the ask &mdash; they paid up to grab liquidity. That's aggressive buying pressure.</li>
+        <li><strong>SELL (red)</strong> means someone hit the bid &mdash; they dumped into resting orders. Aggressive selling.</li>
+        <li>Size is in <strong>USD notional</strong> (price &times; quantity). A $250k trade means someone moved a quarter-million dollars in one order.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-title">Rule of thumb</div>
+        <p>Retail trades in $100&ndash;$5,000. Anything over $50k is likely a professional. Over $500k is almost certainly institutional or a serious whale. Over $1M and it's a fund, market maker, or a very rich individual.</p>
+      </div>
+
+      <h3>Whale pressure meter</h3>
+      <p>The bar under the chart adds up all whale buys vs whale sells over the last 5 minutes and shows the split. If it's 80% buying, whales are stacking. If it's 80% selling, they're offloading. When it flips fast, something is happening.</p>
+
+      <div class="callout warn">
+        <div class="callout-title">Important caveat</div>
+        <p>A whale trade is a signal, not a command. Big players hedge, get liquidated, rebalance, or deliberately fake moves. Never take one trade as gospel &mdash; look for <strong>clusters</strong> of same-direction whale activity plus price confirmation on the chart.</p>
+      </div>
+    </div>
+
+    <!-- LESSON 2 -->
+    <div class="lesson-panel" data-lesson="strategy">
+      <h3>The simplest whale-follow strategy</h3>
+      <p>Beginners lose money by inventing complicated systems. Start with this one, master it, then add nuance.</p>
+      <ol>
+        <li><strong>Wait for a cluster.</strong> 3+ whale trades in the same direction inside 2 minutes, each over $250k.</li>
+        <li><strong>Check the chart.</strong> Is price breaking a level (support/resistance) in the same direction? If yes, signal is confirmed. If price is doing nothing, ignore &mdash; whales may be scaling into a position that won't move today.</li>
+        <li><strong>Enter small.</strong> On confirmation, open a position at 1% of your paper account size. That's $1,000 notional on your $100k demo.</li>
+        <li><strong>Set a stop-loss immediately.</strong> Below the last swing low (for longs) or above the last swing high (for shorts). Non-negotiable.</li>
+        <li><strong>Take profit in stages.</strong> Half off at 1&times; your risk, let the rest run to 2&ndash;3&times; with a trailing stop.</li>
+      </ol>
+
+      <div class="callout win">
+        <div class="callout-title">Why this works (in theory)</div>
+        <p>Large players have information, capital, and time you don't. When multiple of them agree on direction and it shows in price, you're riding a wave that's bigger than a single trader. You'll be wrong often &mdash; the trick is losing small when wrong and winning bigger when right.</p>
+      </div>
+
+      <h3>What to skip while learning</h3>
+      <ul>
+        <li><strong>News trading.</strong> Way too fast for beginners. Whales front-run news via leaked info or their own on-chain signals.</li>
+        <li><strong>Perpetual funding-rate strategies.</strong> Powerful but require understanding leverage math first.</li>
+        <li><strong>Alt coins.</strong> Whales manipulate low-liquidity alts constantly. Stick to BTC/ETH where volume is too big to fake.</li>
+      </ul>
+    </div>
+
+    <!-- LESSON 3 -->
+    <div class="lesson-panel" data-lesson="playbook">
+      <h3>Your first paper trade &mdash; step by step</h3>
+      <p>Do this once, exactly as written. Then you'll have a template for every future trade.</p>
+
+      <div class="playbook-step">
+        <div class="playbook-num">1</div>
+        <div class="playbook-body">
+          <h4>Set up your TradingView paper account</h4>
+          <p>On the TradingView mobile app or website, open BINANCE:BTCUSDT (or the ETH one). Tap <strong>Trade</strong> at the bottom, choose <strong>Paper Trading</strong>, connect it. You get a $100k demo balance to play with. Zero real money at risk.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">2</div>
+        <div class="playbook-body">
+          <h4>Watch this page for 30&ndash;60 minutes</h4>
+          <p>Don't trade yet. Just observe. Notice how price reacts (or doesn't) when whale clusters hit. Notice how often the pressure bar flips. You're building intuition. This is the phase 90% of beginners skip.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">3</div>
+        <div class="playbook-body">
+          <h4>Identify a "level" on the chart</h4>
+          <p>Draw a horizontal line at a recent high or low that price has bounced off multiple times. That's your <strong>level</strong>. This is your reference for whether whale action matters.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">4</div>
+        <div class="playbook-body">
+          <h4>Wait for the setup</h4>
+          <p>You want: (a) price approaches your level, (b) the whale-pressure bar tips 70%+ one direction, (c) three or more whale trades in the same direction hit within 2 minutes. All three &mdash; not two, not four out of five. Three specific things.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">5</div>
+        <div class="playbook-body">
+          <h4>Place the paper trade</h4>
+          <p>On TradingView paper: <strong>market order, size = 1% of account</strong>. So $1,000 of BTC. Add a <strong>stop-loss</strong> 0.5&ndash;1% away (below your level for a long, above for a short). Add a <strong>take-profit</strong> at 1.5&times; your stop distance.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">6</div>
+        <div class="playbook-body">
+          <h4>Write it down before you walk away</h4>
+          <p>In a notes app: entry price, stop, target, and <em>why</em> you took it (which whale cluster, which level). This journal is worth more than any indicator. After 20 trades you'll see your own patterns of what works and what doesn't.</p>
+        </div>
+      </div>
+
+      <div class="playbook-step">
+        <div class="playbook-num">7</div>
+        <div class="playbook-body">
+          <h4>Review after the trade closes</h4>
+          <p>Was your read right? Wrong? Right idea but bad entry? Right entry but panicked out? This review is the whole game. Do this for 50 paper trades before you even think about real money.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LESSON 4 -->
+    <div class="lesson-panel" data-lesson="risk">
+      <h3>The only risk rules that matter</h3>
+      <p>Every professional trader agrees on this. Amateurs think it's boring so they skip it and blow up.</p>
+      <ul>
+        <li><strong>Risk 1% of account per trade, maximum.</strong> On $100k paper that's $1,000 at risk per idea. Not position size &mdash; the amount you lose if your stop hits.</li>
+        <li><strong>Always have a stop-loss before you enter.</strong> No exceptions. "I'll watch it" is how accounts die.</li>
+        <li><strong>Never move a stop against you.</strong> Once set, only move it in your favour (to lock in profit). Moving it further away = doubling down on being wrong.</li>
+        <li><strong>Two losses in a row = walk away for the day.</strong> You're tilted. Tilted trading loses 3&times; more than normal trading.</li>
+        <li><strong>Cap daily losses at 3% of account.</strong> Losing more than that means the market conditions don't fit your system. Wait a day.</li>
+      </ul>
+
+      <h3>Leverage: the fastest way to blow up</h3>
+      <p>TradingView paper lets you use leverage. Just because you <em>can</em> use 100&times; doesn't mean you should. Here's the math:</p>
+      <div class="callout warn">
+        <div class="callout-title">At 100&times; leverage</div>
+        <p>A <strong>1% adverse move liquidates you</strong>. BTC moves 1% in ten minutes on a slow day. You'll lose everything in your first bad hour.</p>
+      </div>
+      <ul>
+        <li><strong>Beginner cap: 3&times; leverage.</strong> That gives you room to be wrong without instant liquidation.</li>
+        <li><strong>Intermediate: 5&ndash;10&times;.</strong> Only after 100 profitable paper trades on a consistent system.</li>
+        <li><strong>Real whales rarely go over 3&ndash;5&times;</strong> on the same trade &mdash; they use size for exposure, not leverage.</li>
+      </ul>
+    </div>
+
+    <!-- LESSON 5 -->
+    <div class="lesson-panel" data-lesson="glossary">
+      <h3>Terms you'll see everywhere</h3>
+      <div class="glossary">
+        <div class="gloss-item"><div class="gloss-term">Ask / Bid</div><div class="gloss-def">The lowest price a seller will accept (ask) and the highest a buyer will pay (bid). Difference is the "spread".</div></div>
+        <div class="gloss-item"><div class="gloss-term">Market order</div><div class="gloss-def">Buy or sell now at whatever price the book offers. Fast but you might pay more than you wanted (slippage).</div></div>
+        <div class="gloss-item"><div class="gloss-term">Limit order</div><div class="gloss-def">Buy or sell only at a specific price or better. You choose the price; the market chooses whether to fill you.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Stop-loss</div><div class="gloss-def">An automatic order that closes your trade if price moves too far against you. Your safety net.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Long / Short</div><div class="gloss-def">Long = you profit if price goes up. Short = you profit if price goes down. Both are possible on crypto perpetuals.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Liquidation</div><div class="gloss-def">Your leveraged position is force-closed by the exchange because your losses ate through your margin. You lose your collateral.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Notional</div><div class="gloss-def">The full dollar size of your position, including leverage. $1,000 collateral at 10&times; = $10,000 notional.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Whale</div><div class="gloss-def">A trader or entity moving amounts large enough to influence price. In BTC, single trades over $500k qualify.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Aggressive buy/sell</div><div class="gloss-def">Someone who took liquidity (crossed the spread) rather than posting a resting order. What this feed shows.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Support / Resistance</div><div class="gloss-def">Price levels where past reactions cluster. Support holds price up from below, resistance caps it from above.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Perpetual (perp)</div><div class="gloss-def">A crypto futures contract with no expiry. Uses leverage. Funding fees keep its price close to spot.</div></div>
+        <div class="gloss-item"><div class="gloss-term">Slippage</div><div class="gloss-def">The difference between the price you wanted and the price you got. Bigger orders slip more.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="disclaimer">
+    <strong>Not financial advice.</strong> This tool is for learning. Paper-trade first, review your journal often, and never risk money you can't afford to lose. Data sourced from Binance public WebSocket. Chart embedded from TradingView.
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ---------- STATE ----------
+  const state = {
+    symbol: 'BTCUSDT',
+    minSize: 100000,
+    ws: null,
+    tickerWs: null,
+    trades: [],           // last N whale trades
+    maxFeedItems: 60,
+    pressureWindowMs: 5*60*1000,
+    biggestSession: 0,
+    netFlow: 0,
+    notifOn: false,
+    lastPrice: 0,
+    reconnectTimer: null,
+    reconnectDelay: 1000,
+  };
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const feedList = $('feedList');
+  const lastPriceEl = $('lastPrice');
+  const priceChangeEl = $('priceChange');
+  const volumeEl = $('volume');
+  const symLabelEl = $('symLabel');
+  const chartSymLabelEl = $('chartSymLabel');
+  const tvFrame = $('tvFrame');
+  const statusDot = $('statusDot');
+  const statusText = $('statusText');
+  const buyFill = $('buyFill');
+  const sellFill = $('sellFill');
+  const buyPctEl = $('buyPct');
+  const sellPctEl = $('sellPct');
+  const verdictEl = $('pressureVerdict');
+  const statRate = $('statRate');
+  const statBiggest = $('statBiggest');
+  const statNet = $('statNet');
+  const minSizeSel = $('minSize');
+  const notifBtn = $('notifBtn');
+  const toastWrap = $('toastWrap');
+
+  // ---------- FORMATTERS ----------
+  const fmtUsd = (n, digits) => {
+    if (n == null || isNaN(n)) return '$0';
+    const abs = Math.abs(n);
+    if (abs >= 1e9) return '$' + (n/1e9).toFixed(2) + 'B';
+    if (abs >= 1e6) return '$' + (n/1e6).toFixed(2) + 'M';
+    if (abs >= 1e3) return '$' + (n/1e3).toFixed(digits || 1) + 'k';
+    return '$' + n.toFixed(2);
+  };
+  const fmtPrice = (n) => {
+    if (n == null) return '—';
+    return '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  };
+  const fmtTime = (ts) => {
+    const d = new Date(ts);
+    const hh = String(d.getHours()).padStart(2,'0');
+    const mm = String(d.getMinutes()).padStart(2,'0');
+    const ss = String(d.getSeconds()).padStart(2,'0');
+    return hh+':'+mm+':'+ss;
+  };
+
+  // ---------- CHART EMBED ----------
+  function setChart(symbol) {
+    const src = 'https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=BINANCE%3A' + symbol
+      + '&interval=15&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0f1626'
+      + '&theme=dark&style=1&timezone=Etc%2FUTC&studies=%5B%5D&hideideas=1&locale=en';
+    tvFrame.src = src;
+    chartSymLabelEl.textContent = 'BINANCE:' + symbol;
+    symLabelEl.textContent = symbol.replace('USDT','/USDT');
+  }
+
+  // ---------- WEBSOCKETS ----------
+  function connect() {
+    disconnect();
+    setStatus('connecting');
+    const sym = state.symbol.toLowerCase();
+    // aggTrade for whale filtering (aggregates same-price fills)
+    // ticker for 24h stats + last price
+    const url = 'wss://stream.binance.com:9443/stream?streams='
+      + sym + '@aggTrade/' + sym + '@ticker';
+    try {
+      const ws = new WebSocket(url);
+      state.ws = ws;
+      ws.onopen = () => {
+        setStatus('live');
+        state.reconnectDelay = 1000;
+      };
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (!msg.data) return;
+          if (msg.stream.endsWith('@aggTrade')) handleTrade(msg.data);
+          else if (msg.stream.endsWith('@ticker')) handleTicker(msg.data);
+        } catch(e){}
+      };
+      ws.onerror = () => setStatus('err');
+      ws.onclose = () => {
+        setStatus('err');
+        clearTimeout(state.reconnectTimer);
+        state.reconnectTimer = setTimeout(connect, state.reconnectDelay);
+        state.reconnectDelay = Math.min(state.reconnectDelay * 2, 30000);
+      };
+    } catch(e) {
+      setStatus('err');
+    }
+  }
+  function disconnect() {
+    if (state.ws) {
+      try { state.ws.close(); } catch(e){}
+      state.ws = null;
+    }
+    clearTimeout(state.reconnectTimer);
+  }
+  function setStatus(s) {
+    statusDot.classList.remove('live','err');
+    if (s === 'live') { statusDot.classList.add('live'); statusText.textContent = 'Live stream'; }
+    else if (s === 'err') { statusDot.classList.add('err'); statusText.textContent = 'Reconnecting…'; }
+    else { statusText.textContent = 'Connecting…'; }
+  }
+
+  // ---------- TICKER ----------
+  function handleTicker(d) {
+    const last = parseFloat(d.c);
+    const change = parseFloat(d.P); // 24h % change
+    const vol = parseFloat(d.q);    // quote volume (USDT)
+    state.lastPrice = last;
+    lastPriceEl.textContent = fmtPrice(last);
+    priceChangeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+    priceChangeEl.className = 'price-change mono ' + (change >= 0 ? 'up' : 'down');
+    volumeEl.textContent = fmtUsd(vol);
+  }
+
+  // ---------- TRADES ----------
+  function handleTrade(t) {
+    const price = parseFloat(t.p);
+    const qty = parseFloat(t.q);
+    const usd = price * qty;
+    if (usd < state.minSize) return;
+    const trade = {
+      time: t.T,
+      price,
+      qty,
+      usd,
+      side: t.m ? 'sell' : 'buy', // m=true => market maker was the buyer => aggressor sold
+    };
+    addTrade(trade);
+  }
+
+  function addTrade(trade) {
+    // Prepend, cap length
+    state.trades.unshift(trade);
+    if (state.trades.length > state.maxFeedItems) {
+      state.trades.length = state.maxFeedItems;
+    }
+
+    // Session stats
+    if (trade.usd > state.biggestSession) {
+      state.biggestSession = trade.usd;
+      statBiggest.textContent = fmtUsd(state.biggestSession);
+    }
+    state.netFlow += (trade.side === 'buy' ? trade.usd : -trade.usd);
+    statNet.textContent = (state.netFlow >= 0 ? '+' : '') + fmtUsd(state.netFlow);
+    statNet.style.color = state.netFlow >= 0 ? 'var(--accent)' : 'var(--red)';
+
+    renderFeed();
+    updatePressure();
+    maybeNotify(trade);
+  }
+
+  function renderFeed() {
+    if (state.trades.length === 0) {
+      feedList.innerHTML = '<div class="feed-empty">Waiting for first whale trade over threshold…</div>';
+      return;
+    }
+    const rows = state.trades.map(t => {
+      const size = t.usd >= 5e6 ? 'titan' : t.usd >= 1e6 ? 'mega' : '';
+      return `<div class="feed-item ${size}">
+        <div class="feed-side ${t.side}">${t.side}</div>
+        <div class="feed-mid">
+          <div class="feed-usd">${fmtUsd(t.usd)}</div>
+          <div class="feed-detail">${t.qty.toFixed(4)} @ ${fmtPrice(t.price)}</div>
+        </div>
+        <div class="feed-time">${fmtTime(t.time)}</div>
+      </div>`;
+    }).join('');
+    feedList.innerHTML = rows;
+  }
+
+  function updatePressure() {
+    const cutoff = Date.now() - state.pressureWindowMs;
+    let buy = 0, sell = 0;
+    for (const t of state.trades) {
+      if (t.time < cutoff) continue;
+      if (t.side === 'buy') buy += t.usd; else sell += t.usd;
+    }
+    const total = buy + sell;
+    let buyPct = 50, sellPct = 50;
+    if (total > 0) {
+      buyPct = (buy / total) * 100;
+      sellPct = 100 - buyPct;
+    }
+    buyFill.style.width = buyPct + '%';
+    sellFill.style.width = sellPct + '%';
+    buyPctEl.textContent = buyPct.toFixed(0) + '%';
+    sellPctEl.textContent = sellPct.toFixed(0) + '%';
+    let verdict = 'Balanced';
+    if (total === 0) verdict = 'No data';
+    else if (buyPct > 70) verdict = 'Whales accumulating';
+    else if (sellPct > 70) verdict = 'Whales distributing';
+    else if (buyPct > 58) verdict = 'Buy lean';
+    else if (sellPct > 58) verdict = 'Sell lean';
+    verdictEl.textContent = verdict;
+
+    // whales / minute over last 5 min
+    const perMin = state.trades.filter(t => t.time >= cutoff).length / 5;
+    statRate.textContent = perMin.toFixed(1);
+  }
+  setInterval(updatePressure, 5000);
+
+  // ---------- NOTIFICATIONS ----------
+  notifBtn.addEventListener('click', async () => {
+    if (!('Notification' in window)) {
+      alert('Your browser does not support notifications.');
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      state.notifOn = !state.notifOn;
+      notifBtn.classList.toggle('on', state.notifOn);
+      notifBtn.textContent = state.notifOn ? 'Alerts on' : 'Enable alerts';
+      return;
+    }
+    const r = await Notification.requestPermission();
+    if (r === 'granted') {
+      state.notifOn = true;
+      notifBtn.classList.add('on');
+      notifBtn.textContent = 'Alerts on';
+    }
+  });
+
+  function maybeNotify(trade) {
+    // Always in-page toast for mega/titan trades
+    if (trade.usd >= 1e6) {
+      showToast(trade);
+    }
+    // Browser notif only for titan trades and only if user enabled
+    if (state.notifOn && trade.usd >= 5e6 && document.hidden) {
+      try {
+        new Notification(`Titan whale ${trade.side.toUpperCase()} ${state.symbol}`, {
+          body: `${fmtUsd(trade.usd)} @ ${fmtPrice(trade.price)}`,
+          silent: false,
+        });
+      } catch(e){}
+    }
+  }
+
+  function showToast(trade) {
+    const cls = trade.usd >= 5e6 ? 'titan' : 'mega';
+    const el = document.createElement('div');
+    el.className = 'toast ' + cls;
+    el.innerHTML = `<div class="toast-title">${trade.usd >= 5e6 ? 'Titan whale' : 'Mega whale'} · ${trade.side.toUpperCase()} ${state.symbol.replace('USDT','')}</div>
+      <div class="toast-body">${fmtUsd(trade.usd)} @ ${fmtPrice(trade.price)}</div>`;
+    toastWrap.appendChild(el);
+    setTimeout(() => {
+      el.style.animation = 'toastOut .3s forwards';
+      setTimeout(() => el.remove(), 350);
+    }, 6000);
+  }
+
+  // ---------- SYMBOL / SIZE CONTROLS ----------
+  document.querySelectorAll('.sym-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sym = btn.dataset.sym;
+      if (sym === state.symbol) return;
+      document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.symbol = sym;
+      state.trades = [];
+      state.biggestSession = 0;
+      state.netFlow = 0;
+      statBiggest.textContent = '$0';
+      statNet.textContent = '$0';
+      statNet.style.color = '';
+      renderFeed();
+      updatePressure();
+      setChart(sym);
+      connect();
+    });
+  });
+
+  minSizeSel.addEventListener('change', () => {
+    state.minSize = parseInt(minSizeSel.value, 10);
+    // Trim existing trades below new threshold
+    state.trades = state.trades.filter(t => t.usd >= state.minSize);
+    renderFeed();
+    updatePressure();
+  });
+
+  // ---------- LESSON TABS ----------
+  document.querySelectorAll('.lesson-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.lesson;
+      document.querySelectorAll('.lesson-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.lesson-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.lesson-panel[data-lesson="'+id+'"]').classList.add('active');
+    });
+  });
+
+  // ---------- INIT ----------
+  setChart(state.symbol);
+  connect();
+
+  // Page-lifecycle cleanup
+  window.addEventListener('beforeunload', disconnect);
+  document.addEventListener('visibilitychange', () => {
+    // If tab is hidden for a long time, browsers may kill WS silently;
+    // when the tab comes back, verify and reconnect if needed.
+    if (!document.hidden && (!state.ws || state.ws.readyState !== WebSocket.OPEN)) {
+      connect();
+    }
+  });
+})();
+</script>
+</body>
+</html>
