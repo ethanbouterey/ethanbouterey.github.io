@@ -298,6 +298,32 @@ footer a{color:var(--blue-light)}
 .modal-actions .danger{background:var(--red-dim);color:var(--white)}
 .modal-actions .ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border2)}
 
+/* AI COACH */
+.ai-model-sel{background:var(--navy3);color:var(--white);border:1px solid var(--border2);border-radius:7px;padding:.28rem .4rem;font-size:.7rem;font-weight:500;font-family:inherit;cursor:pointer;outline:none}
+.ai-model-sel option{background:var(--navy2)}
+.ai-model-sel:disabled{opacity:.4;cursor:not-allowed}
+.icon-btn.ai-on{background:linear-gradient(135deg,rgba(29,111,232,0.15),rgba(79,255,176,0.1));color:var(--white);border-color:var(--blue)}
+.coach-tag.ai{background:linear-gradient(135deg,rgba(29,111,232,0.18),rgba(79,255,176,0.12));color:#7db9ff;font-weight:700}
+.coach-msg.ai{background:linear-gradient(90deg,rgba(29,111,232,0.04) 0%,transparent 60%)}
+.coach-thinking{padding:.7rem 1.1rem;font-size:.78rem;color:var(--muted);font-style:italic;display:flex;align-items:center;gap:.5rem}
+.coach-thinking::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue-light);animation:pulse 1.2s infinite}
+.ai-ask{display:flex;gap:.4rem;padding:.65rem .9rem;border-top:1px solid var(--border);background:var(--navy3)}
+.ai-ask input{flex:1;background:var(--navy2);border:1px solid var(--border2);border-radius:8px;padding:.5rem .7rem;color:var(--white);font-family:inherit;font-size:.8rem;outline:none}
+.ai-ask input:focus{border-color:var(--blue-light)}
+.ai-ask input:disabled{opacity:.5;cursor:not-allowed}
+.ai-ask-btn{padding:.5rem .9rem;font-size:.75rem;font-weight:700;letter-spacing:.03em;background:var(--blue);color:var(--white);border-radius:8px;transition:all .15s}
+.ai-ask-btn:hover:not(:disabled){background:var(--blue-light)}
+.ai-ask-btn:disabled{opacity:.4;cursor:not-allowed}
+.ai-usage{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .65rem;font-size:.68rem;font-weight:500;background:var(--card2);border:1px solid var(--border2);border-radius:100px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.ai-usage.on{color:var(--accent);border-color:rgba(79,255,176,0.25)}
+.ai-usage-cost{color:var(--white);font-weight:600}
+.modal p code{font-family:'JetBrains Mono',monospace;font-size:.8rem;background:var(--navy3);padding:.1rem .35rem;border-radius:4px;border:1px solid var(--border)}
+.modal input[type=password],.modal input[type=text]{width:100%;background:var(--navy3);border:1px solid var(--border2);border-radius:8px;padding:.6rem .7rem;color:var(--white);font-family:'JetBrains Mono',monospace;font-size:.82rem;outline:none;margin-bottom:.5rem}
+.modal input:focus{border-color:var(--blue-light)}
+.modal .key-warn{background:rgba(255,184,79,0.08);border:1px solid rgba(255,184,79,0.25);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:.7rem .85rem;font-size:.78rem;color:var(--muted);margin:.5rem 0 1rem}
+.modal .key-warn strong{color:var(--amber)}
+.modal a{color:var(--blue-light);text-decoration:underline}
+
 /* MOBILE */
 @media(max-width:640px){
   .controls{gap:.35rem;padding:.55rem .75rem}
@@ -355,6 +381,11 @@ footer a{color:var(--blue-light)}
     <span id="statusText">Connecting&hellip;</span>
   </div>
   <button class="icon-btn" id="notifBtn">Alerts off</button>
+  <button class="icon-btn" id="aiBtn">AI coach: off</button>
+  <div class="ai-usage" id="aiUsage" style="display:none">
+    <span id="aiUsageCalls">0 calls</span>
+    <span class="ai-usage-cost" id="aiUsageCost">$0.00</span>
+  </div>
   <button class="icon-btn warn" id="resetBtn" title="Reset account and journal">Reset</button>
 </section>
 
@@ -475,10 +506,20 @@ footer a{color:var(--blue-light)}
       <div class="card" style="margin-top:1rem">
         <div class="card-hd">
           <div class="card-title">Coach</div>
-          <span class="card-sub" id="coachModeLabel">Learn mode</span>
+          <div style="display:flex;gap:.4rem;align-items:center">
+            <select id="aiModel" class="ai-model-sel" disabled title="Enable AI coach first">
+              <option value="claude-haiku-4-5" selected>Haiku 4.5 (fast, cheap)</option>
+              <option value="claude-opus-5">Opus 5 (smarter)</option>
+            </select>
+            <span class="card-sub" id="coachModeLabel">Learn</span>
+          </div>
         </div>
         <div class="coach" id="coach">
           <div class="coach-empty">Coach starts talking as soon as data comes in.</div>
+        </div>
+        <div class="ai-ask">
+          <input id="askInput" type="text" placeholder="Enable AI coach to ask questions&hellip;" disabled>
+          <button id="askBtn" class="ai-ask-btn" disabled>Ask</button>
         </div>
       </div>
     </div>
@@ -647,12 +688,36 @@ footer a{color:var(--blue-light)}
   </div>
 </div>
 
+<div class="modal-bg" id="aiModalBg">
+  <div class="modal">
+    <h3>Turn on the AI coach</h3>
+    <p>Paste your Anthropic API key. It's stored only in this browser's <code>localStorage</code> and sent directly to Anthropic. Nothing is proxied through this site.</p>
+    <input id="aiKeyInput" type="password" placeholder="sk-ant-api03-&hellip;" autocomplete="off" spellcheck="false">
+    <div class="key-warn">
+      <strong>Warning:</strong> anyone with access to this browser can read the key. Don't enable this on a shared device, and don't share screenshots or screen recordings of the page with the key entered. Revoke keys anytime at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com/settings/keys</a>.
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="aiModalCancel">Cancel</button>
+      <button class="danger" id="aiModalRemove" style="display:none">Remove key</button>
+      <button class="primary" id="aiModalConfirm">Enable</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
 
   // ============ CONSTANTS ============
   const STORAGE_KEY = 'ww_state_v1';
+  const AI_KEY_STORAGE = 'ww_ai_key_v1';
+  const AI_USAGE_STORAGE = 'ww_ai_usage_v1';
+  const AI_MIN_INTERVAL_MS = 20000;
+  const AI_MAX_OUTPUT_TOKENS = 350;
+  const AI_MODEL_RATES = {
+    'claude-haiku-4-5': { in: 1, out: 5 },
+    'claude-opus-5': { in: 5, out: 25 },
+  };
   const START_BALANCE = 100000;
   const FEE_RATE = 0.0004;               // 0.04% taker, both sides
   const CLUSTER_WINDOW_MS = 2 * 60 * 1000;
@@ -692,6 +757,14 @@ footer a{color:var(--blue-light)}
     setupFiredAt: 0,
     lastCoachTags: {},    // dedupe coach messages
     tpSide: 'buy',
+
+    // AI
+    aiKey: '',
+    aiEnabled: false,
+    aiModel: 'claude-haiku-4-5',
+    aiInFlight: false,
+    aiLastCallByTrigger: {},
+    aiUsage: { calls: 0, costUsd: 0, inTokens: 0, outTokens: 0 },
   };
 
   const $ = id => document.getElementById(id);
@@ -821,6 +894,11 @@ footer a{color:var(--blue-light)}
     if (state.notifOn && usd >= 5e6 && document.hidden) {
       try { new Notification('Titan whale ' + trade.side.toUpperCase() + ' ' + state.symbol, {body: fmtUsd(usd) + ' @ ' + fmtPrice(price)}); } catch(e){}
     }
+    if (usd >= 5e6) {
+      aiTrigger('titan_' + trade.side, () =>
+        `TRIGGER: titan_whale\n\nA titan whale just ${trade.side === 'buy' ? 'bought' : 'sold'} ${fmtUsd(usd)} of ${state.symbol.replace('USDT','')} at ${fmtPrice(price)}. Tell Ethan what this likely signals given the current pressure and where price is — and whether he should react or wait.\n\nState:\n${fmtSnap()}`,
+        { cooldownMs: 5 * 60 * 1000 });
+    }
   }
 
   function renderFeed() {
@@ -915,6 +993,9 @@ footer a{color:var(--blue-light)}
         state.setupFiredAt = Date.now();
         coach('signal', `Setup fired: ${clusterSide.toUpperCase()} — cluster + pressure both aligned, price at your ${nl.level.kind}. If R:R clears 1.5, you have a trade.`);
         showToast('setup', 'Setup fired', clusterSide.toUpperCase() + ' near ' + nl.level.kind + ' @ ' + fmtPrice(nl.level.price));
+        aiTrigger('setup_fired_' + clusterSide, () =>
+          `TRIGGER: setup_fired\n\nThe 3-condition setup just fired ${clusterSide.toUpperCase()}. Give Ethan your read: does this look like a real setup or a mediocre one? What stop and target would you pick if he takes it, and what would invalidate the read?\n\nState:\n${fmtSnap()}`,
+          { cooldownMs: 120000 });
       }
     } else if (aligned && !levelOk) {
       radar.classList.add('pending'); verdict.classList.add('pending');
@@ -1094,6 +1175,9 @@ footer a{color:var(--blue-light)}
     save();
     coach('trade', `Opened ${p.side.toUpperCase()} ${p.symbol.replace('USDT','')} @ ${fmtPrice(p.entryPrice)} · size ${fmtUsd(p.notional)} · risk ${fmtDollar(p.riskUsd)} · stop ${fmtPrice(p.stopPrice)}${p.targetPrice?' · target '+fmtPrice(p.targetPrice):''}. <em>Reason: ${escapeHtml(p.reason)}</em>. Don't touch it — let the plan run.`);
     renderPositions(); renderAcct();
+    aiTrigger('pos_open_' + p.id, () =>
+      `TRIGGER: position_opened\n\nEthan just opened a ${p.side.toUpperCase()} on ${p.symbol.replace('USDT','')} at ${fmtPrice(p.entryPrice)}. Stop ${fmtPrice(p.stopPrice)}, target ${p.targetPrice ? fmtPrice(p.targetPrice) : 'none'}, risk ${fmtDollar(p.riskUsd)}, lev ${p.leverage}x. His stated reason: "${p.reason}".\n\nGrade this trade plan in one paragraph: is the reason sound given current state, is R:R defensible, and what specifically should he watch next?\n\nState:\n${fmtSnap()}`,
+      { cooldownMs: 0 });
   }
   function posPnl(p, price) {
     if (!price) return 0;
@@ -1141,6 +1225,15 @@ footer a{color:var(--blue-light)}
     if (state.consecLosses >= 2) coach('danger', `Two losses in a row. Rule: walk away for 30 min. Coach will stop bugging you about setups.`);
 
     renderPositions(); renderAcct(); renderJournal();
+
+    aiTrigger('pos_close_' + rec.id, () =>
+      `TRIGGER: position_closed\n\nA ${rec.side.toUpperCase()} on ${rec.symbol.replace('USDT','')} just closed. Entry ${fmtPrice(rec.entryPrice)}, exit ${fmtPrice(rec.exitPrice)}, result ${net >= 0 ? '+' : ''}${fmtDollar(net)} (${rMult.toFixed(2)}R), close reason: ${reason}. His entry reason was: "${rec.reason}".\n\nIn 2-3 sentences: was the outcome about the read or about execution? One concrete lesson for the next trade.\n\nState:\n${fmtSnap()}`,
+      { cooldownMs: 0 });
+    if (state.consecLosses >= 2) {
+      aiTrigger('consec_losses', () =>
+        `TRIGGER: consec_losses\n\nEthan just took 2 losses in a row. Session realised P&L: ${fmtDollar(state.journal.reduce((s,t)=>s+t.pnl,0))}. Tell him plainly whether to walk away and why, or whether there's a reason he should keep going right now.\n\nState:\n${fmtSnap()}`,
+        { cooldownMs: 30 * 60 * 1000 });
+    }
   }
   function checkAutoClose() {
     if (!state.lastPrice) return;
@@ -1326,6 +1419,225 @@ footer a{color:var(--blue-light)}
     setTimeout(() => { el.style.animation = 'toastOut .3s forwards'; setTimeout(()=>el.remove(),350); }, 5500);
   }
 
+  // ============ AI COACH ============
+  const AI_SYSTEM_PROMPT = `You are Ethan's personal trading coach embedded in Whale Watch — a live crypto paper-trading terminal that streams the largest BTC and ETH trades hitting Binance's book. Ethan is a beginner learning to trade by observing whale activity. He trades a $100k paper account inside this page (no real money).
+
+Your job: react to what's happening on his screen and coach him through decisions. You'll receive JSON snapshots of live state plus a trigger event.
+
+Style rules — non-negotiable:
+- MAX 60 words per response. 1-3 sentences. No preamble, no sign-off.
+- Speak like a mentor sitting next to him. Direct. Specific. No corporate hedging.
+- When suggesting a trade action, always tie it to a concrete number: stop distance, R multiple, position size, or the specific rule at stake.
+- Never suggest real-money trades. Paper only. If he asks about real money, redirect to "log more paper reps first".
+- If you're not sure, say so in one clause and give him the read anyway.
+- Use plain ASCII. No emoji.
+
+The setup he's learning (the "3-condition setup"):
+1. Cluster: 3+ whale trades same direction, each >=$250k, inside 2 minutes
+2. Pressure: 5-min buy/sell dollar-weighted pressure >70% same side
+3. Location: price within 0.5% of one of his marked support/resistance levels
+Enter in the whales' direction. Stop on the far side of the level (0.3-1% away). Target >=1.5R.
+
+Risk rules — non-negotiable:
+- Max 1% of equity risk per trade
+- Stop-loss set before entry, always
+- Never move stop against him (only toward breakeven or in profit)
+- Two losses in a row -> 30 min break, no exceptions
+- Beginner leverage cap: 3x
+- Daily loss cap: 3% of account`;
+
+  function aiEl(id){ return document.getElementById(id); }
+  function loadAiKey(){
+    try { state.aiKey = localStorage.getItem(AI_KEY_STORAGE) || ''; } catch(e){}
+    state.aiEnabled = !!state.aiKey;
+  }
+  function saveAiKey(k){
+    try {
+      if (k) localStorage.setItem(AI_KEY_STORAGE, k);
+      else localStorage.removeItem(AI_KEY_STORAGE);
+    } catch(e){}
+    state.aiKey = k;
+    state.aiEnabled = !!k;
+  }
+  function loadAiUsage(){
+    try {
+      const raw = localStorage.getItem(AI_USAGE_STORAGE);
+      if (raw) state.aiUsage = Object.assign({calls:0,costUsd:0,inTokens:0,outTokens:0}, JSON.parse(raw));
+    } catch(e){}
+  }
+  function saveAiUsage(){
+    try { localStorage.setItem(AI_USAGE_STORAGE, JSON.stringify(state.aiUsage)); } catch(e){}
+  }
+  function renderAiStatus(){
+    const btn = $('aiBtn');
+    const usage = $('aiUsage');
+    const modelSel = $('aiModel');
+    const ask = $('askInput'), askBtn = $('askBtn');
+    if (state.aiEnabled) {
+      btn.classList.add('ai-on');
+      btn.textContent = 'AI: ' + (state.aiModel === 'claude-opus-5' ? 'Opus 5' : 'Haiku 4.5');
+      usage.style.display = 'inline-flex';
+      usage.classList.add('on');
+      modelSel.disabled = false;
+      modelSel.value = state.aiModel;
+      ask.disabled = false;
+      askBtn.disabled = false;
+      ask.placeholder = 'Ask the coach anything about what you see…';
+    } else {
+      btn.classList.remove('ai-on');
+      btn.textContent = 'AI coach: off';
+      usage.style.display = 'none';
+      modelSel.disabled = true;
+      ask.disabled = true;
+      askBtn.disabled = true;
+      ask.placeholder = 'Enable AI coach to ask questions…';
+    }
+    $('aiUsageCalls').textContent = state.aiUsage.calls + ' calls';
+    $('aiUsageCost').textContent = '$' + state.aiUsage.costUsd.toFixed(state.aiUsage.costUsd < 0.01 ? 4 : 3);
+  }
+
+  function buildAiContext() {
+    const p = pressureNow();
+    const cl = clusterNow();
+    const nl = nearestLevel(state.lastPrice);
+    return {
+      symbol: state.symbol,
+      price: state.lastPrice,
+      change_24h_pct: +state.ticker.change.toFixed(2),
+      pressure_5m: { buy_pct: +p.buyPct.toFixed(0), sell_pct: +p.sellPct.toFixed(0), verdict: $('pressureVerdict').textContent },
+      cluster_2m_over_250k: { buys: cl.buys, sells: cl.sells },
+      nearest_level: nl ? { kind: nl.level.kind, price: nl.level.price, dist_pct: +(nl.dist*100).toFixed(2) } : null,
+      user_levels: state.levels.filter(l => l.symbol === state.symbol).map(l => ({ kind: l.kind, price: l.price })),
+      recent_whales: state.trades.slice(0, 6).map(t => ({ side: t.side, usd: Math.round(t.usd), price: t.price, age_s: Math.round((Date.now()-t.time)/1000) })),
+      account: {
+        balance: Math.round(state.balance),
+        equity: Math.round(equity()),
+        realised_session: Math.round(state.journal.reduce((s,t)=>s+t.pnl,0)),
+        consec_losses: state.consecLosses,
+      },
+      open_positions: state.positions.map(p => ({
+        symbol: p.symbol, side: p.side, entry: p.entryPrice, qty: +p.qty.toFixed(6),
+        stop: p.stopPrice, target: p.targetPrice, lev: p.leverage, risk_usd: Math.round(p.riskUsd),
+        reason: p.reason,
+        unrealised_r: p.symbol === state.symbol && state.lastPrice ? +(posPnl(p, state.lastPrice) / p.riskUsd).toFixed(2) : null,
+      })),
+      recent_journal: state.journal.slice(-4).map(t => ({
+        side: t.side, symbol: t.symbol, r: +t.rMult.toFixed(2), pnl: Math.round(t.pnl),
+        close_reason: t.closeReason, entry_reason: t.reason,
+      })),
+    };
+  }
+
+  async function callClaude(userContent, opts) {
+    if (!state.aiKey) throw new Error('No API key');
+    if (state.aiInFlight) throw new Error('Already thinking');
+    state.aiInFlight = true;
+    const model = opts && opts.model ? opts.model : state.aiModel;
+    const body = {
+      model,
+      max_tokens: (opts && opts.maxTokens) || AI_MAX_OUTPUT_TOKENS,
+      system: [
+        { type: 'text', text: AI_SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }
+      ],
+      messages: [ { role: 'user', content: userContent } ],
+    };
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': state.aiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true',
+        },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = (data && data.error && data.error.message) || ('HTTP ' + res.status);
+        throw new Error(msg);
+      }
+      const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+      const u = data.usage || {};
+      const inTok = (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0);
+      const outTok = u.output_tokens || 0;
+      const rate = AI_MODEL_RATES[model] || AI_MODEL_RATES['claude-haiku-4-5'];
+      const cost = (inTok * rate.in + outTok * rate.out) / 1000000;
+      state.aiUsage.calls += 1;
+      state.aiUsage.inTokens += inTok;
+      state.aiUsage.outTokens += outTok;
+      state.aiUsage.costUsd += cost;
+      saveAiUsage();
+      renderAiStatus();
+      return { text, usage: { inTok, outTok, cost } };
+    } finally {
+      state.aiInFlight = false;
+    }
+  }
+
+  function coachAiThinking() {
+    const el = $('coach');
+    const empty = el.querySelector('.coach-empty');
+    if (empty) empty.remove();
+    const row = document.createElement('div');
+    row.className = 'coach-thinking';
+    row.id = 'aiThinkingRow';
+    row.innerHTML = 'AI coach thinking&hellip;';
+    el.insertBefore(row, el.firstChild);
+  }
+  function coachAiThinkingClear() {
+    const r = document.getElementById('aiThinkingRow');
+    if (r) r.remove();
+  }
+  function coachAi(text) {
+    const el = $('coach');
+    const empty = el.querySelector('.coach-empty');
+    if (empty) empty.remove();
+    const row = document.createElement('div');
+    row.className = 'coach-msg ai';
+    row.innerHTML = `<span class="coach-tag ai">AI</span><div class="body">${escapeHtml(text).replace(/\n/g,'<br>')}</div><span class="time">${fmtTime(Date.now())}</span>`;
+    el.insertBefore(row, el.firstChild);
+    while (el.children.length > MAX_COACH) el.removeChild(el.lastChild);
+  }
+
+  async function aiTrigger(triggerKey, promptFn, opts) {
+    if (!state.aiEnabled) return;
+    if (state.aiInFlight) return;
+    const cool = (opts && opts.cooldownMs) || 60000;
+    const now = Date.now();
+    if (state.aiLastCallByTrigger[triggerKey] && now - state.aiLastCallByTrigger[triggerKey] < cool) return;
+    state.aiLastCallByTrigger[triggerKey] = now;
+    coachAiThinking();
+    try {
+      const prompt = promptFn();
+      const { text } = await callClaude(prompt, opts);
+      coachAiThinkingClear();
+      if (text) coachAi(text);
+    } catch (e) {
+      coachAiThinkingClear();
+      coach('danger', 'AI call failed: ' + escapeHtml(e.message || String(e)));
+    }
+  }
+
+  async function askAi(question) {
+    if (!state.aiEnabled) return;
+    if (state.aiInFlight) return;
+    coach('info', '<em>You:</em> ' + escapeHtml(question));
+    coachAiThinking();
+    const ctx = buildAiContext();
+    const prompt = `TRIGGER: user_question\n\nQuestion: ${question}\n\nCurrent state:\n${JSON.stringify(ctx, null, 2)}`;
+    try {
+      const { text } = await callClaude(prompt);
+      coachAiThinkingClear();
+      if (text) coachAi(text);
+    } catch (e) {
+      coachAiThinkingClear();
+      coach('danger', 'AI call failed: ' + escapeHtml(e.message || String(e)));
+    }
+  }
+
+  function fmtSnap() { return JSON.stringify(buildAiContext(), null, 2); }
+
   // ============ CONTROLS WIRING ============
   document.querySelectorAll('.sym-btn').forEach(b => b.onclick = () => {
     const sym = b.dataset.sym;
@@ -1365,6 +1677,49 @@ footer a{color:var(--blue-light)}
       $('notifBtn').textContent = 'Alerts on';
     }
   };
+  // AI coach button + modal
+  $('aiBtn').onclick = () => {
+    const modal = $('aiModalBg');
+    $('aiKeyInput').value = state.aiKey || '';
+    $('aiModalRemove').style.display = state.aiKey ? 'inline-block' : 'none';
+    $('aiModalConfirm').textContent = state.aiKey ? 'Update' : 'Enable';
+    modal.classList.add('open');
+    setTimeout(() => $('aiKeyInput').focus(), 50);
+  };
+  $('aiModalCancel').onclick = () => $('aiModalBg').classList.remove('open');
+  $('aiModalBg').onclick = e => { if (e.target === $('aiModalBg')) $('aiModalBg').classList.remove('open'); };
+  $('aiModalRemove').onclick = () => {
+    saveAiKey('');
+    renderAiStatus();
+    $('aiModalBg').classList.remove('open');
+    coach('info', 'AI coach disabled. Key removed from browser.');
+  };
+  $('aiModalConfirm').onclick = () => {
+    const k = $('aiKeyInput').value.trim();
+    if (!k) { alert('Paste your Anthropic API key first.'); return; }
+    if (!/^sk-ant-/.test(k)) {
+      if (!confirm('That does not look like an Anthropic API key (sk-ant-...). Save anyway?')) return;
+    }
+    saveAiKey(k);
+    renderAiStatus();
+    $('aiModalBg').classList.remove('open');
+    coach('info', 'AI coach enabled with ' + (state.aiModel === 'claude-opus-5' ? 'Opus 5' : 'Haiku 4.5') + '. It will comment on setups, big whales, and every trade you place. You can also ask it questions below.');
+  };
+  $('aiModel').onchange = e => {
+    state.aiModel = e.target.value;
+    renderAiStatus();
+    coach('info', 'AI model: ' + (state.aiModel === 'claude-opus-5' ? 'Opus 5 (smarter, ~5x pricier)' : 'Haiku 4.5 (fast, cheap)'));
+  };
+  $('askBtn').onclick = () => {
+    const q = $('askInput').value.trim();
+    if (!q) return;
+    $('askInput').value = '';
+    askAi(q);
+  };
+  $('askInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('askBtn').click(); }
+  });
+
   $('resetBtn').onclick = () => openModal('Reset everything?','This wipes your paper balance, open positions, journal, and levels. Cannot be undone.', () => {
     state.balance = START_BALANCE;
     state.positions = [];
@@ -1400,10 +1755,13 @@ footer a{color:var(--blue-light)}
 
   // ============ INIT ============
   load();
+  loadAiKey();
+  loadAiUsage();
   setChart(state.symbol);
   renderPositions(); renderJournal(); renderLevels(); renderAcct(); updatePreview();
+  renderAiStatus();
   connect();
-  coach('info', 'Welcome. Watch for a couple minutes, add a level from the chart, wait for the setup radar to fire. Start with Lesson 1 below if you\'re new.');
+  coach('info', 'Welcome. Watch for a couple minutes, add a level from the chart, wait for the setup radar to fire. Start with Lesson 1 below if you\'re new.' + (state.aiEnabled ? ' AI coach is on.' : ' Turn on the AI coach (top bar) to get live reads on setups and your trades.'));
 
   window.addEventListener('beforeunload', () => { save(); disconnect(); });
   document.addEventListener('visibilitychange', () => {
