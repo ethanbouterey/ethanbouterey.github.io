@@ -298,6 +298,91 @@ footer a{color:var(--blue-light)}
 .modal-actions .danger{background:var(--red-dim);color:var(--white)}
 .modal-actions .ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border2)}
 
+/* SETUP PICKER */
+.tp-setup{margin-bottom:.9rem;background:var(--navy3);border:1px solid var(--border2);border-radius:10px;padding:.7rem .8rem}
+.tp-setup-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.45rem;display:flex;justify-content:space-between;align-items:center}
+.tp-setup-lbl a{color:var(--blue-light);font-size:.68rem;letter-spacing:.02em;text-transform:none;cursor:pointer}
+.tp-setup-lbl a:hover{text-decoration:underline}
+.setup-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.55rem}
+.setup-chip{padding:.4rem .65rem;font-size:.72rem;font-weight:600;border:1px solid var(--border2);background:var(--navy2);color:var(--muted);border-radius:8px;transition:all .15s}
+.setup-chip:hover:not(.active){border-color:var(--muted);color:var(--white)}
+.setup-chip.active{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.setup-chip .diff{font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-left:.35rem}
+.setup-lesson{font-size:.78rem;color:var(--muted);background:var(--navy2);border-left:2px solid var(--blue-light);padding:.55rem .7rem;border-radius:0 6px 6px 0;margin-bottom:.5rem;line-height:1.5}
+.setup-lesson.warn{border-color:var(--amber);background:rgba(255,184,79,0.06)}
+.setup-lesson strong{color:var(--white)}
+.setup-checklist{display:flex;flex-direction:column;gap:.35rem}
+.setup-checklist-title{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.25rem;display:flex;justify-content:space-between;align-items:center}
+.setup-checklist-title .count{font-family:'JetBrains Mono',monospace;color:var(--muted);letter-spacing:0;text-transform:none}
+.setup-checklist-title .count.done{color:var(--accent)}
+.setup-check{display:flex;align-items:flex-start;gap:.5rem;padding:.4rem .55rem;background:var(--navy2);border:1px solid var(--border);border-radius:7px;cursor:pointer;font-size:.78rem;color:var(--muted);transition:all .12s}
+.setup-check:hover{border-color:var(--border3);color:var(--white)}
+.setup-check input{margin-top:.15rem;accent-color:var(--accent);cursor:pointer}
+.setup-check.checked{background:rgba(79,255,176,0.05);border-color:rgba(79,255,176,0.2);color:var(--white)}
+.setup-check span{flex:1}
+
+/* EMOTION */
+.tp-emotion{margin-bottom:.9rem}
+.tp-emotion-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.35rem;display:flex;justify-content:space-between}
+.tp-emotion-lbl .hint{font-family:inherit;color:var(--muted);text-transform:none;letter-spacing:0;font-size:.7rem}
+.emotion-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.emotion-chip{padding:.32rem .6rem;font-size:.7rem;font-weight:500;border:1px solid var(--border2);background:var(--navy2);color:var(--muted);border-radius:100px;transition:all .12s}
+.emotion-chip:hover:not(.active){border-color:var(--muted);color:var(--white)}
+.emotion-chip.active{background:var(--accent);color:var(--navy);border-color:var(--accent);font-weight:700}
+.emotion-chip.active.warn{background:var(--amber);color:var(--navy)}
+.emotion-chip.active.bad{background:var(--red);color:var(--white)}
+
+/* REFLECTION MODAL */
+.reflection-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.reflection-pnl{font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:700}
+.reflection-pnl.up{color:var(--accent)}
+.reflection-pnl.down{color:var(--red)}
+.reflection-r{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);display:block}
+.reflection-meta{font-size:.75rem;color:var(--muted);text-align:right}
+.reflection-section{margin-bottom:1rem}
+.reflection-section-title{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.45rem}
+.reflection-reasons{display:flex;flex-direction:column;gap:.35rem;max-height:280px;overflow-y:auto;padding-right:.25rem}
+.reflection-reason{padding:.55rem .7rem;border:1px solid var(--border2);border-radius:8px;background:var(--navy3);cursor:pointer;font-size:.82rem;color:var(--muted);text-align:left;transition:all .12s}
+.reflection-reason:hover{border-color:var(--border3);color:var(--white)}
+.reflection-reason.selected{background:rgba(29,111,232,0.15);border-color:var(--blue-light);color:var(--white)}
+.reflection-reason .rlabel{display:block;font-weight:600}
+.reflection-reason .rhint{display:block;font-size:.7rem;color:var(--muted2);margin-top:.15rem}
+.reflection-note{width:100%;background:var(--navy3);border:1px solid var(--border2);border-radius:8px;padding:.55rem .7rem;color:var(--white);font-size:.82rem;resize:vertical;min-height:60px;font-family:inherit}
+
+/* SETUP BADGE ON JOURNAL */
+.j-badges{display:inline-flex;flex-wrap:wrap;gap:.25rem;margin-top:.2rem}
+.j-badge{font-size:.62rem;padding:.1rem .38rem;border-radius:4px;background:var(--card2);border:1px solid var(--border);color:var(--muted);letter-spacing:.03em}
+.j-badge.setup{color:var(--blue-light);background:rgba(29,111,232,0.08);border-color:rgba(29,111,232,0.2)}
+.j-badge.reflect{color:var(--amber);background:rgba(255,184,79,0.06);border-color:rgba(255,184,79,0.15)}
+.j-badge.emotion{color:var(--accent);background:rgba(79,255,176,0.06);border-color:rgba(79,255,176,0.15)}
+
+/* SETUP STATS TABLE */
+.setup-stats{padding:.75rem 1.1rem;background:var(--navy3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.setup-stats-title{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.55rem}
+.setup-stats-row{display:grid;grid-template-columns:1.4fr .6fr .6fr .6fr .6fr;gap:.5rem;padding:.4rem .5rem;font-size:.75rem;border-bottom:1px solid rgba(255,255,255,0.03);align-items:center}
+.setup-stats-row.header{color:var(--muted2);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:.4rem}
+.setup-stats-row .name{color:var(--white);font-weight:500}
+.setup-stats-row .mono{font-family:'JetBrains Mono',monospace}
+.setup-stats-row .r{font-weight:600}
+.setup-stats-row .r.up{color:var(--accent)}
+.setup-stats-row .r.down{color:var(--red)}
+.setup-stats-empty{font-size:.78rem;color:var(--muted2);padding:.5rem 0;text-align:center}
+
+/* SETUP LIBRARY LESSON CARDS */
+.setup-lib{display:grid;gap:.85rem;grid-template-columns:1fr}
+@media(min-width:768px){.setup-lib{grid-template-columns:1fr 1fr}}
+.setup-card-lib{background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem}
+.setup-card-lib h4{font-family:'Syne',sans-serif;font-size:.98rem;color:var(--white);margin-bottom:.25rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.setup-card-lib h4 .diff-badge{font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .4rem;border-radius:4px;background:rgba(79,255,176,0.1);color:var(--accent);border:1px solid rgba(79,255,176,0.2);flex-shrink:0}
+.setup-card-lib h4 .diff-badge.intermediate{background:rgba(255,184,79,0.1);color:var(--amber);border-color:rgba(255,184,79,0.2)}
+.setup-card-lib h4 .diff-badge.advanced{background:rgba(255,92,124,0.1);color:var(--red);border-color:rgba(255,92,124,0.2)}
+.setup-card-lib .tagline{font-size:.8rem;color:var(--muted);margin-bottom:.55rem;font-style:italic}
+.setup-card-lib .lesson{font-size:.82rem;color:var(--white);margin-bottom:.55rem;line-height:1.5}
+.setup-card-lib ul{list-style:none;margin:0;padding:0}
+.setup-card-lib li{font-size:.75rem;color:var(--muted);padding:.2rem 0;padding-left:1rem;position:relative}
+.setup-card-lib li::before{content:'\2713';position:absolute;left:0;color:var(--accent);font-weight:700}
+.setup-card-lib .warn-note{margin-top:.5rem;font-size:.72rem;color:var(--amber);background:rgba(255,184,79,0.06);padding:.4rem .55rem;border-radius:6px;border-left:2px solid var(--amber)}
+
 /* AI COACH */
 .ai-model-sel{background:var(--navy3);color:var(--white);border:1px solid var(--border2);border-radius:7px;padding:.28rem .4rem;font-size:.7rem;font-weight:500;font-family:inherit;cursor:pointer;outline:none}
 .ai-model-sel option{background:var(--navy2)}
@@ -348,9 +433,9 @@ footer a{color:var(--blue-light)}
 </nav>
 
 <section class="hero">
-  <span class="hero-eyebrow">Live crypto trading terminal &middot; Beginner-friendly</span>
-  <h1>Watch whales. <span class="accent">Trade the plan.</span> Learn as you go.</h1>
-  <p>Real-time large trades from Binance, a TradingView chart, a paper trading engine with a coach that talks to you through every decision, and a journal that turns your trades into lessons. All in one page. Zero real money at risk.</p>
+  <span class="hero-eyebrow">Learn-as-you-trade &middot; Live crypto paper terminal</span>
+  <h1>Practice trading. One <span class="accent">named setup</span> at a time.</h1>
+  <p>A paper trading terminal built for learning. Pick a setup, tick its checklist, take the trade, reflect on what happened. Live BTC/ETH price and whale flow, an AI coach, and a journal that groups trades by setup so your real edge — or leak — becomes visible. Zero real money.</p>
 </section>
 
 <section class="controls">
@@ -461,14 +546,29 @@ footer a{color:var(--blue-light)}
     <div>
       <div class="card">
         <div class="card-hd">
-          <div class="card-title">Place a paper trade</div>
-          <span class="card-sub">Market order</span>
+          <div class="card-title">Guided paper trade</div>
+          <span class="card-sub">Setup &rarr; checklist &rarr; entry</span>
         </div>
         <div class="tp">
+          <!-- STEP 1: SETUP -->
+          <div class="tp-setup">
+            <div class="tp-setup-lbl"><span>1. Pick your setup</span><a id="setupLibLink">Setup library &rarr;</a></div>
+            <div class="setup-chips" id="setupChips"></div>
+            <div class="setup-lesson" id="setupLesson" style="display:none"></div>
+            <div class="setup-checklist-title" id="checklistTitle" style="display:none">
+              <span>2. Confirm the setup is real</span>
+              <span class="count" id="checklistCount">0 / 0</span>
+            </div>
+            <div class="setup-checklist" id="setupChecklist"></div>
+          </div>
+
+          <!-- STEP 3: SIDE -->
           <div class="tp-side">
             <button class="tp-side-btn active" data-side="buy">BUY / LONG</button>
             <button class="tp-side-btn" data-side="sell">SELL / SHORT</button>
           </div>
+
+          <!-- STEP 4: NUMBERS -->
           <div class="tp-row">
             <div class="tp-field">
               <label>Risk % of account <span class="hint" id="riskDollarHint">$1,000</span></label>
@@ -497,7 +597,14 @@ footer a{color:var(--blue-light)}
             <div class="tp-preview-row"><span>R:R</span><span class="v" id="prevRR">&mdash;</span></div>
             <div class="tp-preview-row"><span>Liquidation ~</span><span class="v" id="prevLiq">&mdash;</span></div>
           </div>
-          <textarea class="tp-reason" id="tpReason" placeholder="Why are you taking this trade? (setup, level, whale cluster) — required"></textarea>
+
+          <!-- STEP 5: EMOTION -->
+          <div class="tp-emotion">
+            <div class="tp-emotion-lbl"><span>3. How are you feeling right now?</span><span class="hint">honest tag &rarr; better journal</span></div>
+            <div class="emotion-chips" id="emotionChips"></div>
+          </div>
+
+          <textarea class="tp-reason" id="tpReason" placeholder="Optional: extra context (level price, what you're seeing on the chart)…"></textarea>
           <button class="tp-submit buy" id="tpSubmit">Place BUY</button>
           <div class="tp-block-msg" id="tpBlockMsg"></div>
         </div>
@@ -558,8 +665,12 @@ footer a{color:var(--blue-light)}
       <div class="acct-item"><span class="acct-label">Avg win</span><span class="acct-val mono up" id="jAvgWin">&mdash;</span></div>
       <div class="acct-item"><span class="acct-label">Avg loss</span><span class="acct-val mono down" id="jAvgLoss">&mdash;</span></div>
     </div>
+    <div class="setup-stats" id="setupStats">
+      <div class="setup-stats-title">Edge by setup</div>
+      <div id="setupStatsBody"><div class="setup-stats-empty">Log some trades to see which setups you're actually winning on.</div></div>
+    </div>
     <div class="journal" id="journal">
-      <div class="j-empty">No trades yet. Your closed trades appear here with the reason you gave them.</div>
+      <div class="j-empty">No trades yet. Your closed trades appear here with the setup, emotion, and your post-trade reflection.</div>
     </div>
   </div>
 
@@ -573,11 +684,22 @@ footer a{color:var(--blue-light)}
 
     <div class="lesson-tabs" id="lessonTabs">
       <button class="lesson-tab active" data-lesson="quickstart">1. 5-min quickstart</button>
-      <button class="lesson-tab" data-lesson="basics">2. Reading the feed</button>
-      <button class="lesson-tab" data-lesson="strategy">3. Whale-follow setup</button>
-      <button class="lesson-tab" data-lesson="using">4. Using this terminal</button>
-      <button class="lesson-tab" data-lesson="risk">5. Risk &amp; leverage</button>
-      <button class="lesson-tab" data-lesson="glossary">6. Glossary</button>
+      <button class="lesson-tab" data-lesson="setuplib">2. Setup library</button>
+      <button class="lesson-tab" data-lesson="basics">3. Reading the feed</button>
+      <button class="lesson-tab" data-lesson="strategy">4. Whale-follow setup</button>
+      <button class="lesson-tab" data-lesson="using">5. Using this terminal</button>
+      <button class="lesson-tab" data-lesson="risk">6. Risk &amp; leverage</button>
+      <button class="lesson-tab" data-lesson="glossary">7. Glossary</button>
+    </div>
+
+    <div class="lesson-panel" data-lesson="setuplib">
+      <h3>The 5 setups you'll practise</h3>
+      <p>Every trade you take should map to one of these. If it doesn't, that's your signal to skip &mdash; or to add "Custom" and be extra strict with the reflection afterwards.</p>
+      <div class="setup-lib" id="setupLibCards"></div>
+      <div class="callout" style="margin-top:1rem">
+        <div class="callout-title">Why named setups matter</div>
+        <p>Beginners lose money because they can't name what they're doing. If you can't put a trade in a bucket, you can't review a bucket &mdash; and that's how you learn what actually works for you. Start with 1-2 setups. Log 20 trades. Look at the "Edge by setup" table. Keep what works, drop what doesn't.</p>
+      </div>
     </div>
 
     <div class="lesson-panel active" data-lesson="quickstart">
@@ -688,6 +810,30 @@ footer a{color:var(--blue-light)}
   </div>
 </div>
 
+<div class="modal-bg" id="reflectionModalBg">
+  <div class="modal" style="max-width:520px">
+    <div class="reflection-header">
+      <div>
+        <div class="reflection-pnl" id="rflPnl">$0</div>
+        <span class="reflection-r" id="rflR">0.00R</span>
+      </div>
+      <div class="reflection-meta" id="rflMeta">&mdash;</div>
+    </div>
+    <div class="reflection-section">
+      <div class="reflection-section-title">What actually happened?</div>
+      <div class="reflection-reasons" id="rflReasons"></div>
+    </div>
+    <div class="reflection-section">
+      <div class="reflection-section-title">One-sentence lesson (optional)</div>
+      <textarea class="reflection-note" id="rflNote" placeholder="e.g. 'stop was too tight for a range breakout'"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="rflSkip">Skip</button>
+      <button class="primary" id="rflSave">Save reflection</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-bg" id="aiModalBg">
   <div class="modal">
     <h3>Turn on the AI coach</h3>
@@ -719,6 +865,116 @@ footer a{color:var(--blue-light)}
     'claude-opus-5': { in: 5, out: 25 },
   };
   const START_BALANCE = 100000;
+
+  // ============ SETUP LIBRARY ============
+  const SETUPS = [
+    {
+      id: 'whale_cluster',
+      name: 'Whale cluster',
+      short: 'Whale cluster',
+      difficulty: 'Beginner',
+      tagline: 'Follow the smart money into a marked level.',
+      lesson: 'The 3-condition setup: 3+ whales same side in 2 min, pressure &gt;70%, price at your level. Enter with the whales; stop on the far side of the level; target &ge;1.5R.',
+      checklist: [
+        'I see 3+ whale trades same side in the last 2 minutes (setup radar was green)',
+        'The pressure meter is &gt;70% that side',
+        'Price is within 0.5% of a level I have already marked',
+        'My planned stop is on the far side of the level',
+        'My planned target is at least 1.5x my stop distance (R:R &ge; 1.5)',
+      ],
+    },
+    {
+      id: 'breakout',
+      name: 'Range breakout',
+      short: 'Breakout',
+      difficulty: 'Beginner',
+      tagline: 'Price breaks a tight range with force &mdash; ride the momentum.',
+      lesson: 'When price sits in a tight range then punches through the top or bottom on a big trade, momentum usually continues for at least a few minutes. Enter on the break; stop back inside the range so a fakeout kicks you out cheap.',
+      checklist: [
+        'Price has been ranging (tight sideways) for at least 20 minutes',
+        'A single whale trade or cluster just broke the range with force',
+        'My stop is back INSIDE the range (not just past the broken level)',
+        'The break aligns with the broader move today (not counter-trend on the higher timeframe)',
+        'R:R is at least 1.5',
+      ],
+    },
+    {
+      id: 'pullback',
+      name: 'Pullback in trend',
+      short: 'Pullback',
+      difficulty: 'Intermediate',
+      tagline: 'Buy the dip / sell the pop while a trend is running.',
+      lesson: 'When price is clearly trending (higher highs / lower lows) and pulls back to a level, that pullback is your entry. You are joining a move that is already working, not calling a top or bottom.',
+      checklist: [
+        'The trend on the chart is obvious (higher highs / lower lows, or the reverse)',
+        'Price has pulled back to a level, prior swing, or obvious moving average',
+        'Whale pressure is aligning with the trend (not the pullback)',
+        'My stop is beyond the pullback low/high &mdash; enough room for noise',
+        'R:R is at least 1.5',
+      ],
+    },
+    {
+      id: 'liquidation_reversal',
+      name: 'Liquidation fade',
+      short: 'Liq fade',
+      difficulty: 'Advanced',
+      tagline: 'Fade a titan whale that traps liquidity at a level.',
+      lesson: 'When a single titan trade ($5M+) hits INTO an obvious level and price snaps back within a minute, the whale often bought the top / sold the bottom. Fade it. Only trade this after 30+ paper trades on simpler setups &mdash; high false-signal rate.',
+      checklist: [
+        'A titan whale ($5M+) trade hit in the last minute',
+        'It happened AT or THROUGH an obvious level',
+        'Price has already snapped back at least half of the titan move',
+        'Broader 5-min pressure is mixed or against the titan direction',
+        'I am NOT taking this because I want revenge on a previous loss',
+      ],
+      warning: 'Advanced &mdash; 40-50% win rate is normal. Position size half of your usual until you build a track record.',
+    },
+    {
+      id: 'custom',
+      name: 'Custom / gut read',
+      short: 'Custom',
+      difficulty: 'Any',
+      tagline: 'You see something real that doesn\'t fit a template.',
+      lesson: 'Sometimes the read is real but doesn\'t fit a named setup. That\'s fine, but be extra strict &mdash; you must be able to state your read in one sentence and know exactly what would prove you wrong. Post-close, be brutal about whether the read was real or you were just impatient.',
+      checklist: [
+        'I can state my read in one clear sentence',
+        'I know EXACTLY what price/action would prove me wrong (that\'s my stop)',
+        'I am NOT taking this trade out of boredom, FOMO, or revenge',
+        'R:R is at least 1.5',
+      ],
+    },
+  ];
+
+  const EMOTIONS = [
+    { id: 'calm', label: 'calm', tone: 'good' },
+    { id: 'patient', label: 'patient', tone: 'good' },
+    { id: 'confident', label: 'confident', tone: 'good' },
+    { id: 'uncertain', label: 'uncertain', tone: 'warn' },
+    { id: 'rushed', label: 'rushed', tone: 'warn' },
+    { id: 'revenge', label: 'revenge', tone: 'bad' },
+    { id: 'fomo', label: 'FOMO', tone: 'bad' },
+    { id: 'tired', label: 'tired', tone: 'warn' },
+  ];
+
+  const REFLECTIONS = [
+    { id: 'read_right_full', label: 'Read was right, took the full target', hint: 'The setup worked as intended and you let it play out.' },
+    { id: 'read_right_early', label: 'Read was right, exited too early', hint: 'You banked profit but left the bigger move on the table.' },
+    { id: 'read_right_stopped', label: 'Read was right but stopped by noise', hint: 'Move happened later. Stop was too tight for the setup, or bad luck.' },
+    { id: 'read_wrong_stopped', label: 'Read was wrong, stop worked as designed', hint: 'The plan capped the loss. This is the system working.' },
+    { id: 'read_wrong_target', label: 'Read was wrong but got lucky (target hit)', hint: 'Do NOT count this as a win in your head. Review as a loss.' },
+    { id: 'entered_early', label: 'Entered too early (setup incomplete)', hint: 'You jumped before all conditions were true.' },
+    { id: 'entered_late', label: 'Entered too late (chased)', hint: 'You entered after the initial move &mdash; skew was against you from the start.' },
+    { id: 'stop_too_tight', label: 'Stop was too tight for the setup', hint: 'Wrong-sized stop for the noise on this pair/timeframe.' },
+    { id: 'moved_stop', label: 'Moved stop against me', hint: 'Broke the non-negotiable rule. Journal this hard.' },
+    { id: 'panic_exit', label: 'Panicked out at breakeven', hint: 'Fear closed the trade, not the plan.' },
+    { id: 'revenge_trade', label: 'Revenge trade after a previous loss', hint: 'Emotion drove entry. Skip the next 30 minutes.' },
+    { id: 'fomo', label: 'FOMO &mdash; there was no real setup', hint: 'Chased action that wasn\'t there. Zero-edge trade.' },
+    { id: 'external', label: 'External event moved the market', hint: 'News, funding, macro. Not on you.' },
+    { id: 'other', label: 'Other &mdash; noted below', hint: 'Free-form in the note.' },
+  ];
+  const REFL_BY_ID = Object.fromEntries(REFLECTIONS.map(r => [r.id, r]));
+  const SETUP_BY_ID = Object.fromEntries(SETUPS.map(s => [s.id, s]));
+  const EMO_BY_ID = Object.fromEntries(EMOTIONS.map(e => [e.id, e]));
   const FEE_RATE = 0.0004;               // 0.04% taker, both sides
   const CLUSTER_WINDOW_MS = 2 * 60 * 1000;
   const CLUSTER_MIN_SIZE = 250000;
@@ -757,6 +1013,10 @@ footer a{color:var(--blue-light)}
     setupFiredAt: 0,
     lastCoachTags: {},    // dedupe coach messages
     tpSide: 'buy',
+    tpSetup: null,        // selected setup id
+    tpChecklist: [],      // bool array matching setup.checklist length
+    tpEmotion: null,      // selected emotion id
+    reflectionQueue: [],  // journal entries awaiting reflection
 
     // AI
     aiKey: '',
@@ -1043,6 +1303,89 @@ footer a{color:var(--blue-light)}
     coach('info', `Level added: ${k} at ${fmtPrice(p)}. Radar will use it.`);
   };
 
+  // ============ SETUP PICKER + CHECKLIST + EMOTION ============
+  function renderSetupChips() {
+    $('setupChips').innerHTML = SETUPS.map(s =>
+      `<button class="setup-chip" data-setup="${s.id}">${s.short}<span class="diff">${s.difficulty[0]}</span></button>`
+    ).join('');
+    document.querySelectorAll('.setup-chip').forEach(b => b.onclick = () => selectSetup(b.dataset.setup));
+    renderEmotionChips();
+    renderSetupLibCards();
+  }
+  function renderEmotionChips() {
+    $('emotionChips').innerHTML = EMOTIONS.map(e =>
+      `<button class="emotion-chip ${e.tone === 'bad' ? 'bad' : e.tone === 'warn' ? 'warn' : ''}" data-emo="${e.id}">${e.label}</button>`
+    ).join('');
+    document.querySelectorAll('.emotion-chip').forEach(b => b.onclick = () => selectEmotion(b.dataset.emo));
+  }
+  function selectSetup(id) {
+    state.tpSetup = id;
+    const setup = SETUP_BY_ID[id];
+    state.tpChecklist = new Array(setup.checklist.length).fill(false);
+    document.querySelectorAll('.setup-chip').forEach(c => c.classList.toggle('active', c.dataset.setup === id));
+    const lesson = $('setupLesson');
+    lesson.style.display = 'block';
+    lesson.className = 'setup-lesson' + (setup.warning ? ' warn' : '');
+    lesson.innerHTML = `<strong>${setup.name}:</strong> ${setup.lesson}` + (setup.warning ? `<br><br>${setup.warning}` : '');
+    $('checklistTitle').style.display = 'flex';
+    renderChecklist();
+    updatePreview();
+  }
+  function selectEmotion(id) {
+    state.tpEmotion = id;
+    document.querySelectorAll('.emotion-chip').forEach(c => c.classList.toggle('active', c.dataset.emo === id));
+    updatePreview();
+  }
+  function renderChecklist() {
+    const list = $('setupChecklist');
+    if (!state.tpSetup) { list.innerHTML = ''; return; }
+    const setup = SETUP_BY_ID[state.tpSetup];
+    list.innerHTML = setup.checklist.map((item, i) =>
+      `<label class="setup-check ${state.tpChecklist[i] ? 'checked' : ''}">
+        <input type="checkbox" ${state.tpChecklist[i] ? 'checked' : ''} data-idx="${i}">
+        <span>${item}</span>
+      </label>`
+    ).join('');
+    list.querySelectorAll('input').forEach(inp => inp.onchange = () => {
+      const i = +inp.dataset.idx;
+      state.tpChecklist[i] = inp.checked;
+      inp.closest('.setup-check').classList.toggle('checked', inp.checked);
+      const done = state.tpChecklist.filter(Boolean).length;
+      const total = setup.checklist.length;
+      const el = $('checklistCount');
+      el.textContent = done + ' / ' + total;
+      el.classList.toggle('done', done === total);
+      updatePreview();
+    });
+    const done = state.tpChecklist.filter(Boolean).length;
+    const total = setup.checklist.length;
+    const el = $('checklistCount');
+    el.textContent = done + ' / ' + total;
+    el.classList.toggle('done', done === total);
+  }
+  function renderSetupLibCards() {
+    const el = $('setupLibCards');
+    if (!el) return;
+    el.innerHTML = SETUPS.map(s => {
+      const diffClass = s.difficulty === 'Intermediate' ? 'intermediate' : s.difficulty === 'Advanced' ? 'advanced' : '';
+      return `<div class="setup-card-lib">
+        <h4>${s.name}<span class="diff-badge ${diffClass}">${s.difficulty}</span></h4>
+        <div class="tagline">${s.tagline}</div>
+        <div class="lesson">${s.lesson}</div>
+        <ul>${s.checklist.map(c => `<li>${c}</li>`).join('')}</ul>
+        ${s.warning ? `<div class="warn-note">${s.warning}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+  // Jump link from trade panel to setup library tab
+  document.addEventListener('click', e => {
+    if (e.target.id === 'setupLibLink') {
+      e.preventDefault();
+      document.querySelector('.lesson-tab[data-lesson="setuplib"]').click();
+      document.querySelector('.lesson-panel[data-lesson="setuplib"]').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
   // ============ TRADE PANEL / SIZING ============
   document.querySelectorAll('.tp-side-btn').forEach(b => b.onclick = () => {
     document.querySelectorAll('.tp-side-btn').forEach(x => x.classList.remove('active'));
@@ -1110,16 +1453,24 @@ footer a{color:var(--blue-light)}
 
     // Block conditions
     const blocks = [];
+    if (!state.tpSetup) blocks.push('Pick a setup first.');
+    if (state.tpSetup) {
+      const setup = SETUP_BY_ID[state.tpSetup];
+      const done = state.tpChecklist.filter(Boolean).length;
+      if (done < setup.checklist.length) blocks.push(`Checklist: ${done}/${setup.checklist.length} — tick every item honestly, or pick a different setup.`);
+    }
+    if (!state.tpEmotion) blocks.push('Tag your emotional state — even the ugly ones.');
     if (!entry) blocks.push('Waiting for price…');
     if (!stop) blocks.push('Stop required.');
     if (!stopSideOk) blocks.push(side === 'buy' ? 'Stop must be BELOW entry for a long.' : 'Stop must be ABOVE entry for a short.');
     if (target && !targetSideOk) blocks.push(side === 'buy' ? 'Target must be ABOVE entry for a long.' : 'Target must be BELOW entry for a short.');
     if (riskPct > 5) blocks.push('Risk >5% — reduce.');
-    const reason = $('tpReason').value.trim();
-    if (reason.length < 8) blocks.push('Write a reason (min 8 chars).');
     if (rr && rr < 1.2) blocks.push('R:R under 1.2 — either move stop tighter or target further.');
     // Warnings
     const warns = [];
+    if (state.tpEmotion === 'revenge') warns.push('Tagged REVENGE — reconsider taking this. The 30-min break rule exists for this exact feeling.');
+    else if (state.tpEmotion === 'fomo') warns.push('Tagged FOMO — the chart will be here in 20 minutes. Wait for a real setup.');
+    else if (state.tpEmotion === 'tired') warns.push('Tagged TIRED — tired trading is negative-edge trading.');
     if (riskPct > 2) warns.push('Risking >2% of account is aggressive.');
     if (lev > 10) warns.push('Leverage >10× — liquidation is close.');
     if (state.consecLosses >= 2 && Date.now() - state.lastLossTs < 30*60*1000) warns.push('You just lost 2+. Consider a 30-min break.');
@@ -1145,6 +1496,9 @@ footer a{color:var(--blue-light)}
   $('tpSubmit').onclick = () => {
     const preview = updatePreview();
     if ($('tpSubmit').disabled) return;
+    const setup = state.tpSetup ? SETUP_BY_ID[state.tpSetup] : null;
+    const extraReason = $('tpReason').value.trim();
+    const autoReason = setup ? `${setup.name}${extraReason ? ' — ' + extraReason : ''}` : extraReason;
     openPosition({
       symbol: state.symbol,
       side: preview.side,
@@ -1155,12 +1509,25 @@ footer a{color:var(--blue-light)}
       targetPrice: preview.target || null,
       leverage: preview.lev,
       riskUsd: preview.riskUsd,
-      reason: $('tpReason').value.trim(),
+      reason: autoReason,
+      setupId: state.tpSetup,
+      setupName: setup ? setup.name : null,
+      emotion: state.tpEmotion,
+      checklistPassed: setup ? setup.checklist.length : 0,
       openedAt: Date.now(),
     });
     $('tpReason').value = '';
     $('tpStop').value = '';
     $('tpTarget').value = '';
+    // Reset setup + checklist + emotion so each trade is an intentional new pick
+    state.tpSetup = null;
+    state.tpChecklist = [];
+    state.tpEmotion = null;
+    document.querySelectorAll('.setup-chip.active').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.emotion-chip.active').forEach(c => c.classList.remove('active'));
+    $('setupLesson').style.display = 'none';
+    $('checklistTitle').style.display = 'none';
+    $('setupChecklist').innerHTML = '';
     updatePreview();
   };
 
@@ -1200,8 +1567,11 @@ footer a{color:var(--blue-light)}
       entryPrice: p.entryPrice, exitPrice: exit, qty: p.qty, notional: p.notional,
       stopPrice: p.stopPrice, targetPrice: p.targetPrice, leverage: p.leverage,
       riskUsd: p.riskUsd, reason: p.reason,
+      setupId: p.setupId || null, setupName: p.setupName || null,
+      emotion: p.emotion || null,
       openedAt: p.openedAt, closedAt: Date.now(),
       pnl: net, rMult, closeReason: reason,
+      reflectionId: null, reflectionNote: null,
     };
     state.journal.push(rec);
     if (state.journal.length > MAX_TRADES_LIST) state.journal.shift();
@@ -1225,6 +1595,7 @@ footer a{color:var(--blue-light)}
     if (state.consecLosses >= 2) coach('danger', `Two losses in a row. Rule: walk away for 30 min. Coach will stop bugging you about setups.`);
 
     renderPositions(); renderAcct(); renderJournal();
+    queueReflection(rec);
 
     aiTrigger('pos_close_' + rec.id, () =>
       `TRIGGER: position_closed\n\nA ${rec.side.toUpperCase()} on ${rec.symbol.replace('USDT','')} just closed. Entry ${fmtPrice(rec.entryPrice)}, exit ${fmtPrice(rec.exitPrice)}, result ${net >= 0 ? '+' : ''}${fmtDollar(net)} (${rMult.toFixed(2)}R), close reason: ${reason}. His entry reason was: "${rec.reason}".\n\nIn 2-3 sentences: was the outcome about the read or about execution? One concrete lesson for the next trade.\n\nState:\n${fmtSnap()}`,
@@ -1283,16 +1654,22 @@ footer a{color:var(--blue-light)}
   function renderJournal() {
     const el = $('journal');
     if (state.journal.length === 0) {
-      el.innerHTML = '<div class="j-empty">No trades yet. Your closed trades appear here with the reason you gave them.</div>';
+      el.innerHTML = '<div class="j-empty">No trades yet. Your closed trades appear here with the setup, emotion, and your post-trade reflection.</div>';
     } else {
       const recent = [...state.journal].reverse().slice(0,30);
       el.innerHTML = recent.map(t => {
         const cls = t.pnl >= 0 ? 'up' : 'down';
+        const badges = [];
+        if (t.setupName) badges.push(`<span class="j-badge setup">${escapeHtml(t.setupName)}</span>`);
+        if (t.emotion) badges.push(`<span class="j-badge emotion">${escapeHtml(t.emotion)}</span>`);
+        if (t.reflectionId && REFL_BY_ID[t.reflectionId]) badges.push(`<span class="j-badge reflect">${REFL_BY_ID[t.reflectionId].label.replace(/&mdash;/g,'—').replace(/<[^>]+>/g,'')}</span>`);
+        else if (!t.reflectionId) badges.push(`<span class="j-badge" style="color:var(--muted2)">reflection pending</span>`);
         return `<div class="j-row">
           <div class="j-side ${t.side}">${t.side}</div>
           <div class="j-body">
             <div class="j-line1">${t.symbol.replace('USDT','')} · ${fmtPrice(t.entryPrice)} → ${fmtPrice(t.exitPrice)} <span style="color:var(--muted2);font-size:.72rem">· ${t.closeReason}</span></div>
-            <div class="j-line2">${fmtDate(t.closedAt)} · ${escapeHtml(t.reason)}</div>
+            <div class="j-line2">${fmtDate(t.closedAt)}${t.reflectionNote ? ' · ' + escapeHtml(t.reflectionNote) : ''}</div>
+            <div class="j-badges">${badges.join('')}</div>
           </div>
           <div class="j-pnl ${cls} mono">${t.pnl >= 0 ? '+' : ''}${fmtDollar(t.pnl)}<span class="r">${t.rMult >= 0 ? '+' : ''}${t.rMult.toFixed(2)}R</span></div>
         </div>`;
@@ -1312,6 +1689,94 @@ footer a{color:var(--blue-light)}
       $('jAvgWin').textContent = wins.length ? '+' + fmtDollar(wins.reduce((s,t)=>s+t.pnl,0)/wins.length) : '—';
       $('jAvgLoss').textContent = losses.length ? fmtDollar(losses.reduce((s,t)=>s+t.pnl,0)/losses.length) : '—';
     }
+  }
+
+  // ============ REFLECTION MODAL ============
+  let rflCurrent = null, rflSelected = null;
+  function queueReflection(rec) {
+    state.reflectionQueue.push(rec.id);
+    if (!$('reflectionModalBg').classList.contains('open')) showNextReflection();
+  }
+  function showNextReflection() {
+    while (state.reflectionQueue.length) {
+      const id = state.reflectionQueue.shift();
+      const rec = state.journal.find(r => r.id === id);
+      if (rec && !rec.reflectionId) { openReflectionModal(rec); return; }
+    }
+  }
+  function openReflectionModal(rec) {
+    rflCurrent = rec;
+    rflSelected = null;
+    const cls = rec.pnl >= 0 ? 'up' : 'down';
+    $('rflPnl').className = 'reflection-pnl ' + cls;
+    $('rflPnl').textContent = (rec.pnl >= 0 ? '+' : '') + fmtDollar(rec.pnl);
+    $('rflR').textContent = (rec.rMult >= 0 ? '+' : '') + rec.rMult.toFixed(2) + 'R';
+    $('rflMeta').innerHTML = `${rec.side.toUpperCase()} ${rec.symbol.replace('USDT','')}<br>${rec.setupName || 'no setup'}<br>closed: ${rec.closeReason}`;
+    $('rflReasons').innerHTML = REFLECTIONS.map(r =>
+      `<button class="reflection-reason" data-refl="${r.id}"><span class="rlabel">${r.label}</span><span class="rhint">${r.hint}</span></button>`
+    ).join('');
+    $('rflReasons').querySelectorAll('.reflection-reason').forEach(b => b.onclick = () => {
+      rflSelected = b.dataset.refl;
+      $('rflReasons').querySelectorAll('.reflection-reason').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+    });
+    $('rflNote').value = '';
+    $('reflectionModalBg').classList.add('open');
+  }
+  $('rflSkip').onclick = () => {
+    $('reflectionModalBg').classList.remove('open');
+    setTimeout(showNextReflection, 200);
+  };
+  $('rflSave').onclick = () => {
+    if (!rflCurrent) return;
+    if (!rflSelected) { alert('Pick what happened — even "other" is fine.'); return; }
+    rflCurrent.reflectionId = rflSelected;
+    rflCurrent.reflectionNote = $('rflNote').value.trim() || null;
+    save(); renderJournal(); renderSetupStats();
+    $('reflectionModalBg').classList.remove('open');
+    coach('info', `Reflection saved: <em>${REFL_BY_ID[rflSelected].label}</em>${rflCurrent.reflectionNote ? ' — ' + escapeHtml(rflCurrent.reflectionNote) : ''}`);
+    // AI review of the reflection
+    const rec = rflCurrent;
+    aiTrigger('refl_' + rec.id, () =>
+      `TRIGGER: reflection_saved\n\nEthan just closed a ${rec.side.toUpperCase()} ${rec.symbol.replace('USDT','')} for ${rec.pnl >= 0 ? '+' : ''}${fmtDollar(rec.pnl)} (${rec.rMult.toFixed(2)}R). Setup: ${rec.setupName || 'none'}. Emotion at entry: ${rec.emotion || 'unset'}. His post-trade reflection: "${REFL_BY_ID[rflSelected].label}"${rec.reflectionNote ? '. Note: "' + rec.reflectionNote + '"' : ''}.\n\nAgree with his read of what happened? Add one concrete thing to do differently (or keep doing) next time.\n\nRecent context:\n${fmtSnap()}`,
+      { cooldownMs: 0 });
+    rflCurrent = null;
+    setTimeout(showNextReflection, 300);
+  };
+  $('reflectionModalBg').onclick = e => { if (e.target === $('reflectionModalBg')) { $('reflectionModalBg').classList.remove('open'); setTimeout(showNextReflection, 200); } };
+
+  // ============ SETUP STATS ============
+  function renderSetupStats() {
+    const el = $('setupStatsBody');
+    if (!el) return;
+    const byId = {};
+    for (const t of state.journal) {
+      const key = t.setupId || 'unclassified';
+      if (!byId[key]) byId[key] = { name: t.setupName || 'Unclassified', trades: [], sumR: 0, wins: 0 };
+      byId[key].trades.push(t);
+      byId[key].sumR += t.rMult;
+      if (t.pnl > 0) byId[key].wins++;
+    }
+    const rows = Object.entries(byId).sort((a, b) => b[1].trades.length - a[1].trades.length);
+    if (rows.length === 0) {
+      el.innerHTML = '<div class="setup-stats-empty">Log some trades to see which setups you\'re actually winning on.</div>';
+      return;
+    }
+    el.innerHTML = '<div class="setup-stats-row header"><div>Setup</div><div>Trades</div><div>Win %</div><div>Avg R</div><div>Total R</div></div>' +
+      rows.map(([id, s]) => {
+        const n = s.trades.length;
+        const wr = ((s.wins / n) * 100).toFixed(0);
+        const avgR = s.sumR / n;
+        const totalR = s.sumR;
+        const cls = totalR > 0 ? 'up' : totalR < 0 ? 'down' : '';
+        return `<div class="setup-stats-row">
+          <div class="name">${s.name}</div>
+          <div class="mono">${n}</div>
+          <div class="mono">${wr}%</div>
+          <div class="mono r ${cls}">${avgR >= 0 ? '+' : ''}${avgR.toFixed(2)}</div>
+          <div class="mono r ${cls}">${totalR >= 0 ? '+' : ''}${totalR.toFixed(2)}</div>
+        </div>`;
+      }).join('');
   }
 
   // ============ ACCOUNT ============
@@ -1432,11 +1897,14 @@ Style rules — non-negotiable:
 - If you're not sure, say so in one clause and give him the read anyway.
 - Use plain ASCII. No emoji.
 
-The setup he's learning (the "3-condition setup"):
-1. Cluster: 3+ whale trades same direction, each >=$250k, inside 2 minutes
-2. Pressure: 5-min buy/sell dollar-weighted pressure >70% same side
-3. Location: price within 0.5% of one of his marked support/resistance levels
-Enter in the whales' direction. Stop on the far side of the level (0.3-1% away). Target >=1.5R.
+The setups he's learning (each trade he takes maps to one of these):
+1. Whale cluster + level (beginner): 3+ whales same side in 2 min, pressure >70%, price at his marked level. Stop far side of level; target >=1.5R.
+2. Range breakout (beginner): tight range breaks with force, stop back inside the range, target >=1.5R.
+3. Pullback in trend (intermediate): clear trend, price pulls back to a level or moving average, enter with the trend.
+4. Liquidation fade (advanced): titan whale ($5M+) hits a level and snaps back; fade the trap. Half normal size. He should NOT trade this before ~30 paper trades on simpler setups.
+5. Custom / gut read: only if he can state the read in one sentence AND name exactly what would prove him wrong. Extra strict on reflection afterwards.
+
+Before entering, he picks a setup and ticks every checklist item. After close, he picks a reflection tag (read right/wrong, entered too early, moved stop, revenge, FOMO, etc). This structure is the whole point — help him use it well and be honest when he skips or gaming it.
 
 Risk rules — non-negotiable:
 - Max 1% of equity risk per trade
@@ -1518,13 +1986,23 @@ Risk rules — non-negotiable:
       open_positions: state.positions.map(p => ({
         symbol: p.symbol, side: p.side, entry: p.entryPrice, qty: +p.qty.toFixed(6),
         stop: p.stopPrice, target: p.targetPrice, lev: p.leverage, risk_usd: Math.round(p.riskUsd),
+        setup: p.setupName || null, emotion: p.emotion || null,
         reason: p.reason,
         unrealised_r: p.symbol === state.symbol && state.lastPrice ? +(posPnl(p, state.lastPrice) / p.riskUsd).toFixed(2) : null,
       })),
-      recent_journal: state.journal.slice(-4).map(t => ({
+      recent_journal: state.journal.slice(-5).map(t => ({
         side: t.side, symbol: t.symbol, r: +t.rMult.toFixed(2), pnl: Math.round(t.pnl),
-        close_reason: t.closeReason, entry_reason: t.reason,
+        setup: t.setupName || null, emotion: t.emotion || null,
+        close_reason: t.closeReason,
+        reflection: t.reflectionId && REFL_BY_ID[t.reflectionId] ? REFL_BY_ID[t.reflectionId].label.replace(/<[^>]+>/g,'') : null,
       })),
+      trade_panel_current: {
+        setup: state.tpSetup ? SETUP_BY_ID[state.tpSetup].name : null,
+        checklist_done: state.tpChecklist ? state.tpChecklist.filter(Boolean).length : 0,
+        checklist_total: state.tpSetup ? SETUP_BY_ID[state.tpSetup].checklist.length : 0,
+        emotion: state.tpEmotion,
+        side: state.tpSide,
+      },
     };
   }
 
@@ -1758,7 +2236,8 @@ Risk rules — non-negotiable:
   loadAiKey();
   loadAiUsage();
   setChart(state.symbol);
-  renderPositions(); renderJournal(); renderLevels(); renderAcct(); updatePreview();
+  renderSetupChips();
+  renderPositions(); renderJournal(); renderSetupStats(); renderLevels(); renderAcct(); updatePreview();
   renderAiStatus();
   connect();
   coach('info', 'Welcome. Watch for a couple minutes, add a level from the chart, wait for the setup radar to fire. Start with Lesson 1 below if you\'re new.' + (state.aiEnabled ? ' AI coach is on.' : ' Turn on the AI coach (top bar) to get live reads on setups and your trades.'));
