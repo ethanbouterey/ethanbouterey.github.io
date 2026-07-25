@@ -298,6 +298,64 @@ footer a{color:var(--blue-light)}
 .modal-actions .danger{background:var(--red-dim);color:var(--white)}
 .modal-actions .ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border2)}
 
+/* RECOMMENDATIONS CARD */
+.rec-card{border:1px solid var(--border);background:linear-gradient(135deg,rgba(29,111,232,0.04),rgba(79,255,176,0.02))}
+.rec-list{padding:.35rem 0 .55rem;max-height:420px;overflow-y:auto}
+.rec-empty{padding:1.5rem 1.1rem;text-align:center;color:var(--muted2);font-size:.82rem}
+.rec-item{padding:.75rem 1.1rem;border-bottom:1px solid rgba(255,255,255,0.03);animation:slideIn .3s ease-out}
+.rec-item.rec-strong{background:linear-gradient(90deg,rgba(79,255,176,0.06) 0%,transparent 100%);border-left:3px solid var(--accent)}
+.rec-item.rec-moderate{background:linear-gradient(90deg,rgba(29,111,232,0.04) 0%,transparent 100%);border-left:3px solid var(--blue-light)}
+.rec-item.rec-weak{opacity:.75;border-left:3px solid var(--border2)}
+.rec-item.rec-avoid{background:linear-gradient(90deg,rgba(255,92,124,0.05) 0%,transparent 100%);border-left:3px solid var(--red)}
+.rec-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;gap:.5rem}
+.rec-name{font-family:'Syne',sans-serif;font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.rec-side{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:.15rem .4rem;border-radius:4px}
+.rec-side.buy{color:var(--accent);background:rgba(79,255,176,0.1);border:1px solid rgba(79,255,176,0.2)}
+.rec-side.sell{color:var(--red);background:rgba(255,92,124,0.1);border:1px solid rgba(255,92,124,0.2)}
+.rec-side.wait{color:var(--muted);background:var(--card2);border:1px solid var(--border2)}
+.rec-score{display:flex;flex-direction:column;align-items:flex-end;font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;line-height:1}
+.rec-score span{font-family:'DM Sans',sans-serif;font-size:.55rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-top:.15rem}
+.rec-strong .rec-score{color:var(--accent)}
+.rec-moderate .rec-score{color:var(--blue-light)}
+.rec-weak .rec-score{color:var(--muted)}
+.rec-avoid .rec-score{color:var(--red)}
+.rec-conditions{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.55rem}
+.rec-cond{font-size:.65rem;padding:.2rem .45rem;border-radius:4px;background:var(--navy3);border:1px solid var(--border);color:var(--muted);letter-spacing:.02em}
+.rec-cond.met{color:var(--accent);border-color:rgba(79,255,176,0.25);background:rgba(79,255,176,0.05)}
+.rec-cond.manual{color:var(--amber);border-color:rgba(255,184,79,0.25);background:rgba(255,184,79,0.04)}
+.rec-numbers{font-size:.75rem;color:var(--muted);margin-bottom:.4rem;line-height:1.55;background:var(--navy3);padding:.5rem .65rem;border-radius:6px;border:1px solid var(--border)}
+.rec-numbers .mono{font-family:'JetBrains Mono',monospace;color:var(--white);font-weight:600}
+.rec-numbers .rr{color:var(--accent);font-weight:700}
+.rec-numbers .rr.low{color:var(--amber)}
+.rec-numbers .rr.bad{color:var(--red)}
+.rec-edge{font-size:.72rem;color:var(--muted);margin-bottom:.55rem;padding:.35rem .5rem;border-radius:5px;background:var(--card2);display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.rec-edge.pos{color:var(--accent);background:rgba(79,255,176,0.06)}
+.rec-edge.neg{color:var(--red);background:rgba(255,92,124,0.05)}
+.rec-edge.no-data{color:var(--muted2);font-style:italic}
+.rec-edge .rec-edge-n{font-family:'JetBrains Mono',monospace;font-size:.68rem;opacity:.7}
+.rec-prep-btn{width:100%;padding:.55rem;font-size:.78rem;font-weight:700;letter-spacing:.03em;background:var(--blue);color:var(--white);border-radius:7px;transition:all .15s}
+.rec-prep-btn:hover{background:var(--blue-light);box-shadow:0 3px 12px rgba(29,111,232,.25)}
+.rec-strong .rec-prep-btn{background:var(--accent-dim);color:var(--navy)}
+.rec-strong .rec-prep-btn:hover{background:var(--accent);box-shadow:0 3px 12px rgba(79,255,176,.25)}
+.rec-avoid .rec-prep-btn{background:var(--red-dim);color:var(--white);opacity:.7}
+.rec-warn{font-size:.7rem;color:var(--amber);margin-bottom:.4rem;padding:.35rem .5rem;background:rgba(255,184,79,0.05);border-radius:5px;border-left:2px solid var(--amber)}
+
+/* EDGE DASHBOARD */
+.edge-card{padding:0}
+.edge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;padding:1rem 1.1rem}
+@media(min-width:768px){.edge-grid{grid-template-columns:repeat(4,1fr)}}
+.edge-metric{background:var(--navy3);border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.3rem}
+.edge-metric .edge-label{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.edge-metric .edge-value{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;color:var(--white);line-height:1.15}
+.edge-metric .edge-sub{font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.edge-metric.good .edge-value{color:var(--accent)}
+.edge-metric.bad .edge-value{color:var(--red)}
+.edge-actions{padding:.75rem 1.1rem 1rem;border-top:1px solid var(--border);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.session-review-btn{padding:.6rem 1.1rem;font-size:.8rem;font-weight:600;background:var(--blue);color:var(--white);border-radius:8px;transition:all .15s}
+.session-review-btn:hover:not(:disabled){background:var(--blue-light);box-shadow:0 3px 12px rgba(29,111,232,.25)}
+.session-review-btn:disabled{opacity:.4;cursor:not-allowed}
+.edge-hint{font-size:.72rem;color:var(--muted2);margin-left:auto;text-align:right}
+
 /* SETUP PICKER */
 .tp-setup{margin-bottom:.9rem;background:var(--navy3);border:1px solid var(--border2);border-radius:10px;padding:.7rem .8rem}
 .tp-setup-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-bottom:.45rem;display:flex;justify-content:space-between;align-items:center}
@@ -544,7 +602,17 @@ footer a{color:var(--blue-light)}
 
     <!-- RIGHT: TRADE PANEL + COACH -->
     <div>
-      <div class="card">
+      <div class="card rec-card">
+        <div class="card-hd">
+          <div class="card-title">Live recommendations</div>
+          <span class="card-sub" id="recSub">scanning&hellip;</span>
+        </div>
+        <div class="rec-list" id="recList">
+          <div class="rec-empty">Waiting for enough market data&hellip;<br><span style="font-size:.7rem">Recommendations refresh every 3 seconds.</span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem">
         <div class="card-hd">
           <div class="card-title">Guided paper trade</div>
           <span class="card-sub">Setup &rarr; checklist &rarr; entry</span>
@@ -671,6 +739,21 @@ footer a{color:var(--blue-light)}
     </div>
     <div class="journal" id="journal">
       <div class="j-empty">No trades yet. Your closed trades appear here with the setup, emotion, and your post-trade reflection.</div>
+    </div>
+  </div>
+
+  <!-- EDGE DASHBOARD -->
+  <h3 class="sec-title">Your edge &middot; from your own trades</h3>
+  <div class="card edge-card">
+    <div class="edge-grid">
+      <div class="edge-metric"><span class="edge-label">Best setup</span><span class="edge-value" id="edgeBestSetup">&mdash;</span><span class="edge-sub" id="edgeBestSetupSub">no data yet</span></div>
+      <div class="edge-metric"><span class="edge-label">Worst setup</span><span class="edge-value" id="edgeWorstSetup">&mdash;</span><span class="edge-sub" id="edgeWorstSetupSub">no data yet</span></div>
+      <div class="edge-metric"><span class="edge-label">Best emotion tag</span><span class="edge-value" id="edgeBestEmo">&mdash;</span><span class="edge-sub" id="edgeBestEmoSub">no data yet</span></div>
+      <div class="edge-metric"><span class="edge-label">Data confidence</span><span class="edge-value" id="edgeConfidence">Building</span><span class="edge-sub" id="edgeConfidenceSub">0 / 20 trades</span></div>
+    </div>
+    <div class="edge-actions">
+      <button class="session-review-btn" id="sessionReviewBtn" disabled>AI session review</button>
+      <span class="edge-hint" id="sessionHintText">Enable AI coach to unlock reviews.</span>
     </div>
   </div>
 
@@ -975,6 +1058,409 @@ footer a{color:var(--blue-light)}
   const REFL_BY_ID = Object.fromEntries(REFLECTIONS.map(r => [r.id, r]));
   const SETUP_BY_ID = Object.fromEntries(SETUPS.map(s => [s.id, s]));
   const EMO_BY_ID = Object.fromEntries(EMOTIONS.map(e => [e.id, e]));
+
+  // ============ SCORING + EDGE ============
+  // Track recent titan whales for liquidation-fade detection
+  const RECENT_TITANS = [];
+  const TITAN_LOOKBACK_MS = 90 * 1000;
+  function pushTitan(t) {
+    RECENT_TITANS.push({ time: t.time, side: t.side, price: t.price, usd: t.usd });
+    const cutoff = Date.now() - TITAN_LOOKBACK_MS;
+    while (RECENT_TITANS.length && RECENT_TITANS[0].time < cutoff) RECENT_TITANS.shift();
+  }
+
+  // Rolling price series for momentum / breakout hints
+  const PRICE_HIST = [];
+  const PRICE_HIST_MS = 10 * 60 * 1000;
+  function pushPrice(px) {
+    const now = Date.now();
+    PRICE_HIST.push({ t: now, px });
+    const cutoff = now - PRICE_HIST_MS;
+    while (PRICE_HIST.length && PRICE_HIST[0].t < cutoff) PRICE_HIST.shift();
+  }
+  function priceRange(ms) {
+    const cutoff = Date.now() - ms;
+    let hi = -Infinity, lo = Infinity;
+    for (const p of PRICE_HIST) if (p.t >= cutoff) { if (p.px > hi) hi = p.px; if (p.px < lo) lo = p.px; }
+    if (hi === -Infinity) return null;
+    return { hi, lo, spread_pct: hi > 0 ? (hi - lo) / hi * 100 : 0 };
+  }
+
+  // Per-setup scoring — returns { score 0-100, side, conditions, autoTradeReady }
+  function scoreSetup(setup) {
+    const price = state.lastPrice;
+    if (!price) return { setup, score: 0, side: null, conditions: [], autoTrade: null };
+    const p = pressureNow();
+    const cl = clusterNow();
+    const nl = nearestLevel(price);
+    const conds = [];
+    let score = 0, side = null;
+
+    if (setup.id === 'whale_cluster') {
+      const clusterSide = cl.buys >= cl.sells ? 'buy' : 'sell';
+      const clusterCount = Math.max(cl.buys, cl.sells);
+      const clusterPts = clusterCount >= 5 ? 35 : clusterCount >= 3 ? 28 : clusterCount >= 2 ? 15 : clusterCount >= 1 ? 6 : 0;
+      score += clusterPts;
+      conds.push({ label: `Cluster ${cl.buys}b/${cl.sells}s (2m)`, met: clusterCount >= 3, pts: clusterPts });
+
+      const pressureSide = p.buyPct > p.sellPct ? 'buy' : 'sell';
+      const pressurePct = Math.max(p.buyPct, p.sellPct);
+      const pressurePts = pressurePct >= 80 ? 30 : pressurePct >= 70 ? 25 : pressurePct >= 60 ? 12 : pressurePct >= 55 ? 5 : 0;
+      score += pressurePts;
+      conds.push({ label: `Pressure ${pressurePct.toFixed(0)}% ${pressureSide}`, met: pressurePct >= 70, pts: pressurePts });
+
+      if (nl) {
+        const distPts = nl.dist <= 0.002 ? 30 : nl.dist <= 0.005 ? 22 : nl.dist <= 0.01 ? 12 : nl.dist <= 0.02 ? 5 : 0;
+        score += distPts;
+        conds.push({ label: `${nl.level.kind} ${(nl.dist*100).toFixed(2)}% away`, met: nl.dist <= 0.005, pts: distPts });
+      } else {
+        conds.push({ label: 'No level marked', met: false, pts: 0 });
+      }
+
+      if (clusterSide === pressureSide) side = clusterSide;
+      score += 5;
+    }
+
+    else if (setup.id === 'liquidation_fade') {
+      // Look for a titan in last 90s AND price snapback of >=30% of the titan move
+      const cutoff = Date.now() - TITAN_LOOKBACK_MS;
+      const titans = RECENT_TITANS.filter(t => t.time >= cutoff);
+      if (titans.length === 0) {
+        conds.push({ label: 'No titan ($5M+) in last 90s', met: false, pts: 0 });
+      } else {
+        const t = titans[titans.length - 1];
+        const ageS = Math.round((Date.now() - t.time) / 1000);
+        const titanPts = ageS <= 30 ? 35 : ageS <= 60 ? 25 : 15;
+        score += titanPts;
+        conds.push({ label: `Titan ${t.side.toUpperCase()} ${ageS}s ago`, met: true, pts: titanPts });
+        // Snapback: distance from titan price back toward pre-titan direction
+        const snapBack = t.side === 'buy' ? (t.price - price) / t.price : (price - t.price) / t.price;
+        const snapPts = snapBack > 0.005 ? 30 : snapBack > 0.002 ? 20 : snapBack > 0 ? 10 : 0;
+        score += snapPts;
+        conds.push({ label: `Snapback ${(snapBack*100).toFixed(2)}%`, met: snapBack > 0.002, pts: snapPts });
+        // Level context bonus
+        if (nl && nl.dist <= 0.005) {
+          score += 15;
+          conds.push({ label: `Titan hit near ${nl.level.kind}`, met: true, pts: 15 });
+        }
+        // Fade direction is OPPOSITE the titan
+        side = t.side === 'buy' ? 'sell' : 'buy';
+        // Cap at 90 — this setup is inherently high-risk
+        score = Math.min(score, 90);
+      }
+    }
+
+    else if (setup.id === 'breakout') {
+      // Heuristic: recent tight range that just broke on volume
+      const r10 = priceRange(10 * 60 * 1000);
+      if (!r10 || PRICE_HIST.length < 20) {
+        conds.push({ label: 'Not enough price history yet', met: false, pts: 0, manual: true });
+      } else {
+        // Check the trailing 8 min was tight, and last 2 min broke it
+        const cutoffEarly = Date.now() - 10 * 60 * 1000;
+        const cutoffLate = Date.now() - 2 * 60 * 1000;
+        let eHi=-Infinity,eLo=Infinity,lHi=-Infinity,lLo=Infinity;
+        for (const pt of PRICE_HIST) {
+          if (pt.t >= cutoffEarly && pt.t < cutoffLate) { if (pt.px > eHi) eHi = pt.px; if (pt.px < eLo) eLo = pt.px; }
+          if (pt.t >= cutoffLate) { if (pt.px > lHi) lHi = pt.px; if (pt.px < lLo) lLo = pt.px; }
+        }
+        if (eHi === -Infinity || lHi === -Infinity) {
+          conds.push({ label: 'Building price history', met: false, pts: 0, manual: true });
+        } else {
+          const earlyRangePct = (eHi - eLo) / eHi * 100;
+          const brokeUp = price > eHi * 1.001;
+          const brokeDown = price < eLo * 0.999;
+          const tightPts = earlyRangePct < 0.3 ? 30 : earlyRangePct < 0.5 ? 20 : earlyRangePct < 0.8 ? 10 : 0;
+          score += tightPts;
+          conds.push({ label: `Prior 8m range ${earlyRangePct.toFixed(2)}%`, met: earlyRangePct < 0.5, pts: tightPts });
+          if (brokeUp) { score += 30; side = 'buy'; conds.push({ label: `Broke ABOVE range at ${fmtPrice(eHi)}`, met: true, pts: 30 }); }
+          else if (brokeDown) { score += 30; side = 'sell'; conds.push({ label: `Broke BELOW range at ${fmtPrice(eLo)}`, met: true, pts: 30 }); }
+          else { conds.push({ label: `Price inside range (not broken)`, met: false, pts: 0 }); }
+          // Volume: any $250k+ trade in last 90s aligned with break
+          if (side) {
+            const recentBig = state.trades.filter(t => Date.now()-t.time < 90000 && t.usd >= 250000 && t.side === side);
+            const volPts = recentBig.length >= 2 ? 25 : recentBig.length >= 1 ? 15 : 0;
+            score += volPts;
+            conds.push({ label: `Break volume: ${recentBig.length} whale trade${recentBig.length===1?'':'s'} same side`, met: recentBig.length >= 1, pts: volPts });
+          }
+        }
+      }
+      conds.push({ label: 'Broader-move alignment (higher timeframe)', met: false, pts: 0, manual: true });
+    }
+
+    else if (setup.id === 'pullback') {
+      conds.push({ label: 'Trend visible on chart (HH/HL or opposite)', met: false, pts: 30, manual: true });
+      conds.push({ label: 'Price pulled back to a level / MA', met: !!nl && nl.dist < 0.005, pts: nl && nl.dist < 0.005 ? 25 : 0 });
+      if (p.buyPct > 60 || p.sellPct > 60) {
+        score += 20;
+        conds.push({ label: `Pressure ${Math.max(p.buyPct,p.sellPct).toFixed(0)}% ${p.buyPct>p.sellPct?'buy':'sell'}`, met: true, pts: 20 });
+        side = p.buyPct > p.sellPct ? 'buy' : 'sell';
+      } else {
+        conds.push({ label: 'Pressure aligns with trend', met: false, pts: 0 });
+      }
+      if (nl && nl.dist < 0.005) score += 25;
+      score += 30; // credit for the manual condition — actual pick requires user judgement
+    }
+
+    else if (setup.id === 'custom') {
+      score = 25; // baseline — always available, low auto-score
+      conds.push({ label: 'You have a specific read', met: false, pts: 0, manual: true });
+      conds.push({ label: 'You know exactly what invalidates it', met: false, pts: 0, manual: true });
+    }
+
+    return { setup, score: Math.min(Math.round(score), 100), side, conditions: conds, autoTrade: null };
+  }
+
+  // Compute auto trade numbers based on setup + side + current state
+  function computeAutoTrade(setupId, side, price, riskPct) {
+    if (!price || !side) return null;
+    const nl = nearestLevel(price);
+    const eq = equity();
+    const riskUsd = eq * ((riskPct || 1) / 100);
+    let stop, target;
+    if (setupId === 'whale_cluster' && nl && nl.dist < 0.01) {
+      const bufferPct = 0.004; // 0.4% past the level
+      if (side === 'buy') {
+        stop = nl.level.price * (1 - bufferPct);
+        const stopDist = Math.max(price - stop, price * 0.002);
+        target = price + stopDist * 1.8;
+      } else {
+        stop = nl.level.price * (1 + bufferPct);
+        const stopDist = Math.max(stop - price, price * 0.002);
+        target = price - stopDist * 1.8;
+      }
+    } else if (setupId === 'liquidation_fade') {
+      const stopPct = 0.005;
+      if (side === 'buy') { stop = price * (1 - stopPct); target = price * (1 + stopPct * 1.6); }
+      else { stop = price * (1 + stopPct); target = price * (1 - stopPct * 1.6); }
+    } else if (setupId === 'breakout') {
+      const r = priceRange(10 * 60 * 1000);
+      if (r) {
+        if (side === 'buy') { stop = (r.hi + r.lo) / 2; target = price + (price - stop) * 1.8; }
+        else { stop = (r.hi + r.lo) / 2; target = price - (stop - price) * 1.8; }
+      } else {
+        const stopPct = 0.004;
+        if (side === 'buy') { stop = price * (1 - stopPct); target = price * (1 + stopPct * 1.8); }
+        else { stop = price * (1 + stopPct); target = price * (1 - stopPct * 1.8); }
+      }
+    } else {
+      // pullback / custom: use nearest level if we have one, else 0.5% stop
+      if (nl && nl.dist < 0.01) {
+        const bufferPct = 0.003;
+        if (side === 'buy') { stop = nl.level.price * (1 - bufferPct); const sd = Math.max(price - stop, price*0.002); target = price + sd * 1.8; }
+        else { stop = nl.level.price * (1 + bufferPct); const sd = Math.max(stop - price, price*0.002); target = price - sd * 1.8; }
+      } else {
+        const stopPct = 0.005;
+        if (side === 'buy') { stop = price * (1 - stopPct); target = price * (1 + stopPct * 1.8); }
+        else { stop = price * (1 + stopPct); target = price * (1 - stopPct * 1.8); }
+      }
+    }
+    const stopDist = Math.abs(price - stop);
+    const qty = stopDist > 0 ? riskUsd / stopDist : 0;
+    const notional = qty * price;
+    const rr = stopDist > 0 ? Math.abs(target - price) / stopDist : 0;
+    return { side, entry: price, stop, target, riskUsd, qty, notional, rr };
+  }
+
+  // ============ EDGE STATS ============
+  function computeEdgeStats() {
+    const stats = { bySetup: {}, byEmotion: {}, bySide: {}, byReflection: {}, total: state.journal.length, wins: 0 };
+    for (const t of state.journal) {
+      if (t.pnl > 0) stats.wins++;
+      const setupKey = t.setupId || 'unclassified';
+      if (!stats.bySetup[setupKey]) stats.bySetup[setupKey] = { name: t.setupName || 'Unclassified', n: 0, wins: 0, sumR: 0 };
+      const s = stats.bySetup[setupKey]; s.n++; s.sumR += t.rMult; if (t.pnl > 0) s.wins++;
+      if (t.emotion) {
+        if (!stats.byEmotion[t.emotion]) stats.byEmotion[t.emotion] = { n: 0, wins: 0, sumR: 0 };
+        const e = stats.byEmotion[t.emotion]; e.n++; e.sumR += t.rMult; if (t.pnl > 0) e.wins++;
+      }
+      if (!stats.bySide[t.side]) stats.bySide[t.side] = { n: 0, wins: 0, sumR: 0 };
+      const sd = stats.bySide[t.side]; sd.n++; sd.sumR += t.rMult; if (t.pnl > 0) sd.wins++;
+      if (t.reflectionId) {
+        if (!stats.byReflection[t.reflectionId]) stats.byReflection[t.reflectionId] = { n: 0, wins: 0, sumR: 0 };
+        const r = stats.byReflection[t.reflectionId]; r.n++; r.sumR += t.rMult; if (t.pnl > 0) r.wins++;
+      }
+    }
+    return stats;
+  }
+
+  function getEdgeForSetup(setupId) {
+    const s = computeEdgeStats().bySetup[setupId];
+    if (!s || s.n === 0) return { n: 0, avgR: 0, wr: 0, verdict: 'no_data', label: 'No data yet' };
+    const avgR = s.sumR / s.n;
+    const wr = s.wins / s.n;
+    let verdict = 'neutral';
+    if (s.n < 5) verdict = 'thin';
+    else if (avgR >= 0.4 && wr >= 0.5) verdict = 'trade';
+    else if (avgR <= -0.2 || wr <= 0.3) verdict = 'avoid';
+    else if (avgR >= 0.1) verdict = 'careful';
+    else verdict = 'careful';
+    return { n: s.n, avgR, wr, verdict, label: `${s.wins}/${s.n} wins · avg ${avgR >= 0 ? '+' : ''}${avgR.toFixed(2)}R` };
+  }
+
+  // ============ RECOMMENDATION RENDERING ============
+  let lastRecPrepId = 0;
+  const recCache = new Map(); // key -> { rec, prepFn } for onclick handlers
+  function renderRecommendations() {
+    if (!state.lastPrice) return;
+    const raw = SETUPS.map(scoreSetup);
+    const scored = raw.map(r => {
+      const edge = r.setup.id !== 'unclassified' ? getEdgeForSetup(r.setup.id) : { verdict: 'no_data', n: 0, avgR: 0 };
+      // Weight the match score by personal edge if we have data
+      let finalScore = r.score;
+      if (edge.n >= 5) {
+        const edgeMult = edge.verdict === 'avoid' ? 0.5 : edge.verdict === 'trade' ? 1.15 : 0.9;
+        finalScore = Math.round(finalScore * edgeMult);
+      }
+      const autoTrade = r.side ? computeAutoTrade(r.setup.id, r.side, state.lastPrice, +($('tpRisk').value) || 1) : null;
+      return { ...r, edge, finalScore: Math.min(finalScore, 100), autoTrade };
+    }).sort((a, b) => b.finalScore - a.finalScore);
+
+    const el = $('recList');
+    // Show top 3 with score > 15
+    const shown = scored.filter(r => r.finalScore > 15).slice(0, 3);
+    if (shown.length === 0) {
+      el.innerHTML = '<div class="rec-empty">No setups matching current conditions.<br><span style="font-size:.7rem">The tool watches every tick — a strong signal will appear here.</span></div>';
+      $('recSub').textContent = 'no matches';
+      return;
+    }
+    $('recSub').textContent = `top ${shown.length} of ${scored.length}`;
+    recCache.clear();
+    el.innerHTML = shown.map((r, i) => {
+      const cls = r.finalScore >= 80 ? 'rec-strong' : r.finalScore >= 60 ? 'rec-moderate' : r.edge.verdict === 'avoid' ? 'rec-avoid' : 'rec-weak';
+      const sideLabel = r.side ? r.side.toUpperCase() : 'WAIT';
+      const sideCls = r.side || 'wait';
+      const conds = r.conditions.slice(0, 4).map(c =>
+        `<span class="rec-cond ${c.met ? 'met' : c.manual ? 'manual' : ''}">${c.manual ? '' : (c.met ? '✓ ' : '')}${c.label}</span>`
+      ).join('');
+      const at = r.autoTrade;
+      const rrCls = at && at.rr >= 1.8 ? '' : at && at.rr >= 1.5 ? 'low' : 'bad';
+      const numbers = at ? `Entry <span class="mono">${fmtPrice(at.entry)}</span> · Stop <span class="mono">${fmtPrice(at.stop)}</span> · Target <span class="mono">${fmtPrice(at.target)}</span> · Size <span class="mono">${fmtUsd(at.notional)}</span> · R:R <span class="mono rr ${rrCls}">${at.rr.toFixed(2)}</span>` : 'Manual setup — pick side, stop, target yourself.';
+      const edgeCls = r.edge.verdict === 'no_data' ? 'no-data' : r.edge.verdict === 'trade' ? 'pos' : r.edge.verdict === 'avoid' ? 'neg' : '';
+      const edgeText = r.edge.verdict === 'no_data' ? 'Your edge: no data yet — log 5+ to unlock' :
+        r.edge.verdict === 'thin' ? `Thin sample: ${r.edge.label}` :
+        r.edge.verdict === 'avoid' ? `YOUR DATA SAYS AVOID: ${r.edge.label}` :
+        r.edge.verdict === 'trade' ? `Your edge: ${r.edge.label}` :
+        `Your edge: ${r.edge.label}`;
+      const warn = r.edge.verdict === 'avoid' && r.edge.n >= 5 ? `<div class="rec-warn">Your history on this setup is negative. If you take it, size half and reflect brutally.</div>` : '';
+      const key = 'rec_' + (++lastRecPrepId);
+      recCache.set(key, r);
+      return `<div class="rec-item ${cls}">
+        <div class="rec-hd">
+          <div class="rec-name">${r.setup.name} <span class="rec-side ${sideCls}">${sideLabel}</span></div>
+          <div class="rec-score">${r.finalScore}<span>match</span></div>
+        </div>
+        <div class="rec-conditions">${conds}</div>
+        <div class="rec-numbers">${numbers}</div>
+        ${warn}
+        <div class="rec-edge ${edgeCls}"><span>${edgeText}</span><span class="rec-edge-n">${r.edge.n ? 'n=' + r.edge.n : ''}</span></div>
+        <button class="rec-prep-btn" data-rec-key="${key}">${r.autoTrade ? 'Prep this trade' : 'Open panel with setup'} &rarr;</button>
+      </div>`;
+    }).join('');
+    el.querySelectorAll('[data-rec-key]').forEach(b => b.onclick = () => {
+      const r = recCache.get(b.dataset.recKey);
+      if (r) prepTradeFromRec(r);
+    });
+  }
+
+  function prepTradeFromRec(rec) {
+    selectSetup(rec.setup.id);
+    if (rec.side) {
+      state.tpSide = rec.side;
+      document.querySelectorAll('.tp-side-btn').forEach(b => b.classList.toggle('active', b.dataset.side === rec.side));
+      const btn = $('tpSubmit');
+      btn.className = 'tp-submit ' + rec.side;
+      btn.textContent = 'Place ' + rec.side.toUpperCase();
+    }
+    if (rec.autoTrade) {
+      $('tpStop').value = rec.autoTrade.stop.toFixed(2);
+      $('tpTarget').value = rec.autoTrade.target.toFixed(2);
+    }
+    updatePreview();
+    coach('signal', `Trade prepped from live recommendation: <strong>${rec.setup.name}</strong> ${rec.side ? rec.side.toUpperCase() : ''}. <em>Tick each checklist item yourself — do not just blast through.</em> Then tag your emotion and submit if it all checks out.`);
+    document.querySelector('.tp-setup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Refresh recommendations every 3s + on every price tick (cheap)
+  setInterval(renderRecommendations, 3000);
+
+  // ============ EDGE CARD RENDER ============
+  function renderEdgeCard() {
+    const stats = computeEdgeStats();
+    const n = stats.total;
+    const setups = Object.entries(stats.bySetup).filter(([id, s]) => s.n >= 3).sort((a, b) => (b[1].sumR / b[1].n) - (a[1].sumR / a[1].n));
+    if (setups.length > 0) {
+      const best = setups[0][1], worst = setups[setups.length - 1][1];
+      const bestAvgR = best.sumR / best.n;
+      $('edgeBestSetup').textContent = best.name;
+      $('edgeBestSetupSub').textContent = `${best.wins}/${best.n} · avg ${bestAvgR >= 0 ? '+' : ''}${bestAvgR.toFixed(2)}R`;
+      $('edgeBestSetup').parentElement.className = 'edge-metric ' + (bestAvgR > 0 ? 'good' : '');
+      if (setups.length > 1) {
+        const worstAvgR = worst.sumR / worst.n;
+        $('edgeWorstSetup').textContent = worst.name;
+        $('edgeWorstSetupSub').textContent = `${worst.wins}/${worst.n} · avg ${worstAvgR >= 0 ? '+' : ''}${worstAvgR.toFixed(2)}R`;
+        $('edgeWorstSetup').parentElement.className = 'edge-metric ' + (worstAvgR < 0 ? 'bad' : '');
+      }
+    }
+    const emos = Object.entries(stats.byEmotion).filter(([id, s]) => s.n >= 3).sort((a, b) => (b[1].sumR / b[1].n) - (a[1].sumR / a[1].n));
+    if (emos.length > 0) {
+      const bestE = emos[0]; const bestEAvg = bestE[1].sumR / bestE[1].n;
+      $('edgeBestEmo').textContent = bestE[0];
+      $('edgeBestEmoSub').textContent = `${bestE[1].wins}/${bestE[1].n} · avg ${bestEAvg >= 0 ? '+' : ''}${bestEAvg.toFixed(2)}R`;
+      $('edgeBestEmo').parentElement.className = 'edge-metric ' + (bestEAvg > 0 ? 'good' : '');
+    }
+    let confidence = 'Building';
+    if (n >= 50) confidence = 'Confident';
+    else if (n >= 20) confidence = 'Early signal';
+    else if (n >= 10) confidence = 'Thin';
+    $('edgeConfidence').textContent = confidence;
+    $('edgeConfidenceSub').textContent = `${n} / ${n >= 50 ? '50+' : n >= 20 ? '50' : '20'} trades`;
+
+    // Session review button state
+    const btn = $('sessionReviewBtn');
+    const hint = $('sessionHintText');
+    if (!state.aiEnabled) {
+      btn.disabled = true;
+      hint.textContent = 'Enable AI coach to unlock reviews.';
+    } else if (n === 0) {
+      btn.disabled = true;
+      hint.textContent = 'Log a trade or two, then ask for a review.';
+    } else {
+      btn.disabled = false;
+      hint.textContent = `${n} trade${n===1?'':'s'} in journal · covers all setups and reflections.`;
+    }
+  }
+
+  // ============ SESSION REVIEW ============
+  async function sessionReviewAi() {
+    if (!state.aiEnabled || state.aiInFlight) return;
+    const stats = computeEdgeStats();
+    const recent = state.journal.slice(-30).map(t => ({
+      side: t.side, symbol: t.symbol, setup: t.setupName, emotion: t.emotion,
+      r: +t.rMult.toFixed(2), pnl_usd: Math.round(t.pnl),
+      close: t.closeReason,
+      reflection: t.reflectionId && REFL_BY_ID[t.reflectionId] ? REFL_BY_ID[t.reflectionId].label.replace(/<[^>]+>/g,'') : null,
+      note: t.reflectionNote || null,
+    }));
+    const summary = {
+      total_trades: stats.total,
+      overall_wr: stats.total ? +((stats.wins / stats.total)).toFixed(2) : 0,
+      by_setup: Object.fromEntries(Object.entries(stats.bySetup).map(([k, s]) => [s.name, { n: s.n, wr: +(s.wins/s.n).toFixed(2), avg_r: +(s.sumR/s.n).toFixed(2), total_r: +s.sumR.toFixed(1) }])),
+      by_emotion: Object.fromEntries(Object.entries(stats.byEmotion).map(([k, s]) => [k, { n: s.n, wr: +(s.wins/s.n).toFixed(2), avg_r: +(s.sumR/s.n).toFixed(2) }])),
+      by_reflection: Object.fromEntries(Object.entries(stats.byReflection).map(([k, s]) => [k, { n: s.n, wr: +(s.wins/s.n).toFixed(2), avg_r: +(s.sumR/s.n).toFixed(2) }])),
+    };
+    coach('info', '<em>Requesting a full session review from AI coach&hellip; this uses more tokens than a typical call.</em>');
+    coachAiThinking();
+    try {
+      const prompt = `TRIGGER: session_review\n\nProduce a full trading review for Ethan. Ignore the usual 60-word cap for this ONE response — write a proper written debrief (up to 300 words) covering:\n\n1. The 1-2 things clearly working (be specific to a setup or emotion)\n2. The 1-2 things clearly leaking money (with the number)\n3. ONE concrete change to make in the next 10 trades\n\nBe direct. Cite specific rows in the recent trades if useful. If sample is too small, say so and name what to keep collecting.\n\nAggregate stats:\n${JSON.stringify(summary, null, 2)}\n\nRecent 30 trades (newest last):\n${JSON.stringify(recent, null, 2)}`;
+      const { text } = await callClaude(prompt, { maxTokens: 700 });
+      coachAiThinkingClear();
+      if (text) coachAi(text);
+    } catch (e) {
+      coachAiThinkingClear();
+      coach('danger', 'Session review failed: ' + escapeHtml(e.message || String(e)));
+    }
+  }
   const FEE_RATE = 0.0004;               // 0.04% taker, both sides
   const CLUSTER_WINDOW_MS = 2 * 60 * 1000;
   const CLUSTER_MIN_SIZE = 250000;
@@ -1155,6 +1641,7 @@ footer a{color:var(--blue-light)}
       try { new Notification('Titan whale ' + trade.side.toUpperCase() + ' ' + state.symbol, {body: fmtUsd(usd) + ' @ ' + fmtPrice(price)}); } catch(e){}
     }
     if (usd >= 5e6) {
+      pushTitan(trade);
       aiTrigger('titan_' + trade.side, () =>
         `TRIGGER: titan_whale\n\nA titan whale just ${trade.side === 'buy' ? 'bought' : 'sold'} ${fmtUsd(usd)} of ${state.symbol.replace('USDT','')} at ${fmtPrice(price)}. Tell Ethan what this likely signals given the current pressure and where price is — and whether he should react or wait.\n\nState:\n${fmtSnap()}`,
         { cooldownMs: 5 * 60 * 1000 });
@@ -1594,7 +2081,7 @@ footer a{color:var(--blue-light)}
     coach(tag, msg);
     if (state.consecLosses >= 2) coach('danger', `Two losses in a row. Rule: walk away for 30 min. Coach will stop bugging you about setups.`);
 
-    renderPositions(); renderAcct(); renderJournal();
+    renderPositions(); renderAcct(); renderJournal(); renderSetupStats(); renderEdgeCard();
     queueReflection(rec);
 
     aiTrigger('pos_close_' + rec.id, () =>
@@ -1618,6 +2105,7 @@ footer a{color:var(--blue-light)}
     }
   }
   function onPriceTick(price) {
+    pushPrice(price);
     checkAutoClose();
     coachOnPositions(price);
     renderPositions(); renderAcct();
@@ -1732,7 +2220,7 @@ footer a{color:var(--blue-light)}
     if (!rflSelected) { alert('Pick what happened — even "other" is fine.'); return; }
     rflCurrent.reflectionId = rflSelected;
     rflCurrent.reflectionNote = $('rflNote').value.trim() || null;
-    save(); renderJournal(); renderSetupStats();
+    save(); renderJournal(); renderSetupStats(); renderEdgeCard();
     $('reflectionModalBg').classList.remove('open');
     coach('info', `Reflection saved: <em>${REFL_BY_ID[rflSelected].label}</em>${rflCurrent.reflectionNote ? ' — ' + escapeHtml(rflCurrent.reflectionNote) : ''}`);
     // AI review of the reflection
@@ -1906,6 +2394,8 @@ The setups he's learning (each trade he takes maps to one of these):
 
 Before entering, he picks a setup and ticks every checklist item. After close, he picks a reflection tag (read right/wrong, entered too early, moved stop, revenge, FOMO, etc). This structure is the whole point — help him use it well and be honest when he skips or gaming it.
 
+The tool also runs a live recommendation engine: every 3 seconds it scores current market conditions against every setup, ranks them, and computes suggested entry/stop/target/size for the top match. As his journal fills, recommendations get weighted by his personal historical edge on each setup — winners get boosted, losers get downgraded or flagged AVOID. Take his edge stats seriously in your advice; a "great setup" that his history loses on is not a great trade for him.
+
 Risk rules — non-negotiable:
 - Max 1% of equity risk per trade
 - Stop-loss set before entry, always
@@ -1962,6 +2452,7 @@ Risk rules — non-negotiable:
     }
     $('aiUsageCalls').textContent = state.aiUsage.calls + ' calls';
     $('aiUsageCost').textContent = '$' + state.aiUsage.costUsd.toFixed(state.aiUsage.costUsd < 0.01 ? 4 : 3);
+    if (document.getElementById('sessionReviewBtn')) renderEdgeCard();
   }
 
   function buildAiContext() {
@@ -2003,6 +2494,15 @@ Risk rules — non-negotiable:
         emotion: state.tpEmotion,
         side: state.tpSide,
       },
+      personal_edge: (() => {
+        const s = computeEdgeStats();
+        return {
+          total_trades: s.total,
+          overall_wr: s.total ? +(s.wins / s.total).toFixed(2) : 0,
+          by_setup: Object.fromEntries(Object.entries(s.bySetup).map(([k, v]) => [v.name, { n: v.n, wr: +(v.wins/v.n).toFixed(2), avg_r: +(v.sumR/v.n).toFixed(2) }])),
+          by_emotion: Object.fromEntries(Object.entries(s.byEmotion).map(([k, v]) => [k, { n: v.n, wr: +(v.wins/v.n).toFixed(2), avg_r: +(v.sumR/v.n).toFixed(2) }])),
+        };
+      })(),
     };
   }
 
@@ -2197,6 +2697,7 @@ Risk rules — non-negotiable:
   $('askInput').addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('askBtn').click(); }
   });
+  $('sessionReviewBtn').onclick = () => sessionReviewAi();
 
   $('resetBtn').onclick = () => openModal('Reset everything?','This wipes your paper balance, open positions, journal, and levels. Cannot be undone.', () => {
     state.balance = START_BALANCE;
@@ -2237,8 +2738,9 @@ Risk rules — non-negotiable:
   loadAiUsage();
   setChart(state.symbol);
   renderSetupChips();
-  renderPositions(); renderJournal(); renderSetupStats(); renderLevels(); renderAcct(); updatePreview();
+  renderPositions(); renderJournal(); renderSetupStats(); renderEdgeCard(); renderLevels(); renderAcct(); updatePreview();
   renderAiStatus();
+  renderRecommendations();
   connect();
   coach('info', 'Welcome. Watch for a couple minutes, add a level from the chart, wait for the setup radar to fire. Start with Lesson 1 below if you\'re new.' + (state.aiEnabled ? ' AI coach is on.' : ' Turn on the AI coach (top bar) to get live reads on setups and your trades.'));
 
